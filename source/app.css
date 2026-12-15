@@ -1431,3 +1431,20 @@ button.mrow:active{background:var(--band3)}
 .ctx .cst{padding:0;background:none;border-radius:0;font-weight:500;font-size:13px}
 .ctx .cst:not(.ok):not(.part){color:var(--lbl2);font-weight:400}
 .cline.main small .nw{white-space:nowrap}
+/* Item bought → its payments (Transaction 1, 2…) */
+.chead{position:relative;padding:12px 14px 4px;font:400 12.5px var(--f-ui);color:var(--lbl2);text-transform:uppercase;letter-spacing:.01em}
+.chead::before{content:"";position:absolute;top:0;left:14px;right:0;height:.5px;background:var(--sep)}
+.chead+.cline::before{display:none}
+.cline.tx{align-items:center;padding-top:9px;padding-bottom:9px;gap:10px}
+.cline.tx>div:first-child{flex:1;min-width:0}
+.cline.tx b{display:block;font-size:15.5px;font-weight:500;color:var(--ink)}
+.cline.tx small{display:block;margin-top:1px;font-size:13px;color:var(--lbl2)}
+.cline.tx .cr b{font-size:15.5px!important;font-weight:600!important;color:var(--ink)}
+.cshare{flex:none;width:32px;height:32px;margin-right:-6px;border-radius:50%;display:grid;place-items:center;color:var(--tint)}
+.cshare .ic{width:18px;height:18px}
+button.cshare:active{background:var(--band3)}
+.cline.sub.none span{color:var(--lbl2)}
+.cline.tx .cr b.in{color:#248A3D}
+:root[data-theme="dark"] .cline.tx .cr b.in{color:#30D158}
+.cref2{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink2)}
+.cline.tx b .cref2{font-weight:500;color:var(--lbl2)}

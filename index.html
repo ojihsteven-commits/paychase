@@ -1445,6 +1445,23 @@ button.mrow:active{background:var(--band3)}
 .ctx .cst{padding:0;background:none;border-radius:0;font-weight:500;font-size:13px}
 .ctx .cst:not(.ok):not(.part){color:var(--lbl2);font-weight:400}
 .cline.main small .nw{white-space:nowrap}
+/* Item bought → its payments (Transaction 1, 2…) */
+.chead{position:relative;padding:12px 14px 4px;font:400 12.5px var(--f-ui);color:var(--lbl2);text-transform:uppercase;letter-spacing:.01em}
+.chead::before{content:"";position:absolute;top:0;left:14px;right:0;height:.5px;background:var(--sep)}
+.chead+.cline::before{display:none}
+.cline.tx{align-items:center;padding-top:9px;padding-bottom:9px;gap:10px}
+.cline.tx>div:first-child{flex:1;min-width:0}
+.cline.tx b{display:block;font-size:15.5px;font-weight:500;color:var(--ink)}
+.cline.tx small{display:block;margin-top:1px;font-size:13px;color:var(--lbl2)}
+.cline.tx .cr b{font-size:15.5px!important;font-weight:600!important;color:var(--ink)}
+.cshare{flex:none;width:32px;height:32px;margin-right:-6px;border-radius:50%;display:grid;place-items:center;color:var(--tint)}
+.cshare .ic{width:18px;height:18px}
+button.cshare:active{background:var(--band3)}
+.cline.sub.none span{color:var(--lbl2)}
+.cline.tx .cr b.in{color:#248A3D}
+:root[data-theme="dark"] .cline.tx .cr b.in{color:#30D158}
+.cref2{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink2)}
+.cline.tx b .cref2{font-weight:500;color:var(--lbl2)}
 </style>
 </head><body><div id="app"></div><div id="toast" aria-live="polite"></div><div id="print"></div>
 <script>//---------------------------------------------------------------------
@@ -5289,40 +5306,53 @@ function custTx(p){
   return ev.sort((a,b)=>b.at-a.at);
 }
 function custPanel(p, i){
-  /* Apple grouped style: summary, Contacts-style actions, then one inset group per transaction under an iOS section header per day */
-  const ev=custTx(p), lim=S.custAll===p.id?ev.length:12;
-  const bought=p.debts.filter(d=>!d.rev).reduce((a,d)=>a+d.amount,0);
-  const paidAll=p.pays.filter(y=>!y.rev && y.state==='Confirmed').reduce((a,y)=>a+y.amount,0);
+  /* Apple grouped style. Each item bought is one inset group; the money paid towards it sits inside it as
+     "Transaction 1, 2…" (a transaction is only ever an amount of money that was paid). */
+  const sales=p.debts.filter(d=>!d.rev).sort((a,b)=>b.at-a.at);
+  const pays=p.pays.filter(y=>!y.rev && y.state!=='Rejected');
+  const lim=S.custAll===p.id?sales.length:10;
+  const bought=sales.reduce((a,d)=>a+d.amount,0);
+  const paidAll=pays.filter(y=>y.state==='Confirmed').reduce((a,y)=>a+y.amount,0);
+  const mName=y=>({Cash:t('cash'),Transfer:t('transfer'),Other:t('other'),Paystack:t('paystackL')}[y.method]||y.method);
+  const when=(at,day,ref)=>{ const dd=day!==ref?fmtDate(day)+', ':''; return dd+fmtTime(at); };
   const act=(act,icon,label,attr)=>`<button class="cact" data-act="${act}" ${attr}>${sfIcon(icon)}<span>${esc(label)}</span></button>`;
-  const shown=ev.slice(0,lim), days=[];
-  for(const e of shown){ let g=days[days.length-1]; if(!g||g.day!==e.day){ g={day:e.day, xs:[]}; days.push(g); } g.xs.push(e); }
-  const ofDay=day=>ev.filter(e=>e.day===day).sort((a,b)=>a.at-b.at);
+  const txRow=(n,y,amt,refDay,ref)=>`<div class="cline tx"><div><b>${ref?`<span class="cref2">${esc(ref)}</span> · `:''}${esc(t('cTxN',n))}</b><small>${esc(mName(y))} · ${esc(when(y.at,y.day,refDay))}${y.rc&&y.state==='Confirmed'?' · '+esc(y.rc):''}${amt<y.amount?' · '+esc(t('cOfPay',fmt(y.amount))):''}</small></div>
+      <div class="cr"><b class="num ${y.state==='Confirmed'?'in':''}">+${esc(fmt(amt))}</b>${y.state==='Waiting'?`<span class="cst part">${esc(t('waiting'))}</span>`:''}</div>
+      ${y.state==='Confirmed'?`<button class="cshare" data-act="shareDoc" data-id="${y.id}" aria-label="${esc(t('shareReceipt'))}">${svg('share')}</button>`:'<span class="cshare"></span>'}</div>`;
+  const saleBlock=d=>{
+    const st=d.bal===0?`<span class="cst ok">${esc(t('stPaid'))}</span>`:d.paidAmt?`<span class="cst part">${esc(fmt(d.bal))} ${esc(t('cLeft'))}</span>`:`<span class="cst">${esc(t('stOwing'))}</span>`;
+    const items=(d.items&&d.items.length)?d.items.map(it=>`<div class="cline sub"><span>${it.qty>1?`${it.qty} × `:''}${esc(it.desc)}</span><span class="num">${esc(fmt(it.price*it.qty))}</span></div>`).join(''):'';
+    const txs=d.apps.map(a=>({a, y:L.pays[a.payId]})).filter(x=>x.y).sort((x,z)=>x.y.at-z.y.at);
+    const waits=pays.filter(y=>y.state==='Waiting' && y.forDebt===d.id);
+    let n=0;
+    const txHtml=txs.map(x=>txRow(++n,x.y,x.a.amount,d.day,d.ref)).join('')+waits.map(y=>txRow(++n,y,y.amount,d.day,d.ref)).join('');
+    return `<section class="ctx">
+      <div class="cline main"><div><b>${esc(d.desc||t('newSale'))}</b><small><span class="cref2">${esc(d.ref)}</span> · ${esc(t('cItemBought'))} · <span class="nw">${esc(fmtTime(d.at))}</span></small></div><div class="cr"><b class="num">${esc(fmt(d.amount))}</b>${st}</div></div>
+      ${items}${d.bal>0&&d.due?`<div class="cline sub"><span>${esc(t('payBy'))}</span><span>${esc(fmtDate(d.due,true))}</span></div>`:''}
+      <div class="chead">${esc(t('cPaymentsMade'))}</div>
+      ${txHtml||`<div class="cline sub none"><span>${esc(t('cNoPayYet'))}</span></div>`}
+      <button class="cline cbtn" data-act="shareDoc" data-id="${d.id}">${svg('share')}${esc(t('shareInvoice'))}</button></section>`;
+  };
+  /* Money not tied to an item: extra paid (credit) or a payment waiting without an item */
+  const loose=[];
+  for(const y of pays){ const used=y.apps.reduce((a,x)=>a+x.amount,0);
+    if(y.state==='Confirmed' && y.amount-used>0) loose.push({y, amt:y.amount-used});
+    if(y.state==='Waiting' && !(y.forDebt && L.debts[y.forDebt])) loose.push({y, amt:y.amount}); }
+  const days=[];
+  for(const d of sales.slice(0,lim)){ let g=days.find(x=>x.day===d.day); if(!g){ g={day:d.day, sales:[], loose:[]}; days.push(g); } g.sales.push(d); }
+  for(const l of loose){ let g=days.find(x=>x.day===l.y.day); if(!g){ g={day:l.y.day, sales:[], loose:[]}; days.push(g); } g.loose.push(l); }
+  days.sort((a,b)=>a.day<b.day?1:-1);
   let rows='';
   for(const g of days){
-    const all=ofDay(g.day);
-    rows+=`<div class="cday"><span>${esc(fmtDate(g.day,true))}</span><span>${esc(t('cTxCount',all.length))}</span></div>`;
-    for(const e of g.xs.slice().sort((a,b)=>a.at-b.at)){
-      const n=all.indexOf(e)+1;
-      if(e.k==='sale'){ const d=e.d;
-        const st=d.bal===0?`<span class="cst ok">${esc(t('stPaid'))}</span>`:d.paidAmt?`<span class="cst part">${esc(fmt(d.bal))} ${esc(t('cLeft'))}</span>`:`<span class="cst">${esc(t('stOwing'))}</span>`;
-        const items=(d.items&&d.items.length)?d.items.map(it=>`<div class="cline sub"><span>${it.qty>1?`${it.qty} × `:''}${esc(it.desc)}</span><span class="num">${esc(fmt(it.price*it.qty))}</span></div>`).join(''):'';
-        rows+=`<section class="ctx">
-          <div class="cline main"><div><b>${esc(d.desc||t('newSale'))}</b><small>${esc(t('cTxN',n))} · ${esc(t('cSale'))} · <span class="nw">${esc(fmtTime(d.at))} · ${esc(d.ref)}</span></small></div><div class="cr"><b class="num">${esc(fmt(d.amount))}</b>${st}</div></div>
-          ${items}${d.bal>0&&d.due?`<div class="cline sub"><span>${esc(t('payBy'))}</span><span>${esc(fmtDate(d.due,true))}</span></div>`:''}
-          <button class="cline cbtn" data-act="shareDoc" data-id="${d.id}">${svg('share')}${esc(t('shareInvoice'))}</button></section>`;
-      } else { const y=e.y; const m={Cash:t('cash'),Transfer:t('transfer'),Other:t('other'),Paystack:t('paystackL')}[y.method]||y.method;
-        const forRefs=(y.apps||[]).map(x=>L.debts[x.debtId]?.ref).filter(Boolean);
-        rows+=`<section class="ctx ${y.state==='Waiting'?'wait':''}">
-          <div class="cline main"><div><b>${esc(y.forDebt?payKindLbl(y):t('payment'))}</b><small>${esc(t('cTxN',n))} · ${esc(m)} · <span class="nw">${esc(fmtTime(y.at))}${y.rc&&y.state==='Confirmed'?' · '+esc(y.rc):''}</span></small></div><div class="cr"><b class="num in">+${esc(fmt(y.amount))}</b>${y.state==='Waiting'?`<span class="cst part">${esc(t('waiting'))}</span>`:''}</div></div>
-          ${forRefs.length?`<div class="cline sub"><span>${esc(t('cPaidFor'))}</span><span>${esc(forRefs.join(', '))}</span></div>`:''}
-          ${y.state==='Confirmed'?`<button class="cline cbtn" data-act="shareDoc" data-id="${y.id}">${svg('share')}${esc(t('shareReceipt'))}</button>`:''}</section>`;
-      }
-    }
+    const nAll=sales.filter(d=>d.day===g.day).length;
+    rows+=`<div class="cday"><span>${esc(fmtDate(g.day,true))}</span><span>${nAll?esc(t('cItemsCount',nAll)):''}</span></div>`;
+    rows+=g.sales.sort((a,b)=>a.at-b.at).map(saleBlock).join('');
+    if(g.loose.length){ let n=0; rows+=`<section class="ctx"><div class="cline main"><div><b>${esc(t('cExtraPaid'))}</b><small>${esc(t('cExtraSub'))}</small></div></div><div class="chead">${esc(t('cPaymentsMade'))}</div>${g.loose.map(l=>txRow(++n,l.y,l.amt,g.day)).join('')}</section>`; }
   }
   return `<div class="cpanel" id="cp-${p.id}">
     <div class="cstats"><div><small>${esc(t('cBought'))}</small><b class="num">${esc(fmt(bought))}</b></div><div><small>${esc(t('paid'))}</small><b class="num">${esc(fmt(paidAll))}</b></div><div><small>${esc(t('cBalance'))}</small><b class="num ${p.balance?'owe':''}">${esc(fmt(p.balance))}</b></div></div>
     <div class="cacts">${allowed('pay')?act('startPay','cashIn',t('payment'),`data-pid="${p.id}"`):''}${allowed('sale')?act('startCredit','goods',t('newSale'),`data-pid="${p.id}"`):''}${p.phone&&p.balance>0?act('composeFor','remind',t('remind'),`data-pid="${p.id}"`):''}<button class="cact" data-act="person" data-id="${p.id}">${svg('other')}<span>${esc(t('cMore'))}</span></button></div>
-    ${ev.length?rows+(ev.length>lim?`<button class="cshowall" data-act="custAll" data-pid="${p.id}">${esc(t('cShowAll',ev.length))}</button>`:''):`<p class="cnone">${esc(t('cNoTx'))}</p>`}
+    ${days.length?rows+(sales.length>lim?`<button class="cshowall" data-act="custAll" data-pid="${p.id}">${esc(t('cShowAllItems',sales.length))}</button>`:''):`<p class="cnone">${esc(t('cNoTx'))}</p>`}
   </div>`;
 }
 function custRow(p, k){
@@ -8167,7 +8197,7 @@ document.addEventListener('keydown', e=>{ if(!S.tour) return; if(e.key==='Escape
 
 /* ---------- Strings for this release (all six languages; Hausa, Yoruba and Igbo are drafts) ---------- */
 const TOUR_T = {
-  en:{cLeft:'left', cPaidFor:'Paid for', cTxN:n=>`Transaction ${n}`, cTxCount:n=>n===1?'1 transaction':`${n} transactions`, cSale:'Sale', cFor:r=>`For ${r}`, cBought:'Bought', cBalance:'Balance', cMore:'More', cShowAll:n=>`Show all ${n} transactions`, cNoTx:'No sales or payments yet.', cSearch:'Search customer name or phone', cResults:'Search results', cNoPaid:'Nobody has paid in full yet.', fPaidUp:'Paid up', sRecent:'Most recent', sAZ:'Name A–Z', moneyToRecover:'Money yet to recover', toRecover:'To recover', homeBg:'Home background', homeBgSub:'Colourful blur, or a plain clean background.', bgColour:'Colourful', bgPlain:'Plain', tagline:'The debt notebook that helps you get paid.', introT:'Get back the money people owe you', introB:'Write down every credit sale, record each payment, and send a polite reminder when pay day comes.',
+  en:{cItemBought:'Item bought', cPaymentsMade:'Payments', cNoPayYet:'No payment yet', cOfPay:a=>`part of ${a}`, cItemsCount:n=>n===1?'1 item bought':`${n} items bought`, cExtraPaid:'Extra money paid', cExtraSub:'Not linked to any item. It will count towards their next purchase.', cShowAllItems:n=>`Show all ${n} items`, cLeft:'left', cPaidFor:'Paid for', cTxN:n=>`Transaction ${n}`, cTxCount:n=>n===1?'1 transaction':`${n} transactions`, cSale:'Sale', cFor:r=>`For ${r}`, cBought:'Bought', cBalance:'Balance', cMore:'More', cShowAll:n=>`Show all ${n} transactions`, cNoTx:'No sales or payments yet.', cSearch:'Search customer name or phone', cResults:'Search results', cNoPaid:'Nobody has paid in full yet.', fPaidUp:'Paid up', sRecent:'Most recent', sAZ:'Name A–Z', moneyToRecover:'Money yet to recover', toRecover:'To recover', homeBg:'Home background', homeBgSub:'Colourful blur, or a plain clean background.', bgColour:'Colourful', bgPlain:'Plain', tagline:'The debt notebook that helps you get paid.', introT:'Get back the money people owe you', introB:'Write down every credit sale, record each payment, and send a polite reminder when pay day comes.',
     i1t:'Record a sale on credit', i1b:'Who bought, what, and how much is still owed.', i2t:'Record each payment', i2b:'The balance updates by itself, always correct.', i3t:'Send a polite reminder', i3b:'By WhatsApp or SMS. Nothing is sent without you.',
     introGo:'Record my first sale', tourRow:'Take the quick tour', tourLater:'Later', tourDoneB:'Done',
     tr1t:'Money yet to recover', tr1b:'This is the money customers still owe you. Tap it to see who owes and how much.',
@@ -8180,7 +8210,7 @@ const TOUR_T = {
     gMorning:'Good morning', gAfternoon:'Good afternoon', gEvening:'Good evening', totalOwed:'Total yet to recover',
     langVoice:'Language & voice', display:'Text & appearance', payDetails:'Payment details', payToSub:'Shown on receipts and reminders so customers know where to pay.',
     bizSect:'Business', appSect:'App', dataSect:'Data & security', helpSect:'Help'},
-  pcm:{cLeft:'remain', cPaidFor:'Pay for', cTxN:n=>`Transaction ${n}`, cTxCount:n=>n===1?'1 transaction':`${n} transactions`, cSale:'Sale', cFor:r=>`For ${r}`, cBought:'Wetin dem buy', cBalance:'Wetin remain', cMore:'More', cShowAll:n=>`Show all ${n}`, cNoTx:'No sale or payment yet.', cSearch:'Find customer name or phone', cResults:'Wetin I find', cNoPaid:'Nobody don pay finish yet.', fPaidUp:'Don pay finish', sRecent:'Di latest', sAZ:'Name A–Z', moneyToRecover:'Money wey I never collect back', toRecover:'To collect back', homeBg:'Home background', homeBgSub:'Colour wey blur, or plain clean background.', bgColour:'Colour', bgPlain:'Plain', tagline:'Di debt book wey dey help you collect your money.', introT:'Collect di money wey people owe you', introB:'Write every credit sale, record every payment, and send correct reminder when pay day reach.',
+  pcm:{cItemBought:'Wetin dem buy', cPaymentsMade:'Payments', cNoPayYet:'Dem never pay', cOfPay:a=>`part of ${a}`, cItemsCount:n=>`${n} tins wey dem buy`, cExtraPaid:'Extra money wey dem pay', cExtraSub:'E no join any item. E go count for di next one.', cShowAllItems:n=>`Show all ${n}`, cLeft:'remain', cPaidFor:'Pay for', cTxN:n=>`Transaction ${n}`, cTxCount:n=>n===1?'1 transaction':`${n} transactions`, cSale:'Sale', cFor:r=>`For ${r}`, cBought:'Wetin dem buy', cBalance:'Wetin remain', cMore:'More', cShowAll:n=>`Show all ${n}`, cNoTx:'No sale or payment yet.', cSearch:'Find customer name or phone', cResults:'Wetin I find', cNoPaid:'Nobody don pay finish yet.', fPaidUp:'Don pay finish', sRecent:'Di latest', sAZ:'Name A–Z', moneyToRecover:'Money wey I never collect back', toRecover:'To collect back', homeBg:'Home background', homeBgSub:'Colour wey blur, or plain clean background.', bgColour:'Colour', bgPlain:'Plain', tagline:'Di debt book wey dey help you collect your money.', introT:'Collect di money wey people owe you', introB:'Write every credit sale, record every payment, and send correct reminder when pay day reach.',
     i1t:'Write sale wey dem never pay', i1b:'Who buy, wetin dem buy, and how much remain.', i2t:'Record every payment', i2b:'Di balance go change by itself, e no go ever wrong.', i3t:'Send reminder wey get respect', i3b:'For WhatsApp or SMS. Nothing go send without you.',
     introGo:'Write my first sale', tourRow:'See quick tour', tourLater:'Later', tourDoneB:'Finish',
     tr1t:'Money wey people owe you', tr1b:'Na di total wey people still owe you. Touch am to see who owe and how much.',
@@ -8193,7 +8223,7 @@ const TOUR_T = {
     gMorning:'Good morning', gAfternoon:'Good afternoon', gEvening:'Good evening', totalOwed:'All di money wey remain',
     langVoice:'Language and voice', display:'Text and how e be', payDetails:'Payment details', payToSub:'E go show for receipt and reminder so customer go know where to pay.',
     bizSect:'Business', appSect:'App', dataSect:'Data and security', helpSect:'Help'},
-  ha:{cLeft:'ya rage', cPaidFor:'An biya don', cTxN:n=>`Ciniki na ${n}`, cTxCount:n=>`Ciniki ${n}`, cSale:'Siyarwa', cFor:r=>`Don ${r}`, cBought:'An saya', cBalance:'Ragowa', cMore:'Ƙari', cShowAll:n=>`Nuna duka ${n}`, cNoTx:'Babu siyarwa ko biya tukuna.', cSearch:'Nemi suna ko lambar waya', cResults:'Sakamakon nema', cNoPaid:'Babu wanda ya biya duka tukuna.', fPaidUp:'An biya duka', sRecent:'Na baya-bayan nan', sAZ:'Suna A–Z', moneyToRecover:'Kuɗin da ban karɓo ba tukuna', toRecover:'Don karɓowa', homeBg:'Bango na gida', homeBgSub:'Launuka masu dushewa, ko bango mai tsabta.', bgColour:'Mai launi', bgPlain:'Fari', tagline:'Littafin bashi da ke taimaka maka ka karɓi kuɗinka.', introT:'Karɓi kuɗin da mutane ke binka', introB:'Rubuta kowace siyarwa ta bashi, rubuta kowane biya, kuma aika tunatarwa mai ladabi a ranar biya.',
+  ha:{cItemBought:'Abin da aka saya', cPaymentsMade:'Biyan kuɗi', cNoPayYet:'Ba a biya ba tukuna', cOfPay:a=>`wani ɓangare na ${a}`, cItemsCount:n=>`Abubuwa ${n} da aka saya`, cExtraPaid:'Ƙarin kuɗin da aka biya', cExtraSub:'Ba a haɗa shi da wani abu ba.', cShowAllItems:n=>`Nuna duka ${n}`, cLeft:'ya rage', cPaidFor:'An biya don', cTxN:n=>`Ciniki na ${n}`, cTxCount:n=>`Ciniki ${n}`, cSale:'Siyarwa', cFor:r=>`Don ${r}`, cBought:'An saya', cBalance:'Ragowa', cMore:'Ƙari', cShowAll:n=>`Nuna duka ${n}`, cNoTx:'Babu siyarwa ko biya tukuna.', cSearch:'Nemi suna ko lambar waya', cResults:'Sakamakon nema', cNoPaid:'Babu wanda ya biya duka tukuna.', fPaidUp:'An biya duka', sRecent:'Na baya-bayan nan', sAZ:'Suna A–Z', moneyToRecover:'Kuɗin da ban karɓo ba tukuna', toRecover:'Don karɓowa', homeBg:'Bango na gida', homeBgSub:'Launuka masu dushewa, ko bango mai tsabta.', bgColour:'Mai launi', bgPlain:'Fari', tagline:'Littafin bashi da ke taimaka maka ka karɓi kuɗinka.', introT:'Karɓi kuɗin da mutane ke binka', introB:'Rubuta kowace siyarwa ta bashi, rubuta kowane biya, kuma aika tunatarwa mai ladabi a ranar biya.',
     i1t:'Rubuta siyarwa ta bashi', i1b:'Wa ya saya, me, da nawa ya rage.', i2t:'Rubuta kowane biya', i2b:'Ragowar yana gyara kansa, koyaushe daidai.', i3t:'Aika tunatarwa mai ladabi', i3b:'Ta WhatsApp ko SMS. Ba abin da za a aika ba tare da kai ba.',
     introGo:'Rubuta siyarwata ta farko', tourRow:'Duba gajeren rangadi', tourLater:'Daga baya', tourDoneB:'Gama',
     tr1t:'Kuɗin da ake binka', tr1b:'Wannan jimillar abin da ake binka ne. Taɓa shi don ganin waye ke bi.',
@@ -8206,7 +8236,7 @@ const TOUR_T = {
     gMorning:'Barka da safiya', gAfternoon:'Barka da rana', gEvening:'Barka da yamma', totalOwed:'Jimillar bashi',
     langVoice:'Harshe da murya', display:'Rubutu da kamanni', payDetails:'Bayanan biya', payToSub:'Ana nuna su a rasit da tunatarwa.',
     bizSect:'Kasuwanci', appSect:'Manhaja', dataSect:'Bayanai da tsaro', helpSect:'Taimako'},
-  fr:{cLeft:'restant', cPaidFor:'Payé pour', cTxN:n=>`Opération ${n}`, cTxCount:n=>n===1?'1 opération':`${n} opérations`, cSale:'Vente', cFor:r=>`Pour ${r}`, cBought:'Acheté', cBalance:'Solde', cMore:'Plus', cShowAll:n=>`Voir les ${n} opérations`, cNoTx:'Aucune vente ni paiement.', cSearch:'Chercher un nom ou un numéro', cResults:'Résultats', cNoPaid:'Personne n’a encore tout payé.', fPaidUp:'Soldé', sRecent:'Plus récent', sAZ:'Nom A–Z', moneyToRecover:'Argent à récupérer', toRecover:'À récupérer', homeBg:'Fond de l’accueil', homeBgSub:'Flou coloré, ou fond simple et net.', bgColour:'Coloré', bgPlain:'Simple', tagline:'Le carnet de crédits qui vous aide à vous faire payer.', introT:'Récupérez l’argent qu’on vous doit', introB:'Notez chaque vente à crédit, chaque paiement, et envoyez une relance polie le jour prévu.',
+  fr:{cItemBought:'Article acheté', cPaymentsMade:'Paiements', cNoPayYet:'Aucun paiement', cOfPay:a=>`partie de ${a}`, cItemsCount:n=>n===1?'1 article acheté':`${n} articles achetés`, cExtraPaid:'Montant payé en plus', cExtraSub:'Lié à aucun article. Il comptera pour le prochain achat.', cShowAllItems:n=>`Voir les ${n} articles`, cLeft:'restant', cPaidFor:'Payé pour', cTxN:n=>`Opération ${n}`, cTxCount:n=>n===1?'1 opération':`${n} opérations`, cSale:'Vente', cFor:r=>`Pour ${r}`, cBought:'Acheté', cBalance:'Solde', cMore:'Plus', cShowAll:n=>`Voir les ${n} opérations`, cNoTx:'Aucune vente ni paiement.', cSearch:'Chercher un nom ou un numéro', cResults:'Résultats', cNoPaid:'Personne n’a encore tout payé.', fPaidUp:'Soldé', sRecent:'Plus récent', sAZ:'Nom A–Z', moneyToRecover:'Argent à récupérer', toRecover:'À récupérer', homeBg:'Fond de l’accueil', homeBgSub:'Flou coloré, ou fond simple et net.', bgColour:'Coloré', bgPlain:'Simple', tagline:'Le carnet de crédits qui vous aide à vous faire payer.', introT:'Récupérez l’argent qu’on vous doit', introB:'Notez chaque vente à crédit, chaque paiement, et envoyez une relance polie le jour prévu.',
     i1t:'Noter une vente à crédit', i1b:'Qui a acheté, quoi, et ce qui reste dû.', i2t:'Noter chaque paiement', i2b:'Le solde se met à jour tout seul, toujours juste.', i3t:'Envoyer une relance polie', i3b:'Par WhatsApp ou SMS. Rien ne part sans vous.',
     introGo:'Noter ma première vente', tourRow:'Voir la visite guidée', tourLater:'Plus tard', tourDoneB:'Terminé',
     tr1t:'L’argent qu’on vous doit', tr1b:'Le total qui vous est encore dû. Touchez pour voir qui doit combien.',
@@ -8219,7 +8249,7 @@ const TOUR_T = {
     gMorning:'Bonjour', gAfternoon:'Bon après-midi', gEvening:'Bonsoir', totalOwed:'Total à récupérer',
     langVoice:'Langue et voix', display:'Texte et apparence', payDetails:'Coordonnées de paiement', payToSub:'Affichées sur les reçus et relances pour indiquer où payer.',
     bizSect:'Entreprise', appSect:'Appli', dataSect:'Données et sécurité', helpSect:'Aide'},
-  yo:{cLeft:'ló kù', cPaidFor:'Wọ́n san fún', cTxN:n=>`Ìdúnàádúrà ${n}`, cTxCount:n=>`Ìdúnàádúrà ${n}`, cSale:'Ọjà tí a tà', cFor:r=>`Fún ${r}`, cBought:'Ohun tí wọ́n rà', cBalance:'Ó kù', cMore:'Síi', cShowAll:n=>`Wo gbogbo ${n}`, cNoTx:'Kò sí ọjà tàbí ìsanwó síbẹ̀.', cSearch:'Wá orúkọ tàbí nọ́mbà', cResults:'Èsì ìwádìí', cNoPaid:'Kò sí ẹni tó ti san tán síbẹ̀.', fPaidUp:'Wọ́n ti san tán', sRecent:'Tuntun jù', sAZ:'Orúkọ A–Z', moneyToRecover:'Owó tí mi ò tíì gbà padà', toRecover:'Láti gbà padà', homeBg:'Ẹ̀yìn ojú ilé', homeBgSub:'Àwọ̀ tó rọ̀, tàbí ẹ̀yìn tó mọ́.', bgColour:'Aláwọ̀', bgPlain:'Mímọ́', tagline:'Ìwé gbèsè tó ń ràn ọ́ lọ́wọ́ láti gba owó rẹ.', introT:'Gba owó tí àwọn ènìyàn jẹ ọ́', introB:'Kọ gbogbo ọjà àwìn, kọ gbogbo ìsanwó, kí o sì fi ìránnilétí tó bọ̀wọ̀ ránṣẹ́ ní ọjọ́ ìsanwó.',
+  yo:{cItemBought:'Ohun tí wọ́n rà', cPaymentsMade:'Ìsanwó', cNoPayYet:'Kò tíì sí ìsanwó', cOfPay:a=>`apá kan ${a}`, cItemsCount:n=>`Ohun ${n} tí wọ́n rà`, cExtraPaid:'Owó àfikún tí wọ́n san', cExtraSub:'Kò so mọ́ ohunkóhun.', cShowAllItems:n=>`Wo gbogbo ${n}`, cLeft:'ló kù', cPaidFor:'Wọ́n san fún', cTxN:n=>`Ìdúnàádúrà ${n}`, cTxCount:n=>`Ìdúnàádúrà ${n}`, cSale:'Ọjà tí a tà', cFor:r=>`Fún ${r}`, cBought:'Ohun tí wọ́n rà', cBalance:'Ó kù', cMore:'Síi', cShowAll:n=>`Wo gbogbo ${n}`, cNoTx:'Kò sí ọjà tàbí ìsanwó síbẹ̀.', cSearch:'Wá orúkọ tàbí nọ́mbà', cResults:'Èsì ìwádìí', cNoPaid:'Kò sí ẹni tó ti san tán síbẹ̀.', fPaidUp:'Wọ́n ti san tán', sRecent:'Tuntun jù', sAZ:'Orúkọ A–Z', moneyToRecover:'Owó tí mi ò tíì gbà padà', toRecover:'Láti gbà padà', homeBg:'Ẹ̀yìn ojú ilé', homeBgSub:'Àwọ̀ tó rọ̀, tàbí ẹ̀yìn tó mọ́.', bgColour:'Aláwọ̀', bgPlain:'Mímọ́', tagline:'Ìwé gbèsè tó ń ràn ọ́ lọ́wọ́ láti gba owó rẹ.', introT:'Gba owó tí àwọn ènìyàn jẹ ọ́', introB:'Kọ gbogbo ọjà àwìn, kọ gbogbo ìsanwó, kí o sì fi ìránnilétí tó bọ̀wọ̀ ránṣẹ́ ní ọjọ́ ìsanwó.',
     i1t:'Kọ ọjà àwìn sílẹ̀', i1b:'Ẹni tó rà, ohun tó rà, àti iye tó kù.', i2t:'Kọ gbogbo ìsanwó', i2b:'Iye tó kù yóò yí padà fúnra rẹ̀, ó máa ń tọ̀nà.', i3t:'Fi ìránnilétí ránṣẹ́', i3b:'Lórí WhatsApp tàbí SMS. Kò sí ohun tí yóò lọ láìsí ọ.',
     introGo:'Kọ ọjà mi àkọ́kọ́', tourRow:'Wo ìrìnàjò kúkúrú', tourLater:'Nígbà míì', tourDoneB:'Ó parí',
     tr1t:'Owó tí wọ́n jẹ ọ́', tr1b:'Èyí ni àpapọ̀ owó tí wọ́n ṣì jẹ ọ́. Fọwọ́ kàn án láti rí ẹni tó jẹ.',
@@ -8232,7 +8262,7 @@ const TOUR_T = {
     gMorning:'Ẹ káàárọ̀', gAfternoon:'Ẹ káàsán', gEvening:'Ẹ kúrọ̀lẹ́', totalOwed:'Àpapọ̀ owó tó kù',
     langVoice:'Èdè àti ohùn', display:'Ọ̀rọ̀ àti ìrísí', payDetails:'Àlàyé ìsanwó', payToSub:'Yóò hàn lórí rìsíìtì àti ìránnilétí.',
     bizSect:'Iṣẹ́', appSect:'Áàpù', dataSect:'Dátà àti ààbò', helpSect:'Ìrànlọ́wọ́'},
-  ig:{cLeft:'fọdụrụ', cPaidFor:'A kwụrụ maka', cTxN:n=>`Azụmahịa ${n}`, cTxCount:n=>`Azụmahịa ${n}`, cSale:'Ahịa', cFor:r=>`Maka ${r}`, cBought:'Ihe ha zụrụ', cBalance:'Fọdụrụ', cMore:'Ọzọ', cShowAll:n=>`Gosi ha niile ${n}`, cNoTx:'Enweghị ahịa ma ọ bụ ịkwụ ụgwọ.', cSearch:'Chọọ aha ma ọ bụ nọmba', cResults:'Ihe a chọtara', cNoPaid:'Ọ dịbeghị onye kwụchara.', fPaidUp:'Akwụchaala', sRecent:'Nke ọhụrụ', sAZ:'Aha A–Z', moneyToRecover:'Ego m ka ga-anata', toRecover:'Ka anata', homeBg:'Azụ ihuenyo ụlọ', homeBgSub:'Agba na-agbaghasị, ma ọ bụ azụ dị ọcha.', bgColour:'Nwere agba', bgPlain:'Dị ọcha', tagline:'Akwụkwọ ụgwọ na-enyere gị aka ịnata ego gị.', introT:'Nweta ego ndị mmadụ ji gị', introB:'Dee ahịa mbinye ọ bụla, dee ịkwụ ụgwọ ọ bụla, ma zipu ncheta nwere nsọpụrụ n’ụbọchị ịkwụ ụgwọ.',
+  ig:{cItemBought:'Ihe ha zụrụ', cPaymentsMade:'Ịkwụ ụgwọ', cNoPayYet:'A kwụbeghị ụgwọ', cOfPay:a=>`akụkụ nke ${a}`, cItemsCount:n=>`Ihe ${n} ha zụrụ`, cExtraPaid:'Ego ọzọ ha kwụrụ', cExtraSub:'Ejikọtaghị ya na ihe ọ bụla.', cShowAllItems:n=>`Gosi ha niile ${n}`, cLeft:'fọdụrụ', cPaidFor:'A kwụrụ maka', cTxN:n=>`Azụmahịa ${n}`, cTxCount:n=>`Azụmahịa ${n}`, cSale:'Ahịa', cFor:r=>`Maka ${r}`, cBought:'Ihe ha zụrụ', cBalance:'Fọdụrụ', cMore:'Ọzọ', cShowAll:n=>`Gosi ha niile ${n}`, cNoTx:'Enweghị ahịa ma ọ bụ ịkwụ ụgwọ.', cSearch:'Chọọ aha ma ọ bụ nọmba', cResults:'Ihe a chọtara', cNoPaid:'Ọ dịbeghị onye kwụchara.', fPaidUp:'Akwụchaala', sRecent:'Nke ọhụrụ', sAZ:'Aha A–Z', moneyToRecover:'Ego m ka ga-anata', toRecover:'Ka anata', homeBg:'Azụ ihuenyo ụlọ', homeBgSub:'Agba na-agbaghasị, ma ọ bụ azụ dị ọcha.', bgColour:'Nwere agba', bgPlain:'Dị ọcha', tagline:'Akwụkwọ ụgwọ na-enyere gị aka ịnata ego gị.', introT:'Nweta ego ndị mmadụ ji gị', introB:'Dee ahịa mbinye ọ bụla, dee ịkwụ ụgwọ ọ bụla, ma zipu ncheta nwere nsọpụrụ n’ụbọchị ịkwụ ụgwọ.',
     i1t:'Dee ahịa mbinye', i1b:'Onye zụrụ, ihe ọ zụrụ, na ego fọdụrụ.', i2t:'Dee ịkwụ ụgwọ ọ bụla', i2b:'Ego fọdụrụ na-agbanwe onwe ya, ọ na-adị mma mgbe niile.', i3t:'Zipu ncheta', i3b:'Site na WhatsApp ma ọ bụ SMS. Ọ dịghị ihe a ga-ezipu na-enweghị gị.',
     introGo:'Dee ahịa m mbụ', tourRow:'Lee njem nkenke', tourLater:'Ma emechaa', tourDoneB:'Emechaala',
     tr1t:'Ego ndị mmadụ ji gị', tr1b:'Nke a bụ ngụkọta ego a ka ji gị. Pịa ya ịhụ onye ji.',
