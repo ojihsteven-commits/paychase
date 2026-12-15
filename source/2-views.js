@@ -305,6 +305,7 @@ function viewDrawer(){
   const blocks=[
     ...(allowed('sale')?[{cls:'owe',act:'startCredit',icon:'goods',label:t('newSale'),tip:t('tipCredit')},
     {cls:'in',act:'startPay',icon:'cashIn',label:t('payment'),tip:t('tipPay')}]:[]),
+    ...(allowed('sales')?[{cls:'b6',act:'go',data:'data-v="sales"',icon:'chart',label:t('salesT'),tip:t('salesSub')}]:[]),
     ...(allowed('out')?[{cls:'outb',act:'startOut',icon:'wallOut',label:t('moneyOut'),tip:t('tipOut')}]:[]),
     {cls:'rem',act:'openRemind',icon:'remind',label:t('remind'),tip:t('tipRemind'),badge:L.due.length||''},
     {cls:'b4',act:'go',data:'data-v="guide"',icon:'map',label:t('guide'),tip:t('tipGuide')},
@@ -478,6 +479,7 @@ function viewMoney(){
   const chip=(k,l)=>`<button class="chip ${per===k?'on':''}" data-act="period" data-p="${k}">${esc(t(l))}</button>`;
   return `<section class="page nodock">
     ${navBar({title:t('myMoney'), large:true, hide:true})}${largeTitle(t('myMoney'), sayBtn(`${t('moneyAtHandSay',sayAmount(mIn),sayAmount(mOut),sayAmount(hand))} ${t('creditGiven')} ${sayAmount(given)}. ${t('stillOwing')} ${sayAmount(owed)}.`,''))}
+    ${allowed('sales')?`<div class="card" style="padding:10px 16px"><button class="btn ghost block" data-act="go" data-v="sales">${svg('chart')}${esc(t('seeAllSales'))}${svg('chev')}</button></div>`:''}
     <div class="periods">${chip('today','today_p')}${chip('week','thisWeek')}${chip('month','thisMonth')}${chip('year','thisYear')}${chip('all','allTime')}</div>
     <div class="hand">
       <div class="hrow2"><span>${esc(t('moneyIn'))}</span><b class="num in">${esc(fmt(mIn))}</b></div>

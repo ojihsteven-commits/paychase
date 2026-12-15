@@ -1151,6 +1151,7 @@ textarea.field{min-height:190px;padding:14px 16px;font-size:16px;line-height:1.5
 .qrbox{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 0 12px}
 .qrsvg{width:min(240px,64vw);height:auto;padding:10px;background:#fff;border-radius:12px;shape-rendering:crispEdges}
 .qrbox p{color:var(--mute);font-size:14px;text-align:center}
+.blk.b6{background:#2E9B4E;color:#fff} .blk.b6 .sfi{color:#2E9B4E}
 </style>
 </head><body><div id="app"></div><div id="toast" aria-live="polite"></div><div id="print"></div>
 <script>//---------------------------------------------------------------------
@@ -5146,6 +5147,7 @@ function viewDrawer(){
   const blocks=[
     ...(allowed('sale')?[{cls:'owe',act:'startCredit',icon:'goods',label:t('newSale'),tip:t('tipCredit')},
     {cls:'in',act:'startPay',icon:'cashIn',label:t('payment'),tip:t('tipPay')}]:[]),
+    ...(allowed('sales')?[{cls:'b6',act:'go',data:'data-v="sales"',icon:'chart',label:t('salesT'),tip:t('salesSub')}]:[]),
     ...(allowed('out')?[{cls:'outb',act:'startOut',icon:'wallOut',label:t('moneyOut'),tip:t('tipOut')}]:[]),
     {cls:'rem',act:'openRemind',icon:'remind',label:t('remind'),tip:t('tipRemind'),badge:L.due.length||''},
     {cls:'b4',act:'go',data:'data-v="guide"',icon:'map',label:t('guide'),tip:t('tipGuide')},
@@ -5319,6 +5321,7 @@ function viewMoney(){
   const chip=(k,l)=>`<button class="chip ${per===k?'on':''}" data-act="period" data-p="${k}">${esc(t(l))}</button>`;
   return `<section class="page nodock">
     ${navBar({title:t('myMoney'), large:true, hide:true})}${largeTitle(t('myMoney'), sayBtn(`${t('moneyAtHandSay',sayAmount(mIn),sayAmount(mOut),sayAmount(hand))} ${t('creditGiven')} ${sayAmount(given)}. ${t('stillOwing')} ${sayAmount(owed)}.`,''))}
+    ${allowed('sales')?`<div class="card" style="padding:10px 16px"><button class="btn ghost block" data-act="go" data-v="sales">${svg('chart')}${esc(t('seeAllSales'))}${svg('chev')}</button></div>`:''}
     <div class="periods">${chip('today','today_p')}${chip('week','thisWeek')}${chip('month','thisMonth')}${chip('year','thisYear')}${chip('all','allTime')}</div>
     <div class="hand">
       <div class="hrow2"><span>${esc(t('moneyIn'))}</span><b class="num in">${esc(fmt(mIn))}</b></div>
@@ -6675,7 +6678,7 @@ window.addEventListener('error', e=>{ console.error(e.error||e.message); });
 const PLAN_ORDER = ['free','pro','business'];
 const PLAN_PRICE = {free:0, pro:300000, business:1000000};   // kobo per month — proposal, change here only
 const TRIAL_DAYS = 30;
-const FEAT = {catalogue:'pro', multi:'pro', quotes:'pro', sales:'pro', export:'pro', desk:'pro',
+const FEAT = {catalogue:'pro', multi:'pro', quotes:'pro', sales:'free', export:'pro', desk:'pro',
   stock:'business', staff:'business', commission:'business', branches:'business', audit:'business',
   qr:'pro', links:'pro', sync:'pro'};
 const SOON = new Set(['branches','audit']);   // need Paychase accounts (Supabase + Paystack)
@@ -6700,6 +6703,11 @@ function can(f){ return !SOON.has(f) && planRank(plan())>=planRank(FEAT[f]||'fre
 /* Locked features open the upgrade sheet; nothing is ever hidden from records already made (PRD §11) */
 function gate(f){ if(can(f)) return true; S.modal={kind:'upsell', f}; render(); return false; }
 const proOn = () => plan()!=='free';
+
+
+/* Filled icons for the menu blocks added by this part */
+SF.chart='<path d="M4 20.5a1 1 0 0 1 0-2h16a1 1 0 1 1 0 2Z"/><rect x="5" y="11" width="3.4" height="6" rx="1"/><rect x="10.3" y="6" width="3.4" height="11" rx="1"/><rect x="15.6" y="3.5" width="3.4" height="13.5" rx="1"/>';
+SF.doc='<path fill-rule="evenodd" d="M6.5 2.5h7.2L19 7.8v11.7A2 2 0 0 1 17 21.5H6.5a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2Zm7 1.6V8h3.9ZM8 12a1 1 0 0 0 0 2h7.5a1 1 0 1 0 0-2Zm0 3.6a1 1 0 0 0 0 2h5a1 1 0 1 0 0-2Z"/>';
 
 /* ---------- Business type (PRD §2.2) ---------- */
 const BIZ_TYPES = [['retail','shop'],['services','people'],['creative','camera'],['professional','doc'],['general','goods']];
@@ -6777,12 +6785,20 @@ const PRO_TR = {
   fr:{plansT:'Formules', planCard:'Votre formule', seePlans:'Voir les formules', planFree:'Gratuit', workspace:'Espace de travail', workspaceSub:'Catalogue, devis, ventes et stock'},
 };
 for(const k in PRO_TR) if(T[k]) Object.assign(T[k], PRO_TR[k]);
+
+/* Sales list is free: its words in every language */
+if(T.en) Object.assign(T.en, {"seeAllSales": "See every sale"});
+if(T.pcm) Object.assign(T.pcm, {"salesT": "Sales", "seeAllSales": "See all di sales", "salesSub": "Every sale, wetin dem don pay and wetin remain.", "salesTot": "Sales", "paidOnThese": "Dem don pay", "stPaid": "Don pay finish", "stPart": "Pay small", "stOwing": "Still owe", "stCancelled": "Cancel", "noSales": "No sale for this time", "allL": "All", "colDate": "Date", "colCust": "Customer", "colItems": "Wetin dem buy", "colTotal": "Total", "colPaid": "Paid", "colBal": "Still owe", "colStatus": "Status", "topSellers": "Wetin sell pass"});
+if(T.ha) Object.assign(T.ha, {"salesT": "Tallace-tallace", "seeAllSales": "Duba duk tallace-tallace", "salesSub": "Kowace siyarwa, abin da aka biya da abin da ya rage.", "salesTot": "Tallace-tallace", "paidOnThese": "An biya", "stPaid": "An biya duka", "stPart": "An biya wani", "stOwing": "Ana bi bashi", "stCancelled": "An soke", "noSales": "Babu siyarwa a wannan lokaci", "allL": "Duka", "colDate": "Kwanan wata", "colCust": "Abokin ciniki", "colItems": "Abin da aka saya", "colTotal": "Jimilla", "colPaid": "An biya", "colBal": "Ya rage", "colStatus": "Matsayi", "topSellers": "Mafi saye"});
+if(T.yo) Object.assign(T.yo, {"salesT": "Ọjà tí a tà", "seeAllSales": "Wo gbogbo ọjà tí a tà", "salesSub": "Gbogbo ọjà tí a tà, ohun tí wọ́n ti san àti ohun tó kù.", "salesTot": "Ọjà tí a tà", "paidOnThese": "Wọ́n ti san", "stPaid": "Wọ́n ti san tán", "stPart": "Wọ́n san díẹ̀", "stOwing": "Wọ́n ṣì jẹ", "stCancelled": "A ti fagilé", "noSales": "Kò sí ọjà tí a tà ní àsìkò yìí", "allL": "Gbogbo", "colDate": "Ọjọ́", "colCust": "Oníbàárà", "colItems": "Ohun tí wọ́n rà", "colTotal": "Àpapọ̀", "colPaid": "Wọ́n san", "colBal": "Ó kù", "colStatus": "Ipò", "topSellers": "Èyí tó tà jù"});
+if(T.ig) Object.assign(T.ig, {"salesT": "Ahịa e rere", "seeAllSales": "Hụ ahịa niile", "salesSub": "Ahịa ọ bụla, ihe a kwụrụ na ihe fọdụrụ.", "salesTot": "Ahịa", "paidOnThese": "A kwụrụ", "stPaid": "A kwụchara", "stPart": "A kwụrụ ụfọdụ", "stOwing": "Ka ji", "stCancelled": "A kagburu", "noSales": "Enweghị ahịa n’oge a", "allL": "Niile", "colDate": "Ụbọchị", "colCust": "Onye ahịa", "colItems": "Ihe ha zụrụ", "colTotal": "Ngụkọta", "colPaid": "A kwụrụ", "colBal": "Fọdụrụ", "colStatus": "Ọnọdụ", "topSellers": "Ndị kachasị ree"});
+if(T.fr) Object.assign(T.fr, {"salesT": "Ventes", "seeAllSales": "Voir toutes les ventes", "salesSub": "Chaque vente, ce qui a été payé et ce qui reste dû.", "salesTot": "Ventes", "paidOnThese": "Payé sur ces ventes", "stPaid": "Payé", "stPart": "Payé en partie", "stOwing": "Dû", "stCancelled": "Annulé", "noSales": "Aucune vente sur cette période", "allL": "Tout", "colDate": "Date", "colCust": "Client", "colItems": "Articles", "colTotal": "Total", "colPaid": "Payé", "colBal": "Reste dû", "colStatus": "Statut", "topSellers": "Meilleures ventes"});
 const planName = p => t('plan'+p[0].toUpperCase()+p.slice(1));
 const lockTag = f => can(f) ? '' : `<i class="ptag ${FEAT[f]}">${esc(SOON.has(f)?t('soonTag'):FEAT[f]==='business'?t('bizTag'):t('proTag'))}</i>`;
 
 /* ---------- Page frame shared by workspace pages ---------- */
 function proPage(title, body, {back='goHome', backLabel, right='', say=''}={}){
-  if(back==='wback' && window.matchMedia && matchMedia('(min-width:768px)').matches) backLabel=t('home');
+  if(back==='wback' && ((window.matchMedia && matchMedia('(min-width:768px)').matches) || !proOn())) backLabel=t('home');
   return `<section class="page wpage">
     ${navBar({back, backLabel:backLabel||t('home'), title, hide:true, right})}
     ${largeTitle(title, say)}${body}</section>`;
@@ -7127,7 +7143,7 @@ function homePanel(){
 /* ---------- Actions ---------- */
 Object.assign(A, {
   wgo:(d)=>{ if(d.f && !can(d.f) && !['catalogue','quotes','sales','stock'].includes(d.v)) return gate(d.f); S.F=null; S.IF=null; S.modal=null; go({v:d.v}); },
-  wback:()=>{ go({v: window.matchMedia('(min-width:768px)').matches ? 'home' : 'hub'}); },
+  wback:()=>{ go({v: (window.matchMedia('(min-width:768px)').matches || !proOn()) ? 'home' : 'hub'}); },
   startTrial:async(d)=>{ if(trialUsed()) return; const p=d.p; const until=addDays(today(),TRIAL_DAYS-1);
     if(linked()){ try{ await rpc('start_trial',{p_business:acct().bid, p_plan:p}); await refreshMembership(); }catch(e){ toast(e.message); return; } }
     await saveMeta({trial:{plan:p, start:today(), until}, trialUsed:true}); toast(t('trialStarted',planName(p),TRIAL_DAYS));
@@ -7258,10 +7274,20 @@ async function ensureToken(){
 /* ---------- Commit hooks (called by core commit) ---------- */
 function beforeSave(r){
   if(!linked()) return;
-  if(r.t==='meta'){ if(BIZ_FIELDS.some(k=>JSON.stringify(r[k])!==JSON.stringify(S.meta[k]))) r.bizUpd=Date.now(); return; }
+  if(r.t==='meta'){ if(BIZ_FIELDS.some(k=>JSON.stringify(r[k])!==JSON.stringify(S.meta[k]))){ r.bizUpd=Date.now(); bizDirty=true; } return; }
   if(!r._pulled && !r.by && ['debt','pay','exp','quote','rem','stk','cset'].includes(r.t)){ r.by=acct().uid; r.byName=acct().name||''; }
 }
-function afterCommit(recs){ if(linked() && recs.some(r=>r.t!=='meta' || r.bizUpd)) syncSoon(); }
+/* Sync only when a real record or the business profile changed. (Every sync saves its own
+   bookkeeping in meta; reacting to that made the app sync and redraw every two seconds.) */
+let bizDirty=false;
+function afterCommit(recs){ if(!linked()) return; if(recs.some(r=>r.t!=='meta') || bizDirty){ bizDirty=false; syncSoon(); } }
+/* Redraw after a background sync only when nothing is in the way: an open menu, a sheet,
+   a field being typed in, or a step-by-step flow. Otherwise wait for a quiet moment. */
+function quietRender(){
+  const busy=document.querySelector('.drawer.open') || S.F || (S.modal && S.modal.kind!=='plink') || (document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
+  if(busy){ S.needRender=true; return; } S.needRender=false; render();
+}
+setInterval(()=>{ if(S.needRender) quietRender(); }, 1500);
 
 /* ---------- Sync: push new facts, pull everyone else's ---------- */
 let syncTimer=null, syncing=false, syncAgain=false;
@@ -7304,7 +7330,7 @@ async function pushRecs(){
   await saveMeta({acct:{...acct(), pushedTs:T0}});
 }
 async function pullRecs(){
-  let cursor=acct().cursor||0;
+  let cursor=acct().cursor||0, changed=false;
   for(let guard=0; guard<50; guard++){
     const rows=await api(`/rest/v1/records?select=id,t,body,upd,rev,created_by&business_id=eq.${acct().bid}&rev=gt.${cursor}&order=rev.asc&limit=1000`);
     if(!rows || !rows.length) break;
@@ -7317,10 +7343,11 @@ async function pullRecs(){
       put.push({...row.body, id:row.id, t:row.t, by:row.body.by||row.created_by||null, _pulled:true, _pulledUpd:row.upd||0});
     }
     if(put.length) await DB.put(put), put.forEach(r=>S.recs.set(r.id,r));
+    if(put.length || metaPatch) changed=true;
     await saveMeta({...(metaPatch||{}), acct:{...acct(), cursor}});   // also re-derives
     if(rows.length<1000) break;
   }
-  if(!S.F && !S.modal) render(); else if(S.modal && S.modal.kind==='plink') render();
+  if(changed) quietRender();
 }
 setInterval(()=>{ if(linked() && document.visibilityState==='visible') syncNow(); }, 30000);
 window.addEventListener('online', ()=>syncSoon(500));

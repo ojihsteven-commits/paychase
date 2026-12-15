@@ -80,10 +80,20 @@ async function ensureToken(){
 /* ---------- Commit hooks (called by core commit) ---------- */
 function beforeSave(r){
   if(!linked()) return;
-  if(r.t==='meta'){ if(BIZ_FIELDS.some(k=>JSON.stringify(r[k])!==JSON.stringify(S.meta[k]))) r.bizUpd=Date.now(); return; }
+  if(r.t==='meta'){ if(BIZ_FIELDS.some(k=>JSON.stringify(r[k])!==JSON.stringify(S.meta[k]))){ r.bizUpd=Date.now(); bizDirty=true; } return; }
   if(!r._pulled && !r.by && ['debt','pay','exp','quote','rem','stk','cset'].includes(r.t)){ r.by=acct().uid; r.byName=acct().name||''; }
 }
-function afterCommit(recs){ if(linked() && recs.some(r=>r.t!=='meta' || r.bizUpd)) syncSoon(); }
+/* Sync only when a real record or the business profile changed. (Every sync saves its own
+   bookkeeping in meta; reacting to that made the app sync and redraw every two seconds.) */
+let bizDirty=false;
+function afterCommit(recs){ if(!linked()) return; if(recs.some(r=>r.t!=='meta') || bizDirty){ bizDirty=false; syncSoon(); } }
+/* Redraw after a background sync only when nothing is in the way: an open menu, a sheet,
+   a field being typed in, or a step-by-step flow. Otherwise wait for a quiet moment. */
+function quietRender(){
+  const busy=document.querySelector('.drawer.open') || S.F || (S.modal && S.modal.kind!=='plink') || (document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
+  if(busy){ S.needRender=true; return; } S.needRender=false; render();
+}
+setInterval(()=>{ if(S.needRender) quietRender(); }, 1500);
 
 /* ---------- Sync: push new facts, pull everyone else's ---------- */
 let syncTimer=null, syncing=false, syncAgain=false;
@@ -126,7 +136,7 @@ async function pushRecs(){
   await saveMeta({acct:{...acct(), pushedTs:T0}});
 }
 async function pullRecs(){
-  let cursor=acct().cursor||0;
+  let cursor=acct().cursor||0, changed=false;
   for(let guard=0; guard<50; guard++){
     const rows=await api(`/rest/v1/records?select=id,t,body,upd,rev,created_by&business_id=eq.${acct().bid}&rev=gt.${cursor}&order=rev.asc&limit=1000`);
     if(!rows || !rows.length) break;
@@ -139,10 +149,11 @@ async function pullRecs(){
       put.push({...row.body, id:row.id, t:row.t, by:row.body.by||row.created_by||null, _pulled:true, _pulledUpd:row.upd||0});
     }
     if(put.length) await DB.put(put), put.forEach(r=>S.recs.set(r.id,r));
+    if(put.length || metaPatch) changed=true;
     await saveMeta({...(metaPatch||{}), acct:{...acct(), cursor}});   // also re-derives
     if(rows.length<1000) break;
   }
-  if(!S.F && !S.modal) render(); else if(S.modal && S.modal.kind==='plink') render();
+  if(changed) quietRender();
 }
 setInterval(()=>{ if(linked() && document.visibilityState==='visible') syncNow(); }, 30000);
 window.addEventListener('online', ()=>syncSoon(500));

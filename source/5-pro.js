@@ -10,7 +10,7 @@
 const PLAN_ORDER = ['free','pro','business'];
 const PLAN_PRICE = {free:0, pro:300000, business:1000000};   // kobo per month — proposal, change here only
 const TRIAL_DAYS = 30;
-const FEAT = {catalogue:'pro', multi:'pro', quotes:'pro', sales:'pro', export:'pro', desk:'pro',
+const FEAT = {catalogue:'pro', multi:'pro', quotes:'pro', sales:'free', export:'pro', desk:'pro',
   stock:'business', staff:'business', commission:'business', branches:'business', audit:'business',
   qr:'pro', links:'pro', sync:'pro'};
 const SOON = new Set(['branches','audit']);   // need Paychase accounts (Supabase + Paystack)
@@ -35,6 +35,11 @@ function can(f){ return !SOON.has(f) && planRank(plan())>=planRank(FEAT[f]||'fre
 /* Locked features open the upgrade sheet; nothing is ever hidden from records already made (PRD §11) */
 function gate(f){ if(can(f)) return true; S.modal={kind:'upsell', f}; render(); return false; }
 const proOn = () => plan()!=='free';
+
+
+/* Filled icons for the menu blocks added by this part */
+SF.chart='<path d="M4 20.5a1 1 0 0 1 0-2h16a1 1 0 1 1 0 2Z"/><rect x="5" y="11" width="3.4" height="6" rx="1"/><rect x="10.3" y="6" width="3.4" height="11" rx="1"/><rect x="15.6" y="3.5" width="3.4" height="13.5" rx="1"/>';
+SF.doc='<path fill-rule="evenodd" d="M6.5 2.5h7.2L19 7.8v11.7A2 2 0 0 1 17 21.5H6.5a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2Zm7 1.6V8h3.9ZM8 12a1 1 0 0 0 0 2h7.5a1 1 0 1 0 0-2Zm0 3.6a1 1 0 0 0 0 2h5a1 1 0 1 0 0-2Z"/>';
 
 /* ---------- Business type (PRD §2.2) ---------- */
 const BIZ_TYPES = [['retail','shop'],['services','people'],['creative','camera'],['professional','doc'],['general','goods']];
@@ -112,12 +117,20 @@ const PRO_TR = {
   fr:{plansT:'Formules', planCard:'Votre formule', seePlans:'Voir les formules', planFree:'Gratuit', workspace:'Espace de travail', workspaceSub:'Catalogue, devis, ventes et stock'},
 };
 for(const k in PRO_TR) if(T[k]) Object.assign(T[k], PRO_TR[k]);
+
+/* Sales list is free: its words in every language */
+if(T.en) Object.assign(T.en, {"seeAllSales": "See every sale"});
+if(T.pcm) Object.assign(T.pcm, {"salesT": "Sales", "seeAllSales": "See all di sales", "salesSub": "Every sale, wetin dem don pay and wetin remain.", "salesTot": "Sales", "paidOnThese": "Dem don pay", "stPaid": "Don pay finish", "stPart": "Pay small", "stOwing": "Still owe", "stCancelled": "Cancel", "noSales": "No sale for this time", "allL": "All", "colDate": "Date", "colCust": "Customer", "colItems": "Wetin dem buy", "colTotal": "Total", "colPaid": "Paid", "colBal": "Still owe", "colStatus": "Status", "topSellers": "Wetin sell pass"});
+if(T.ha) Object.assign(T.ha, {"salesT": "Tallace-tallace", "seeAllSales": "Duba duk tallace-tallace", "salesSub": "Kowace siyarwa, abin da aka biya da abin da ya rage.", "salesTot": "Tallace-tallace", "paidOnThese": "An biya", "stPaid": "An biya duka", "stPart": "An biya wani", "stOwing": "Ana bi bashi", "stCancelled": "An soke", "noSales": "Babu siyarwa a wannan lokaci", "allL": "Duka", "colDate": "Kwanan wata", "colCust": "Abokin ciniki", "colItems": "Abin da aka saya", "colTotal": "Jimilla", "colPaid": "An biya", "colBal": "Ya rage", "colStatus": "Matsayi", "topSellers": "Mafi saye"});
+if(T.yo) Object.assign(T.yo, {"salesT": "Ọjà tí a tà", "seeAllSales": "Wo gbogbo ọjà tí a tà", "salesSub": "Gbogbo ọjà tí a tà, ohun tí wọ́n ti san àti ohun tó kù.", "salesTot": "Ọjà tí a tà", "paidOnThese": "Wọ́n ti san", "stPaid": "Wọ́n ti san tán", "stPart": "Wọ́n san díẹ̀", "stOwing": "Wọ́n ṣì jẹ", "stCancelled": "A ti fagilé", "noSales": "Kò sí ọjà tí a tà ní àsìkò yìí", "allL": "Gbogbo", "colDate": "Ọjọ́", "colCust": "Oníbàárà", "colItems": "Ohun tí wọ́n rà", "colTotal": "Àpapọ̀", "colPaid": "Wọ́n san", "colBal": "Ó kù", "colStatus": "Ipò", "topSellers": "Èyí tó tà jù"});
+if(T.ig) Object.assign(T.ig, {"salesT": "Ahịa e rere", "seeAllSales": "Hụ ahịa niile", "salesSub": "Ahịa ọ bụla, ihe a kwụrụ na ihe fọdụrụ.", "salesTot": "Ahịa", "paidOnThese": "A kwụrụ", "stPaid": "A kwụchara", "stPart": "A kwụrụ ụfọdụ", "stOwing": "Ka ji", "stCancelled": "A kagburu", "noSales": "Enweghị ahịa n’oge a", "allL": "Niile", "colDate": "Ụbọchị", "colCust": "Onye ahịa", "colItems": "Ihe ha zụrụ", "colTotal": "Ngụkọta", "colPaid": "A kwụrụ", "colBal": "Fọdụrụ", "colStatus": "Ọnọdụ", "topSellers": "Ndị kachasị ree"});
+if(T.fr) Object.assign(T.fr, {"salesT": "Ventes", "seeAllSales": "Voir toutes les ventes", "salesSub": "Chaque vente, ce qui a été payé et ce qui reste dû.", "salesTot": "Ventes", "paidOnThese": "Payé sur ces ventes", "stPaid": "Payé", "stPart": "Payé en partie", "stOwing": "Dû", "stCancelled": "Annulé", "noSales": "Aucune vente sur cette période", "allL": "Tout", "colDate": "Date", "colCust": "Client", "colItems": "Articles", "colTotal": "Total", "colPaid": "Payé", "colBal": "Reste dû", "colStatus": "Statut", "topSellers": "Meilleures ventes"});
 const planName = p => t('plan'+p[0].toUpperCase()+p.slice(1));
 const lockTag = f => can(f) ? '' : `<i class="ptag ${FEAT[f]}">${esc(SOON.has(f)?t('soonTag'):FEAT[f]==='business'?t('bizTag'):t('proTag'))}</i>`;
 
 /* ---------- Page frame shared by workspace pages ---------- */
 function proPage(title, body, {back='goHome', backLabel, right='', say=''}={}){
-  if(back==='wback' && window.matchMedia && matchMedia('(min-width:768px)').matches) backLabel=t('home');
+  if(back==='wback' && ((window.matchMedia && matchMedia('(min-width:768px)').matches) || !proOn())) backLabel=t('home');
   return `<section class="page wpage">
     ${navBar({back, backLabel:backLabel||t('home'), title, hide:true, right})}
     ${largeTitle(title, say)}${body}</section>`;
@@ -462,7 +475,7 @@ function homePanel(){
 /* ---------- Actions ---------- */
 Object.assign(A, {
   wgo:(d)=>{ if(d.f && !can(d.f) && !['catalogue','quotes','sales','stock'].includes(d.v)) return gate(d.f); S.F=null; S.IF=null; S.modal=null; go({v:d.v}); },
-  wback:()=>{ go({v: window.matchMedia('(min-width:768px)').matches ? 'home' : 'hub'}); },
+  wback:()=>{ go({v: (window.matchMedia('(min-width:768px)').matches || !proOn()) ? 'home' : 'hub'}); },
   startTrial:async(d)=>{ if(trialUsed()) return; const p=d.p; const until=addDays(today(),TRIAL_DAYS-1);
     if(linked()){ try{ await rpc('start_trial',{p_business:acct().bid, p_plan:p}); await refreshMembership(); }catch(e){ toast(e.message); return; } }
     await saveMeta({trial:{plan:p, start:today(), until}, trialUsed:true}); toast(t('trialStarted',planName(p),TRIAL_DAYS));
