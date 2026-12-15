@@ -291,7 +291,7 @@ function viewHome(){
         <b class="htitle">${esc(S.meta.shopName||'Paychase')}</b>
         <button class="hhelp" data-act="tourStart" aria-label="${esc(t('tourRow'))}" data-tip="${esc(t('tourRow'))}">?</button>
       </div>
-      <p class="hgreet"><b>${esc(greet())}</b> · <span id="hclock">${esc(clockLine())}</span></p>
+      <p class="hgreet"><b>${esc(greet())}</b> · <span id="hdate">${esc(dateLine())}</span> · <span id="hclock">${esc(nowHM())}</span></p>
       ${owing.length?`<label class="gsearch">${svg('search')}<span class="sr">${esc(t('search'))}</span><input id="q" type="search" autocomplete="off" placeholder="${esc(t('search'))}" value="${esc(S.q)}" data-in="q"></label>`:''}
       <button class="hbal" data-act="go" data-v="owing" data-tip="${esc(t('tipOwing'))}">
         <span class="hb-av">${shopAv}</span>
@@ -314,8 +314,8 @@ function viewHome(){
 /* Greeting + live clock under the shop name; intro card that explains the app to a new user */
 function fmtTime(at){ try{ return new Date(at).toLocaleTimeString(numLoc()==='fr-FR'?'fr-FR':'en-GB',{hour:'2-digit',minute:'2-digit',timeZone:S.meta.tz||undefined}); }catch(e){ return new Date(at).toTimeString().slice(0,5); } }
 function greet(){ const h=+nowHM().slice(0,2); return t(h<12?'gMorning':h<17?'gAfternoon':'gEvening'); }
-function clockLine(){ const td=today(); let d; try{ d=new Date(td+'T12:00:00Z').toLocaleDateString(dateLoc(),{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}); }catch(e){ d=td; } return `${d} · ${nowHM()}`; }
-setInterval(()=>{ const c=document.getElementById('hclock'); if(c) c.textContent=clockLine(); }, 20000);
+function dateLine(){ const td=today(); try{ return new Date(td+'T12:00:00Z').toLocaleDateString(dateLoc(),{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}); }catch(e){ return td; } }
+setInterval(()=>{ const c=document.getElementById('hclock'); if(c) c.textContent=nowHM(); const d=document.getElementById('hdate'); if(d) d.textContent=dateLine(); }, 20000);
 function introCard(){
   const steps=[['goods','owe','i1t','i1b'],['cashIn','in','i2t','i2b'],['remind','rem','i3t','i3b']];
   return `<div class="intro">
@@ -325,72 +325,47 @@ function introCard(){
     ${S.recs.size===0?`<button class="linkbtn" data-act="demo">${esc(t('demo'))}</button>`:''}
   </div>`;
 }
-/* ---------- Quick guide: the core loop as a picture map + illustrated steps ---------- */
-const GUIDE = [
-  {n:1, c:'#F0A23B', d:'#C9711C', icon:'basket', act:'startCredit'},
-  {n:2, c:'#7A78F0', d:'#5856D6', icon:'calendar'},
-  {n:3, c:'#4BA3F0', d:'#1F74D0', icon:'bell'},
-  {n:4, c:'#3B8FD9', d:'#1F5FA3', icon:'bubble', act:'openRemind'},
-  {n:5, c:'#6CCB72', d:'#2E9B4E', icon:'banknote', act:'startPay'},
-  {n:6, c:'#34C07A', d:'#1E8A55', icon:'seal'},
-];
-function guideArt(n){
-  const g=GUIDE[n-1], id='ga'+n;
-  const phone=(x,y,inner)=>`<g transform="translate(${x} ${y})"><rect width="96" height="150" rx="18" fill="#1D222B"/><rect x="5" y="5" width="86" height="140" rx="14" fill="#F7F8FA"/><rect x="34" y="9" width="28" height="5" rx="2.5" fill="#1D222B"/>${inner}</g>`;
-  const tile=(x,y,s,icon,col)=>`<g transform="translate(${x} ${y})"><rect width="${s}" height="${s}" rx="${s*.27}" fill="#fff" filter="url(#${id}s)"/><svg x="${s*.2}" y="${s*.2}" width="${s*.6}" height="${s*.6}" viewBox="0 0 24 24" fill="${col}">${SF[icon]}</svg></g>`;
-  const defs=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${g.c}"/><stop offset="1" stop-color="${g.d}"/></linearGradient><filter id="${id}s" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity=".22"/></filter></defs>`;
-  const bg=`<rect width="320" height="180" rx="22" fill="url(#${id})"/><circle cx="280" cy="24" r="60" fill="#fff" opacity=".08"/><circle cx="30" cy="170" r="70" fill="#fff" opacity=".07"/>`;
-  const lines=(x,y,w,c='#C9CED6')=>`<rect x="${x}" y="${y}" width="${w}" height="6" rx="3" fill="${c}"/>`;
-  let body='';
-  if(n===1) body = phone(112,15,`<circle cx="24" cy="34" r="10" fill="#C9CED6"/>${lines(40,28,40)}${lines(40,38,28,'#E2E5EA')}
-      <rect x="10" y="56" width="76" height="30" rx="8" fill="#FFF3E2"/><text x="48" y="76" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-size="15" font-weight="700" fill="#C9711C">₦25,000</text>
-      ${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${12+c*25}" y="${94+r*15}" width="21" height="11" rx="3" fill="#E9ECF1"/>`).join('')).join('')}`)
-      + tile(26,48,58,'basket',g.d) + tile(236,86,46,'banknote','#2E9B4E');
-  if(n===2) body = `<g transform="translate(92 22)"><rect width="136" height="136" rx="20" fill="#fff" filter="url(#${id}s)"/><rect width="136" height="34" rx="20" fill="#FF3B30"/><rect y="20" width="136" height="14" fill="#FF3B30"/>
-      ${lines(46,13,44,'#fff')}${[0,1,2,3].map(r=>[0,1,2,3,4].map(c=>{ const on=r===2&&c===3; return `<circle cx="${18+c*25}" cy="${54+r*22}" r="${on?11:4}" fill="${on?g.d:'#D5D9E0'}"/>`; }).join('')).join('')}
-      <text x="93" y="102" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-size="11" font-weight="700" fill="#fff">✓</text></g>` + tile(236,30,44,'bell','#1F74D0');
-  if(n===3) body = phone(112,15,`<rect x="8" y="34" width="80" height="44" rx="12" fill="#fff" stroke="#E6E8EC"/>${logoSvg(14).replace('<svg class="logo"','<svg x="14" y="40"')}
-      ${lines(32,42,30,'#9AA1AD')}${lines(14,60,66)}${lines(14,69,48,'#E2E5EA')}
-      <rect x="8" y="86" width="80" height="44" rx="12" fill="#fff" stroke="#E6E8EC" opacity=".55"/>${lines(14,96,60,'#E2E5EA')}`)
-      + tile(30,40,58,'bell',g.d) + `<circle cx="80" cy="42" r="11" fill="#FF3B30"/><text x="80" y="46.5" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-size="12" font-weight="700" fill="#fff">3</text>`;
-  if(n===4) body = `<g transform="translate(60 26)"><path d="M0 14a14 14 0 0 1 14-14h120a14 14 0 0 1 14 14v40a14 14 0 0 1-14 14H28l-14 12V68A14 14 0 0 1 0 54Z" fill="#fff" filter="url(#${id}s)"/>${lines(16,16,110)}${lines(16,30,92)}${lines(16,44,70,'#E2E5EA')}</g>
-      <g transform="translate(118 108)"><path d="M0 12a12 12 0 0 1 12-12h70a12 12 0 0 1 12 12v18a12 12 0 0 1-12 12H12A12 12 0 0 1 0 30Z" fill="#DCF8C6"/>${lines(12,12,58,'#A9D99A')}${lines(12,24,40,'#C3E8B5')}</g>
-      <circle cx="252" cy="130" r="22" fill="#25D366" filter="url(#${id}s)"/><path d="M243 130l18-8-6 18-3-7Z" fill="#fff"/>`;
-  if(n===5) body = tile(40,52,64,'banknote',g.d) + `<g transform="translate(124 30)"><rect width="150" height="112" rx="18" fill="#fff" filter="url(#${id}s)"/>
-      <svg x="14" y="14" width="26" height="26" viewBox="0 0 24 24" fill="#5A6372"><path d="M3 9.5 12 4l9 5.5ZM5 11h2.5v7H5Zm5.2 0h2.5v7h-2.5Zm5.3 0H18v7h-2.5ZM3 19.5h18V21H3Z"/></svg>
-      ${lines(48,18,70,'#9AA1AD')}${lines(48,30,48,'#E2E5EA')}
-      <rect x="14" y="56" width="122" height="38" rx="12" fill="#E6F7EA"/><circle cx="34" cy="75" r="11" fill="#34C759"/><path d="M28.5 75.5l3.5 3.5 6.5-7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="96" y="80" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-size="15" font-weight="700" fill="#1E7A3A">+₦20,000</text></g>`;
-  if(n===6) body = `<g transform="translate(160 90)"><circle r="56" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="12"/><circle r="56" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-dasharray="352" stroke-dashoffset="0" transform="rotate(-90)"/>
-      <circle r="38" fill="#fff" filter="url(#${id}s)"/><path d="M-15 1l10 10 21-22" stroke="${g.d}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
-      ${[[52,40,'#FFD60A'],[262,52,'#fff'],[70,140,'#fff'],[250,138,'#FFD60A'],[92,70,'#FF9F0A'],[236,96,'#fff']].map(([x,y,c],i)=>`<rect x="${x}" y="${y}" width="9" height="9" rx="2" fill="${c}" transform="rotate(${i*25} ${x} ${y})" opacity=".9"/>`).join('')}
-      <text x="160" y="170" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-size="13" font-weight="700" fill="#fff">₦0</text>`;
-  return `<svg class="gart" viewBox="0 0 320 180" role="img" aria-label="${esc(t('g'+n+'t'))}">${defs}${bg}${body}</svg>`;
-}
-function guideMap(){
-  const cx=160, cy=150, R=104;
-  const pos=GUIDE.map((g,i)=>{ const a=(-90+i*60)*Math.PI/180; return [cx+R*Math.cos(a), cy+R*Math.sin(a)]; });
-  const arcs=pos.map((p,i)=>{ const q=pos[(i+1)%6]; return `<path d="M${p[0]} ${p[1]} A${R} ${R} 0 0 1 ${q[0]} ${q[1]}" fill="none" stroke="var(--line2,#999)" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>`; }).join('');
-  const nodes=GUIDE.map((g,i)=>{ const [x,y]=pos[i]; return `<a class="gnode" href="#g-step-${g.n}" data-act="guideJump" data-n="${g.n}" aria-label="${esc(t('stepN',g.n))}: ${esc(t('g'+g.n+'t'))}">
-      <circle cx="${x}" cy="${y}" r="27" fill="${g.d}"/><circle cx="${x}" cy="${y}" r="27" fill="url(#gm${g.n})"/>
-      <svg x="${x-13}" y="${y-13}" width="26" height="26" viewBox="0 0 24 24" fill="#fff">${SF[g.icon]}</svg>
-      <circle cx="${x+20}" cy="${y-20}" r="10" fill="#fff"/><text x="${x+20}" y="${y-16}" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-size="12" font-weight="700" fill="${g.d}">${g.n}</text></a>`; }).join('');
-  const grads=GUIDE.map(g=>`<linearGradient id="gm${g.n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${g.c}"/><stop offset="1" stop-color="${g.d}" stop-opacity="0"/></linearGradient>`).join('');
-  return `<svg class="gmap" viewBox="0 0 320 300" role="img" aria-label="${esc(t('guideSub'))}"><defs>${grads}</defs>${arcs}
-    <g transform="translate(${cx-30} ${cy-42})">${logoSvg(60).replace('<svg class="logo"','<svg class="logo" x="0" y="0"')}</g>
-    <text x="${cx}" y="${cy+40}" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-size="14" font-weight="600" fill="currentColor">Paychase</text>${nodes}</svg>`;
+/* ---------- Quick guide: Apple "Tips" style — a short intro, then grouped lists of steps ---------- */
+function guideSections(){
+  const linksOk=linked()&&can('links');
+  return [
+    {h:'gSecBasics', rows:[
+      {n:1, c:'#FF9500', t:'g1t', b:'g1b', act:allowed('sale')?'startCredit':''},
+      {n:2, c:'#5856D6', t:'g2t', b:'g2b'},
+      {n:3, c:'#007AFF', t:'g3t', b:'g3b', act:'tab', data:'data-v="inbox"'},
+      {n:4, c:'#34AADC', t:'g4t', b:'g4b', act:'openRemind'},
+      {n:5, c:'#34C759', t:'g5t', b:'g5b', act:allowed('pay')?'startPay':''},
+      {n:6, c:'#30B0C7', t:'g6t', b:'g6b'},
+    ]},
+    {h:'gSecFind', rows:[
+      {ic:'ledger', c:'#FF9500', t:'f1t', b:'f1b', act:'tab', data:'data-v="owing"'},
+      {ic:'share', c:'#007AFF', t:'f4t', b:'f4b', act:'tab', data:'data-v="owing"'},
+      {ic:'bell', c:'#FF3B30', t:'f2t', b:'f2b', act:'tab', data:'data-v="inbox"'},
+      ...(allowed('money')?[{ic:'chart', c:'#34C759', t:'f3t', b:'f3b', act:'tab', data:'data-v="money"'}]:[]),
+    ]},
+    {h:'gSecMore', rows:[
+      ...(linksOk?[{ic:'transfer', c:'#0BA4DB', t:'m1t', b:'m1b', act:allowed('pay')?'startPay':''}]:[]),
+      ...(allowed('out')?[{ic:'wallOut', c:'#FF3B30', t:'m2t', b:'m2b', act:'startOut'}]:[]),
+      ...(allowed('sales')?[{ic:'chart', c:'#30B0C7', t:'m3t', b:'m3b', act:'go', data:'data-v="sales"'}]:[]),
+    ]},
+    {h:'gSecSafe', rows:[
+      {ic:'download', c:'#30B0C7', t:'s1t', b:'s1b', act:'shopSec', data:'data-v="bak"'},
+      {ic:'lock', c:'#8E8E93', t:'s2t', b:'s2b', act:'shopSec', data:'data-v="pin"'},
+      {ic:'check', c:'#34C759', t:'s3t', b:'s3b'},
+    ]},
+  ].filter(s=>s.rows.length);
 }
 function viewGuide(){
-  return `<section class="page guide">
-    ${navBar({back:'goBack', backLabel:t('home'), title:t('guide'), hide:true, right:homeBtn()})}
-    ${largeTitle(t('guide'), sayBtn(GUIDE.map(g=>`${t('stepN',g.n)}. ${t('g'+g.n+'t')}. ${t('g'+g.n+'b')}`).join(' '),'guide'))}
-    <p class="gsub">${esc(t('guideSub'))}</p>
-    <div class="gmapwrap">${guideMap()}<p class="gloop">${svg('undo')}${esc(t('loopNote'))}</p></div>
-    <ol class="gsteps">${GUIDE.map(g=>`<li class="gstep" id="g-step-${g.n}" style="--gc:${g.d};--i:${g.n}">
-      ${guideArt(g.n)}
-      <div class="gtext"><span class="gnum">${esc(t('stepN',g.n))}</span><h2>${esc(t('g'+g.n+'t'))}</h2><p>${esc(t('g'+g.n+'b'))}</p>
-        <div class="gacts">${sayBtn(`${t('g'+g.n+'t')}. ${t('g'+g.n+'b')}`,'g'+g.n,'say','g'+g.n)}${g.act?`<button class="btn sm gtry" data-act="${g.act}">${esc(t('tryIt'))}${svg('chev')}</button>`:''}</div></div></li>`).join('')}</ol>
-    <div class="gend"><button class="btn block" data-act="startCredit">${sfIcon('goods')}${esc(t('guideStart'))}</button></div>
+  const row=r=>`<div class="gtip">
+      <span class="gtic" style="background:${r.c}">${r.n?`<b>${r.n}</b>`:svg(r.ic)}</span>
+      <div class="gtb"><b>${esc(t(r.t))}</b><p>${esc(t(r.b))}</p>${r.act?`<button class="gshow" data-act="${r.act}" ${r.data||''}>${esc(t('gShow'))}${svg('chev')}</button>`:''}</div>
+      ${sayBtn(`${t(r.t)}. ${t(r.b)}`,'',`gsay`, 'gd_'+r.t)}</div>`;
+  return `<section class="page nodock guide2">
+    ${navBar({back:'goBack', backLabel:t('home'), title:t('guide'), hide:true})}${largeTitle(t('guide'))}
+    <div class="ghero">${logoSvg(52)}<b>${esc(t('gHero'))}</b><p>${esc(t('gHeroB'))}</p>
+      <button class="btn block gtour" data-act="tourStart">${esc(t('tourRow'))}</button></div>
+    ${guideSections().map(sec=>`<p class="ghead">${esc(t(sec.h))}</p><div class="sgroup gtips">${sec.rows.map(row).join('')}</div>`).join('')}
+    <p class="sfoot">${esc(t('gFoot'))}</p>
   </section>`;
 }
 /* Side panel: slides out from the menu button, blocks drop in one after another */
@@ -577,7 +552,9 @@ function viewMoney(){
   const chip=(k,l)=>`<button class="chip ${per===k?'on':''}" data-act="period" data-p="${k}">${esc(t(l))}</button>`;
   return `<section class="page nodock">
     ${navBar({title:t('myMoney'), large:true, hide:true})}${largeTitle(t('myMoney'), sayBtn(`${t('moneyAtHandSay',sayAmount(mIn),sayAmount(mOut),sayAmount(hand))} ${t('creditGiven')} ${sayAmount(given)}. ${t('stillOwing')} ${sayAmount(owed)}.`,''))}
-    <div class="periods">${chip('today','today_p')}${chip('week','thisWeek')}${chip('month','thisMonth')}${chip('year','thisYear')}${chip('all','allTime')}</div>
+    <div class="pfilter"><label class="pbtn">${svg('calendar')}<span>${esc(t(({today:'today_p',week:'thisWeek',month:'thisMonth',year:'thisYear',all:'allTime'})[per]||'today_p'))}</span>${svg('chev','pchev')}
+      <select data-sel="period" aria-label="${esc(t('periodL'))}">${[['today','today_p'],['week','thisWeek'],['month','thisMonth'],['year','thisYear'],['all','allTime']].map(([k,l])=>`<option value="${k}" ${per===k?'selected':''}>${esc(t(l))}</option>`).join('')}</select></label>
+      <span class="prange">${esc(from?(from===td?fmtDate(td,true):`${fmtDate(from)} – ${fmtDate(td)}`):t('allTime'))}</span></div>
     <div class="hand">
       <div class="hrow2"><span>${esc(t('moneyIn'))}</span><b class="num in">${esc(fmt(mIn))}</b></div>
       <button class="hrow2 link" data-act="startOut"><span>${esc(t('moneyOut'))} <small>+</small></span><b class="num out">−${esc(fmt(mOut))}</b></button>

@@ -581,6 +581,7 @@ async function boot(){
     if(el.dataset.metaOnb) S.meta[el.dataset.metaOnb]=el.value;
   });
   document.addEventListener('change', e=>{ const k=e.target.dataset.meta; if(k) saveMeta({[k]:e.target.value.trim()});
+    if(e.target.dataset.sel==='period'){ S.period=e.target.value; render(); return; }
     if(e.target.dataset.sel==='owingSort'){ S.owingSort=e.target.value; S.enterList=true; render(); return; }
     const sc=e.target.dataset.soc; if(sc){ const [i,f]=sc.split('.'); const l=socialRows().map(x=>({...x})); if(l[i]){ l[i][f]=f==='handle'?cleanHandle(e.target.value):e.target.value; if(f==='handle') e.target.value=l[i][f]; saveMeta({bizSocials:l}); } } });
   document.addEventListener('keydown', e=>{ if(e.key==='Escape' && document.querySelector('.drawer.open')){ toggleDrawer(false); return; }
