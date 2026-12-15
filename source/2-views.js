@@ -131,29 +131,81 @@ function owingInfo(p){
   const group = late?'late' : !firstDue?'nodate' : firstDue<=addDays(td,7)?'soon':'later';
   return {open, firstDue, late, days, total, paid, group, oldest:open[0]?open[0].day:td};
 }
+/* ---------- To recover: one list of customers; tap a name to open their history in place ---------- */
+function custTx(p){
+  /* Money events only (sales and payments), newest first, grouped by day */
+  const ev=[];
+  for(const d of p.debts) if(!d.rev) ev.push({at:d.at, day:d.day, k:'sale', d});
+  for(const y of p.pays) if(!y.rev && y.state!=='Rejected') ev.push({at:y.at, day:y.day, k:'pay', y});
+  return ev.sort((a,b)=>b.at-a.at);
+}
+function custPanel(p, i){
+  const ev=custTx(p), lim=S.custAll===p.id?ev.length:12;
+  const bought=p.debts.filter(d=>!d.rev).reduce((a,d)=>a+d.amount,0);
+  const paidAll=p.pays.filter(y=>!y.rev && y.state==='Confirmed').reduce((a,y)=>a+y.amount,0);
+  const act=(cls,act,icon,label,extra='')=>`<button class="cact ${cls}" data-act="${act}" data-pid="${p.id}" ${extra}><span>${sfIcon(icon)}</span>${esc(label)}</button>`;
+  let rows='', last='';
+  for(const e of ev.slice(0,lim)){
+    if(e.day!==last){ last=e.day; rows+=`<li class="cday">${esc(fmtDate(e.day,true))}</li>`; }
+    if(e.k==='sale'){ const d=e.d;
+      const items=(d.items&&d.items.length)?`<ul class="citems">${d.items.map(it=>`<li><span>${it.qty>1?`${it.qty} × `:''}${esc(it.desc)}</span><b class="num">${esc(fmt(it.price*it.qty))}</b></li>`).join('')}</ul>`:'';
+      const st=d.bal===0?`<span class="cst ok">${svg('check')}${esc(t('stPaid'))}</span>`:d.paidAmt?`<span class="cst part">${esc(t('stillOwing'))} ${esc(fmt(d.bal))}</span>`:`<span class="cst owe">${esc(t('stOwing'))}</span>`;
+      rows+=`<li class="ctx sale"><span class="cic owe">${sfIcon('goods')}</span><div class="ctb">
+        <div class="ctt"><b>${esc(d.desc||t('newSale'))}</b><b class="num">${esc(fmt(d.amount))}</b></div>${items}
+        <div class="cts"><span>${esc(fmtTime(d.at))} · ${esc(d.ref)}${d.bal>0&&d.due?` · ${esc(t('payBy'))} ${esc(fmtDate(d.due))}`:''}</span>${st}</div>
+        <button class="clink" data-act="shareDoc" data-id="${d.id}">${svg('share')}${esc(t('shareInvoice'))}</button></div></li>`;
+    } else { const y=e.y; const m={Cash:t('cash'),Transfer:t('transfer'),Other:t('other'),Paystack:t('paystackL')}[y.method]||y.method;
+      rows+=`<li class="ctx pay ${y.state==='Waiting'?'wait':''}"><span class="cic in">${sfIcon('cashIn')}</span><div class="ctb">
+        <div class="ctt"><b>${esc(y.forDebt?payKindLbl(y):t('payment'))} · ${esc(m)}</b><b class="num in">+${esc(fmt(y.amount))}</b></div>
+        <div class="cts"><span>${esc(fmtTime(y.at))}${y.rc&&y.state==='Confirmed'?' · '+esc(y.rc):''}</span>${y.state==='Waiting'?`<span class="cst part">${esc(t('waiting'))}</span>`:''}</div>
+        ${y.state==='Confirmed'?`<button class="clink" data-act="shareDoc" data-id="${y.id}">${svg('share')}${esc(t('shareReceipt'))}</button>`:''}</div></li>`;
+    }
+  }
+  return `<div class="cpanel" id="cp-${p.id}">
+    <div class="cstats"><div><small>${esc(t('cBought'))}</small><b class="num">${esc(fmt(bought))}</b></div><div><small>${esc(t('paid'))}</small><b class="num in">${esc(fmt(paidAll))}</b></div><div><small>${esc(t('cBalance'))}</small><b class="num owe">${esc(fmt(p.balance))}</b></div></div>
+    <div class="cacts">${allowed('pay')?act('in','startPay','cashIn',t('payment')):''}${allowed('sale')?act('owe','startCredit','goods',t('newSale')):''}${p.phone&&p.balance>0?act('rem','composeFor','remind',t('remind')):''}<button class="cact more" data-act="person" data-id="${p.id}"><span>${svg('other')}</span>${esc(t('cMore'))}</button></div>
+    ${ev.length?`<ol class="ctl">${rows}</ol>${ev.length>lim?`<button class="cshowall" data-act="custAll" data-pid="${p.id}">${esc(t('cShowAll',ev.length))}</button>`:''}`:`<p class="cnone">${esc(t('cNoTx'))}</p>`}
+  </div>`;
+}
+function custRow(p, k){
+  const i=owingInfo(p), open=S.openCust===p.id;
+  const pct=i.total?Math.round(i.paid/i.total*100):0;
+  const ld=lastDebt(p)||p.debts.filter(d=>!d.rev).sort((a,b)=>b.at-a.at)[0];
+  const sub=[ld?(ld.desc||t('newSale')):personSub(p), fmtDate(new Date(p.lastAct).toISOString().slice(0,10))].filter(Boolean).join(' · ');
+  const status = p.balance===0?`<span class="ostat ok">${esc(t('stPaid'))}</span>` : i.late?`<span class="tag-late">${esc(t('daysLate',i.days))}</span>` : i.firstDue?`<span class="ostat">${esc(t('dueOn',fmtDate(i.firstDue)))}</span>`:`<span class="ostat">${esc(t('noDate'))}</span>`;
+  return `<li class="orow2 ${open?'open':''}" style="--i:${Math.min(k,12)}" id="cr-${p.id}">
+    <button class="obody2" data-act="custToggle" data-pid="${p.id}" aria-expanded="${open}" aria-controls="cp-${p.id}">
+      <span class="avw">${avatar(p)}${i.late?'<i class="ldot" aria-hidden="true"></i>':''}</span>
+      <span class="onm"><b>${esc(personLabel(p))}</b><small>${esc(sub)}</small>
+        ${p.balance>0?`<span class="opb" role="img" aria-label="${esc(t('paidOf',fmt(i.paid),fmt(i.total)))}"><i style="width:${pct}%"></i></span>`:''}</span>
+      <span class="oamt"><b class="num ${p.balance===0?'zero':''}">${esc(fmt(p.balance))}</b>${status}</span>
+      ${svg('chev','ochev')}</button>
+    ${open?custPanel(p,i):''}</li>`;
+}
+function custList(){
+  const f=S.owingFilter||'all', sort=S.owingSort||'recent', q=(S.oq||'').trim();
+  const people=Object.values(L.P).filter(p=>!p.walkin || p.debts.length);
+  let list;
+  if(q) list=people.filter(p=>matches(p,q) && (p.debts.length||p.pays.length));
+  else if(f==='paid') list=people.filter(p=>p.balance===0 && p.debts.some(d=>!d.rev));
+  else { list=L.owing.slice(); if(f!=='all') list=list.filter(p=>owingInfo(p).group===f); }
+  const inf=new Map(list.map(p=>[p.id,owingInfo(p)]));
+  list.sort(sort==='big'?(a,b)=>b.balance-a.balance : sort==='late'?(a,b)=>(inf.get(b.id).days-inf.get(a.id).days)||(b.balance-a.balance) : sort==='old'?(a,b)=>inf.get(a.id).oldest<inf.get(b.id).oldest?-1:1 : sort==='az'?(a,b)=>personLabel(a).localeCompare(personLabel(b)) : (a,b)=>b.lastAct-a.lastAct);
+  return list;
+}
+function custListHtml(){
+  const list=custList();
+  return list.length?list.map(custRow).join(''):`<li class="cempty">${esc(S.oq?t('noMatch'):(S.owingFilter==='paid'?t('cNoPaid'):(L.owing.length?t('nobodyHere'):t('allPaidUp'))))}</li>`;
+}
 function viewOwing(){
   const all=L.owing.map(p=>({p, i:owingInfo(p)}));
-  const f=S.owingFilter||'all', sort=S.owingSort||'big';
-  const groups=['all','late','soon','later','nodate'];
+  const f=S.owingFilter||'all', sort=S.owingSort||'recent';
   const cnt=g=>{ const xs=g==='all'?all:all.filter(x=>x.i.group===g); return {n:xs.length, amt:xs.reduce((a,x)=>a+x.p.balance,0)}; };
-  let list = f==='all'?all:all.filter(x=>x.i.group===f);
-  list.sort(sort==='late'?(a,b)=>(b.i.days-a.i.days)||(b.p.balance-a.p.balance):sort==='old'?(a,b)=>a.i.oldest<b.i.oldest?-1:1:(a,b)=>b.p.balance-a.p.balance);
+  const paidN=Object.values(L.P).filter(p=>p.balance===0 && p.debts.some(d=>!d.rev)).length;
   const tot=cnt('all'), lateN=cnt('late');
-  const label={all:'fAll',late:'fLate',soon:'fSoon',later:'fLater',nodate:'fNoDate'};
-  const shownAmt=list.reduce((a,x)=>a+x.p.balance,0);
+  const label={all:'fAll',late:'fLate',soon:'fSoon',later:'fLater',nodate:'fNoDate',paid:'fPaidUp'};
   const fp=fmtParts(tot.amt);
-  const row=({p,i},k)=>{
-    const pct=i.total?Math.round(i.paid/i.total*100):0;
-    const what=i.open.slice(0,2).map(d=>d.desc||t('newSale')).join(', ')+(i.open.length>2?` ${t('moreItems',i.open.length-2)}`:'');
-    const status = i.late?`<span class="tag-late">${esc(t('daysLate',i.days))}</span>` : i.firstDue?`<span class="ostat">${esc(t('dueOn',fmtDate(i.firstDue)))}</span>`:`<span class="ostat">${esc(t('noDate'))}</span>`;
-    return `<li class="orow2" style="--i:${Math.min(k,12)}"><button class="obody2" data-act="person" data-id="${p.id}">
-        <span class="avw">${avatar(p)}${i.late?'<i class="ldot" aria-hidden="true"></i>':''}</span>
-        <span class="onm"><b>${esc(personLabel(p))}</b><small>${esc(what||personSub(p))}</small>
-          <span class="opb" role="img" aria-label="${esc(t('paidOf',fmt(i.paid),fmt(i.total)))}"><i style="width:${pct}%"></i></span>
-          <small class="opaid">${esc(t('paid'))} ${esc(fmt(i.paid))} · ${pct}%</small></span>
-        <span class="oamt"><b class="num">${esc(fmt(p.balance))}</b>${status}</span></button>
-        ${p.phone?`<button class="orem" data-act="composeFor" data-pid="${p.id}" aria-label="${esc(t('remind'))} ${esc(personLabel(p))}">${sfIcon('remind')}<span>${esc(t('remind'))}</span></button>`:''}</li>`;
-  };
+  const pills=['all','late','soon','later','nodate','paid'].map(g=>{ const n=g==='paid'?paidN:cnt(g).n; return (g==='all'||n)?`<button class="g-${g} ${f===g&&!S.oq?'on':''}" data-act="owingFilter" data-v="${g}" role="tab" aria-selected="${f===g}">${esc(t(label[g]))}<b>${n}</b></button>`:''; }).join('');
   return `<section class="page owing2">
     ${navBar({title:t('toRecover'), large:true, hide:true})}${largeTitle(t('toRecover'), sayBtn(`${t('moneyToRecover')}: ${sayAmount(tot.amt)}. ${t('owingSum',tot.n,lateN.n)}.`,'owing'))}
     <div class="osum2">
@@ -163,11 +215,11 @@ function viewOwing(){
       ${tot.amt?`<div class="ostack2" role="img" aria-label="${esc(t('fLate'))} ${esc(fmt(lateN.amt))}">${['late','soon','later','nodate'].map(g=>{ const c=cnt(g); return c.amt?`<i class="g-${g}" style="flex:${c.amt}"></i>`:''; }).join('')}</div>
       <div class="olegend">${['late','soon','later','nodate'].map(g=>{ const c=cnt(g); return c.n?`<span class="g-${g}"><i></i>${esc(t(label[g]))} <b class="num">${esc(fmt(c.amt))}</b></span>`:''; }).join('')}</div>`:''}
     </div>
-    <div class="ofilt2" role="tablist">${groups.map(g=>{ const c=cnt(g); return (g==='all'||c.n)?`<button class="g-${g} ${f===g?'on':''}" data-act="owingFilter" data-v="${g}" role="tab" aria-selected="${f===g}">${esc(t(label[g]))}<b>${c.n}</b></button>`:''; }).join('')}</div>
-    ${list.length?`<div class="ghead2"><span>${esc(t(label[f]))} · ${esc(fmt(shownAmt))}</span>
-      <label class="osel">${esc(t('sortBy'))}: <select data-sel="owingSort" aria-label="${esc(t('sortBy'))}">${[['big','sBig'],['late','sLate'],['old','sOld']].map(([k,l])=>`<option value="${k}" ${sort===k?'selected':''}>${esc(t(l))}</option>`).join('')}</select>${svg('chev')}</label></div>
-      <ul class="olist2 ${S.enterList?'enter':''}">${list.map(row).join('')}</ul>`
-      :`<div class="empty"><div class="eic" style="background:var(--in)">${svg('check')}</div><p>${esc(all.length?t('nobodyHere'):t('allPaidUp'))}</p></div>`}
+    <label class="osearch">${svg('search')}<span class="sr">${esc(t('cSearch'))}</span><input id="oq" type="search" autocomplete="off" placeholder="${esc(t('cSearch'))}" value="${esc(S.oq||'')}" data-in="oq">${S.oq?`<button class="oqx" data-act="oqClear" aria-label="${esc(t('removeL'))}">${svg('x')}</button>`:''}</label>
+    <div class="ofilt2" role="tablist">${pills}</div>
+    <div class="ghead2"><span id="ocount">${esc(S.oq?t('cResults'):t(label[f]))}</span>
+      <label class="osel">${esc(t('sortBy'))}: <select data-sel="owingSort" aria-label="${esc(t('sortBy'))}">${[['recent','sRecent'],['big','sBig'],['late','sLate'],['old','sOld'],['az','sAZ']].map(([k,l])=>`<option value="${k}" ${sort===k?'selected':''}>${esc(t(l))}</option>`).join('')}</select>${svg('chev')}</label></div>
+    <ul class="olist2 ${S.enterList?'enter':''}" id="olist">${custListHtml()}</ul>
   </section>`;
 }
 function viewInbox(){
@@ -370,7 +422,7 @@ function homeRows(){
     const on=sp&&sp.id===p.id; const n=p.debts.filter(x=>!x.rev&&x.bal>0).length;
     const time = d ? fmtTime(d.at) : '';
     const spot = on ? `<span class="spotnote ${sp.why}">${svg(sp.why==='due'?'remind':'clock')}${esc(sp.why==='due'?t('spotDue'):t('spotNew'))}</span>` : '';
-    out+=`<li style="--i:${Math.min(i++,12)}" class="hrow ${on?`spot ${sp.why} ${sp.urgent?'urgent':''}`:''}"><button class="row" data-act="person" data-id="${p.id}">
+    out+=`<li style="--i:${Math.min(i++,12)}" class="hrow ${on?`spot ${sp.why} ${sp.urgent?'urgent':''}`:''}"><button class="row" data-act="custOpen" data-pid="${p.id}">
       <span class="tav">${avatar(p)}</span><span class="tnode ${p.late?'late':'owe'}">${svg(p.late?'clock':'goods')}</span>
       <span class="nm">${spot}<b>${esc(personLabel(p))}</b><small>${esc(d?(d.desc||t('newSale'))+(n>1?` · ${t('moreItems',n-1)}`:''):personSub(p))}</small></span>
       <span class="amt"><span class="num">${esc(fmt(p.balance))}</span>${p.late?`<span class="tag-late">${esc(t('late'))}</span>`:`<small>${esc(time)}</small>`}</span></button>

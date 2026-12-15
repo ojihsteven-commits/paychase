@@ -23,7 +23,11 @@ const A = {
   drawer:()=>toggleDrawer(),
   drawerClose:()=>toggleDrawer(false),
   noop:()=>{},
-  owingFilter:(d)=>{ S.owingFilter=d.v; S.enterList=true; render(); },
+  owingFilter:(d)=>{ S.owingFilter=d.v; S.oq=''; S.enterList=true; render(); },
+  custToggle:(d)=>{ buzz(6); stopSpeak(); S.openCust = S.openCust===d.pid ? null : d.pid; S.custAll=null; const y=window.scrollY; render(); window.scrollTo(0,y); custReveal(); },
+  custOpen:(d)=>{ buzz(6); S.openCust=d.pid; S.custAll=null; S.oq=''; const p=L.P[d.pid]; S.owingFilter = p&&p.balance===0 ? 'paid' : 'all'; go({v:'owing'}); custReveal(); },
+  custAll:(d)=>{ S.custAll=d.pid; const y=window.scrollY; render(); window.scrollTo(0,y); },
+  oqClear:()=>{ S.oq=''; render(); const i=$('#oq'); if(i) i.focus(); },
   shopSec:(d)=>{ buzz(6); go({v:'shop', sec:d.v||''}); },
   owingSort:(d)=>{ S.owingSort=d.v; S.enterList=true; render(); },
   goHome:()=>goHome(),
@@ -566,6 +570,7 @@ async function boot(){
   document.addEventListener('input', e=>{
     const el=e.target, k=el.dataset.in;
     if(k==='q'){ S.q=el.value; const l=$('#plist'); if(l) l.innerHTML=homeRows(); }
+    else if(k==='oq'){ S.oq=el.value; const l=$('#olist'); if(l) l.innerHTML=custListHtml(); const c=$('#ocount'); if(c) c.textContent=S.oq.trim()?t('cResults'):t({all:'fAll',late:'fLate',soon:'fSoon',later:'fLater',nodate:'fNoDate',paid:'fPaidUp'}[S.owingFilter||'all']); document.querySelectorAll('.ofilt2 button').forEach(b=>b.classList.toggle('on', !S.oq.trim() && b.dataset.v===(S.owingFilter||'all'))); }
     else if(k==='fq'){ S.F.q=el.value; const l=$('#flist'); if(l) l.innerHTML=whoCards(); }
     else if(k && k.startsWith('np.')) S.F.np[k.slice(3)]=el.value;
     else if(k==='onote'){ S.F.note=el.value; }
@@ -591,6 +596,8 @@ async function boot(){
   try{ if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost') && !window.__REMI_PREVIEW) navigator.serviceWorker.register('sw.js'); }catch(e){}
 }
 /* ---------- One "back" for everything: buttons, phone back key, edge swipe ---------- */
+/* Bring the opened customer's row into view below the large title */
+function custReveal(){ requestAnimationFrame(()=>{ const r=document.getElementById('cr-'+S.openCust); if(!r) return; const top=r.getBoundingClientRect().top; if(top<70 || top>window.innerHeight*0.55) window.scrollTo({top:window.scrollY+top-80, behavior:'smooth'}); }); }
 function goBack(fromHistory){
   buzz(8);
   if(document.querySelector('.drawer.open')){ toggleDrawer(false); if(fromHistory) pushNav(); return; }
