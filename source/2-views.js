@@ -69,7 +69,7 @@ function postRender(){
   }
   tourAuto();
 }
-function backdrop(img){ return `<div class="backdrop" aria-hidden="true">${img?`<img src="${img}" alt="">`:''}</div>`; }
+function backdrop(img){ if(S.meta.plainBg && S.meta.onboarded) return `<div class="backdrop plain" aria-hidden="true"></div>`; return `<div class="backdrop" aria-hidden="true">${img?`<img src="${img}" alt="">`:''}</div>`; }
 function curName(){ return `${S.meta.currency} ${curLabel(S.meta.currency)}`.trim(); }
 /* Language rows: each language in its own name (so anyone can find theirs) plus its name in the current language */
 function langRows(act, cur){
@@ -80,7 +80,7 @@ function railTop(av, kobo, act, extra){
   const shown = act==='go' ? fmtParts(S.shownTotal==null?0:S.shownTotal).n : n;
   const attn = act==='go' && kobo>0 ? (S.meta.owingSeenDay===today()?'calm':'attn')+(L.owing.some(p=>p.late)?' urgent':'') : '';
   return `<button class="rail-top ${act==='go'?'link':''} ${attn}" data-tip="${esc(act==='go'?t('tipOwing'):t('tipPerson'))}" ${act==='go'?'data-act="go" data-v="owing"':'data-act="noop"'}>${backdrop(S.meta.shopPhoto)}${av}
-    <small class="rt-lbl">${esc(act==='go'?t('stillOwing'):t('owesYou'))}</small><b style="font-size:${fs}px" ${act==='go'?'id="totn"':''}>${esc(shown)}</b><span class="cur">${esc(curName())}</span>${extra||''}${act==='go'?`<span class="seewho">${esc(t('seeWho'))}${svg('chev')}</span>${attn?'<span class="shine" aria-hidden="true"></span>':''}`:''}</button>`;
+    <small class="rt-lbl">${esc(act==='go'?t('moneyToRecover'):t('owesYou'))}</small><b style="font-size:${fs}px" ${act==='go'?'id="totn"':''}>${esc(shown)}</b><span class="cur">${esc(curName())}</span>${extra||''}${act==='go'?`<span class="seewho">${esc(t('seeWho'))}${svg('chev')}</span>${attn?'<span class="shine" aria-hidden="true"></span>':''}`:''}</button>`;
 }
 function rail(top, blocks){
   return `<aside class="rail" aria-label="${esc(t('ariaActions'))}">${top}${blocks.map(b=>`<button class="blk ${b.cls}" data-act="${b.act}" ${b.data||''} data-tip="${esc(b.tip||'')}"><span class="sfi">${sfIcon(b.icon)}</span><span>${esc(b.label)}</span>${b.badge?`<i class="badge">${b.badge}</i>`:''}</button>`).join('')}</aside>`;
@@ -155,7 +155,7 @@ function viewOwing(){
         ${p.phone?`<button class="orem" data-act="composeFor" data-pid="${p.id}" aria-label="${esc(t('remind'))} ${esc(personLabel(p))}">${sfIcon('remind')}<span>${esc(t('remind'))}</span></button>`:''}</li>`;
   };
   return `<section class="page owing2">
-    ${navBar({title:t('stillOwing'), large:true, hide:true})}${largeTitle(t('stillOwing'), sayBtn(`${t('stillOwing')}: ${sayAmount(tot.amt)}. ${t('owingSum',tot.n,lateN.n)}.`,'owing'))}
+    ${navBar({title:t('toRecover'), large:true, hide:true})}${largeTitle(t('toRecover'), sayBtn(`${t('moneyToRecover')}: ${sayAmount(tot.amt)}. ${t('owingSum',tot.n,lateN.n)}.`,'owing'))}
     <div class="osum2">
       <small>${esc(t('totalOwed'))}</small>
       <div class="onum2 num">${esc(fp.cur)}${esc(fp.n)}</div>
@@ -221,7 +221,7 @@ function viewHome(){
       ${owing.length?`<label class="gsearch">${svg('search')}<span class="sr">${esc(t('search'))}</span><input id="q" type="search" autocomplete="off" placeholder="${esc(t('search'))}" value="${esc(S.q)}" data-in="q"></label>`:''}
       <button class="hbal" data-act="go" data-v="owing" data-tip="${esc(t('tipOwing'))}">
         <span class="hb-av">${shopAv}</span>
-        <span class="hb-t"><small>${esc(t('stillOwing'))}:</small>
+        <span class="hb-t"><small>${esc(t('moneyToRecover'))}</small>
           <b>${S.meta.currency==='CFA'?'':`<i class="hcur">${esc(S.meta.currency||'₦')}</i>`}<span id="totn">${esc(fmtParts(S.shownTotal==null?0:S.shownTotal).n)}</span>${S.meta.currency==='CFA'?' <i>CFA</i>':''}</b>
           <span class="hb-sub">${esc(t('owingSum',owing.length,late))} · <u>${esc(t('seeAll'))} ›</u></span></span>
       </button>
@@ -398,7 +398,7 @@ function viewTabBar(){
   if(!S.meta.onboarded || !(S.view.v in TAB_OF)) return '';
   const cur=TAB_OF[S.view.v]; const n=notes().items.length;
   const tab=(k,icon,label,badge)=>`<button class="tab ${cur===k?'on':''}" data-act="tab" data-v="${k}" aria-current="${cur===k?'page':'false'}">${svg(icon)}<span>${esc(label)}</span>${badge?`<i class="nbadge">${badge>9?'9+':badge}</i>`:''}</button>`;
-  return `<nav class="tabbar" aria-label="${esc(t('ariaActions'))}">${tab('home','home',t('home'))}${tab('owing','ledger',t('stillOwing'),L.owing.length)}${tab('inbox','bell',t('notes'),n)}${allowed('money')?tab('money','chart',t('myMoney')):''}${tab('shop','gear',t('myShop'))}</nav>`;
+  return `<nav class="tabbar" aria-label="${esc(t('ariaActions'))}">${tab('home','home',t('home'))}${tab('owing','ledger',t('toRecover'),L.owing.length)}${tab('inbox','bell',t('notes'),n)}${allowed('money')?tab('money','chart',t('myMoney')):''}${tab('shop','gear',t('myShop'))}</nav>`;
 }
 /* Navigation bar: back (chevron + where it goes), centred title, right-hand buttons */
 function navBar({back, backLabel, title, sub, right, large, hide}){
@@ -516,7 +516,7 @@ function viewMoney(){
     <div class="mgroup">
       <div class="mrow"><span>${esc(t('creditGiven'))}</span><b class="num">${esc(fmt(given))}</b></div>
       <div class="mrow"><span><i class="mdot2 in"></i>${esc(t('paid'))}</span><b class="num in">${esc(fmt(recv))}</b></div>
-      <button class="mrow link" data-act="go" data-v="owing"><span><i class="mdot2 owe"></i>${esc(t('stillOwing'))}</span><b class="num owe">${esc(fmt(owed))}</b>${svg('chev','dchev')}</button>
+      <button class="mrow link" data-act="go" data-v="owing"><span><i class="mdot2 owe"></i>${esc(t('toRecover'))}</span><b class="num owe">${esc(fmt(owed))}</b>${svg('chev','dchev')}</button>
       <div class="mbar"><div class="bar3" role="img" aria-label="${pct}% ${esc(t('paid'))}"><i style="width:${pct}%"></i></div><small>${esc(t('paid'))} ${pct}%</small></div>
     </div>
     <p class="gfoot">${esc(per==='all'?t('equation'):t('owedTodayNote'))}</p>
@@ -697,6 +697,7 @@ function shopSecBody(k){
       <p class="hint" style="margin:4px 0 0">${esc(t('swipeHint'))}</p>
     </div><div class="card"><h2>${esc(t('theme'))}</h2>
       <div class="set col"><div class="seg">${[['system','auto','phone'],['light','light','sun'],['dark','dark','moon']].map(([k,l,ic])=>`<button class="${(m.theme||'system')===k?'on':''}" data-act="setTheme" data-val="${k}">${svg(ic)}${esc(t(l))}</button>`).join('')}</div></div>
+      <div class="set col"><span class="l">${esc(t('homeBg'))}<small>${esc(t('homeBgSub'))}</small></span><div class="seg"><button class="${m.plainBg?'':'on'}" data-act="setPlainBg" data-val="0">${esc(t('bgColour'))}</button><button class="${m.plainBg?'on':''}" data-act="setPlainBg" data-val="1">${esc(t('bgPlain'))}</button></div></div>
     </div>`;
     case 'rem': return `<div class="card">
       <div class="set"><span class="l">${esc(t('notif'))}<small>${esc(notifState()==='on'?t('notifSub'):notifState()==='blocked'?t('notifBlocked'):notifState()==='na'?t('notifNA'):t('notifSub'))}</small></span>

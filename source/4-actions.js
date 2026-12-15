@@ -31,6 +31,7 @@ const A = {
   tab:(d)=>{ buzz(6); if(d.v==='owing') S.enterList=true; const cur=TAB_OF[S.view.v]; if(cur===d.v && S.view.v===d.v){ window.scrollTo({top:0,behavior:'smooth'}); return; } S.F=null; S.compose=null; S.modal=null; go({v:d.v}); },
   setSize:async(d)=>{ await saveMeta({textSize:d.val}); applyTheme(); render(); },
   setHand:async(d)=>{ await saveMeta({hand:d.val}); applyTheme(); render(); toast(d.val==='left'?t('handLeft'):t('handRight')); },
+  setPlainBg:async(d)=>{ await saveMeta({plainBg:d.val==='1'}); render(); },
   setTheme:async(d)=>{ await saveMeta({theme:d.val}); applyTheme(); render(); },
   period:(d)=>{ S.period=d.p; render(); },
 

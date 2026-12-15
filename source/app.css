@@ -1366,3 +1366,9 @@ button.mrow:active{background:var(--band3)}
 .ssec .set .inp{max-width:58%;width:58%;background:var(--band2);border-radius:10px;padding:9px 12px;text-align:right}
 .ssec .set .inp:focus{box-shadow:0 0 0 2px var(--tint)}
 .ssec .set input[type=time].inp{width:auto}
+/* Plain background option (Settings → Text & appearance → Home background) */
+.backdrop.plain::before,.backdrop.plain::after{display:none}
+.backdrop.plain{background:var(--bg)}
+.hhero:has(.backdrop.plain) .hhelp{background:var(--grp);border-color:var(--sep);-webkit-backdrop-filter:none;backdrop-filter:none}
+.hhero:has(.backdrop.plain) .gsearch{background:var(--grp)}
+.hhero:has(.backdrop.plain) .hbal::after{background:var(--faint);box-shadow:none}

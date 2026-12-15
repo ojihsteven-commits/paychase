@@ -1380,6 +1380,12 @@ button.mrow:active{background:var(--band3)}
 .ssec .set .inp{max-width:58%;width:58%;background:var(--band2);border-radius:10px;padding:9px 12px;text-align:right}
 .ssec .set .inp:focus{box-shadow:0 0 0 2px var(--tint)}
 .ssec .set input[type=time].inp{width:auto}
+/* Plain background option (Settings → Text & appearance → Home background) */
+.backdrop.plain::before,.backdrop.plain::after{display:none}
+.backdrop.plain{background:var(--bg)}
+.hhero:has(.backdrop.plain) .hhelp{background:var(--grp);border-color:var(--sep);-webkit-backdrop-filter:none;backdrop-filter:none}
+.hhero:has(.backdrop.plain) .gsearch{background:var(--grp)}
+.hhero:has(.backdrop.plain) .hbal::after{background:var(--faint);box-shadow:none}
 </style>
 </head><body><div id="app"></div><div id="toast" aria-live="polite"></div><div id="print"></div>
 <script>//---------------------------------------------------------------------
@@ -5153,7 +5159,7 @@ function postRender(){
   }
   tourAuto();
 }
-function backdrop(img){ return `<div class="backdrop" aria-hidden="true">${img?`<img src="${img}" alt="">`:''}</div>`; }
+function backdrop(img){ if(S.meta.plainBg && S.meta.onboarded) return `<div class="backdrop plain" aria-hidden="true"></div>`; return `<div class="backdrop" aria-hidden="true">${img?`<img src="${img}" alt="">`:''}</div>`; }
 function curName(){ return `${S.meta.currency} ${curLabel(S.meta.currency)}`.trim(); }
 /* Language rows: each language in its own name (so anyone can find theirs) plus its name in the current language */
 function langRows(act, cur){
@@ -5164,7 +5170,7 @@ function railTop(av, kobo, act, extra){
   const shown = act==='go' ? fmtParts(S.shownTotal==null?0:S.shownTotal).n : n;
   const attn = act==='go' && kobo>0 ? (S.meta.owingSeenDay===today()?'calm':'attn')+(L.owing.some(p=>p.late)?' urgent':'') : '';
   return `<button class="rail-top ${act==='go'?'link':''} ${attn}" data-tip="${esc(act==='go'?t('tipOwing'):t('tipPerson'))}" ${act==='go'?'data-act="go" data-v="owing"':'data-act="noop"'}>${backdrop(S.meta.shopPhoto)}${av}
-    <small class="rt-lbl">${esc(act==='go'?t('stillOwing'):t('owesYou'))}</small><b style="font-size:${fs}px" ${act==='go'?'id="totn"':''}>${esc(shown)}</b><span class="cur">${esc(curName())}</span>${extra||''}${act==='go'?`<span class="seewho">${esc(t('seeWho'))}${svg('chev')}</span>${attn?'<span class="shine" aria-hidden="true"></span>':''}`:''}</button>`;
+    <small class="rt-lbl">${esc(act==='go'?t('moneyToRecover'):t('owesYou'))}</small><b style="font-size:${fs}px" ${act==='go'?'id="totn"':''}>${esc(shown)}</b><span class="cur">${esc(curName())}</span>${extra||''}${act==='go'?`<span class="seewho">${esc(t('seeWho'))}${svg('chev')}</span>${attn?'<span class="shine" aria-hidden="true"></span>':''}`:''}</button>`;
 }
 function rail(top, blocks){
   return `<aside class="rail" aria-label="${esc(t('ariaActions'))}">${top}${blocks.map(b=>`<button class="blk ${b.cls}" data-act="${b.act}" ${b.data||''} data-tip="${esc(b.tip||'')}"><span class="sfi">${sfIcon(b.icon)}</span><span>${esc(b.label)}</span>${b.badge?`<i class="badge">${b.badge}</i>`:''}</button>`).join('')}</aside>`;
@@ -5239,7 +5245,7 @@ function viewOwing(){
         ${p.phone?`<button class="orem" data-act="composeFor" data-pid="${p.id}" aria-label="${esc(t('remind'))} ${esc(personLabel(p))}">${sfIcon('remind')}<span>${esc(t('remind'))}</span></button>`:''}</li>`;
   };
   return `<section class="page owing2">
-    ${navBar({title:t('stillOwing'), large:true, hide:true})}${largeTitle(t('stillOwing'), sayBtn(`${t('stillOwing')}: ${sayAmount(tot.amt)}. ${t('owingSum',tot.n,lateN.n)}.`,'owing'))}
+    ${navBar({title:t('toRecover'), large:true, hide:true})}${largeTitle(t('toRecover'), sayBtn(`${t('moneyToRecover')}: ${sayAmount(tot.amt)}. ${t('owingSum',tot.n,lateN.n)}.`,'owing'))}
     <div class="osum2">
       <small>${esc(t('totalOwed'))}</small>
       <div class="onum2 num">${esc(fp.cur)}${esc(fp.n)}</div>
@@ -5305,7 +5311,7 @@ function viewHome(){
       ${owing.length?`<label class="gsearch">${svg('search')}<span class="sr">${esc(t('search'))}</span><input id="q" type="search" autocomplete="off" placeholder="${esc(t('search'))}" value="${esc(S.q)}" data-in="q"></label>`:''}
       <button class="hbal" data-act="go" data-v="owing" data-tip="${esc(t('tipOwing'))}">
         <span class="hb-av">${shopAv}</span>
-        <span class="hb-t"><small>${esc(t('stillOwing'))}:</small>
+        <span class="hb-t"><small>${esc(t('moneyToRecover'))}</small>
           <b>${S.meta.currency==='CFA'?'':`<i class="hcur">${esc(S.meta.currency||'₦')}</i>`}<span id="totn">${esc(fmtParts(S.shownTotal==null?0:S.shownTotal).n)}</span>${S.meta.currency==='CFA'?' <i>CFA</i>':''}</b>
           <span class="hb-sub">${esc(t('owingSum',owing.length,late))} · <u>${esc(t('seeAll'))} ›</u></span></span>
       </button>
@@ -5482,7 +5488,7 @@ function viewTabBar(){
   if(!S.meta.onboarded || !(S.view.v in TAB_OF)) return '';
   const cur=TAB_OF[S.view.v]; const n=notes().items.length;
   const tab=(k,icon,label,badge)=>`<button class="tab ${cur===k?'on':''}" data-act="tab" data-v="${k}" aria-current="${cur===k?'page':'false'}">${svg(icon)}<span>${esc(label)}</span>${badge?`<i class="nbadge">${badge>9?'9+':badge}</i>`:''}</button>`;
-  return `<nav class="tabbar" aria-label="${esc(t('ariaActions'))}">${tab('home','home',t('home'))}${tab('owing','ledger',t('stillOwing'),L.owing.length)}${tab('inbox','bell',t('notes'),n)}${allowed('money')?tab('money','chart',t('myMoney')):''}${tab('shop','gear',t('myShop'))}</nav>`;
+  return `<nav class="tabbar" aria-label="${esc(t('ariaActions'))}">${tab('home','home',t('home'))}${tab('owing','ledger',t('toRecover'),L.owing.length)}${tab('inbox','bell',t('notes'),n)}${allowed('money')?tab('money','chart',t('myMoney')):''}${tab('shop','gear',t('myShop'))}</nav>`;
 }
 /* Navigation bar: back (chevron + where it goes), centred title, right-hand buttons */
 function navBar({back, backLabel, title, sub, right, large, hide}){
@@ -5600,7 +5606,7 @@ function viewMoney(){
     <div class="mgroup">
       <div class="mrow"><span>${esc(t('creditGiven'))}</span><b class="num">${esc(fmt(given))}</b></div>
       <div class="mrow"><span><i class="mdot2 in"></i>${esc(t('paid'))}</span><b class="num in">${esc(fmt(recv))}</b></div>
-      <button class="mrow link" data-act="go" data-v="owing"><span><i class="mdot2 owe"></i>${esc(t('stillOwing'))}</span><b class="num owe">${esc(fmt(owed))}</b>${svg('chev','dchev')}</button>
+      <button class="mrow link" data-act="go" data-v="owing"><span><i class="mdot2 owe"></i>${esc(t('toRecover'))}</span><b class="num owe">${esc(fmt(owed))}</b>${svg('chev','dchev')}</button>
       <div class="mbar"><div class="bar3" role="img" aria-label="${pct}% ${esc(t('paid'))}"><i style="width:${pct}%"></i></div><small>${esc(t('paid'))} ${pct}%</small></div>
     </div>
     <p class="gfoot">${esc(per==='all'?t('equation'):t('owedTodayNote'))}</p>
@@ -5781,6 +5787,7 @@ function shopSecBody(k){
       <p class="hint" style="margin:4px 0 0">${esc(t('swipeHint'))}</p>
     </div><div class="card"><h2>${esc(t('theme'))}</h2>
       <div class="set col"><div class="seg">${[['system','auto','phone'],['light','light','sun'],['dark','dark','moon']].map(([k,l,ic])=>`<button class="${(m.theme||'system')===k?'on':''}" data-act="setTheme" data-val="${k}">${svg(ic)}${esc(t(l))}</button>`).join('')}</div></div>
+      <div class="set col"><span class="l">${esc(t('homeBg'))}<small>${esc(t('homeBgSub'))}</small></span><div class="seg"><button class="${m.plainBg?'':'on'}" data-act="setPlainBg" data-val="0">${esc(t('bgColour'))}</button><button class="${m.plainBg?'on':''}" data-act="setPlainBg" data-val="1">${esc(t('bgPlain'))}</button></div></div>
     </div>`;
     case 'rem': return `<div class="card">
       <div class="set"><span class="l">${esc(t('notif'))}<small>${esc(notifState()==='on'?t('notifSub'):notifState()==='blocked'?t('notifBlocked'):notifState()==='na'?t('notifNA'):t('notifSub'))}</small></span>
@@ -6310,6 +6317,7 @@ const A = {
   tab:(d)=>{ buzz(6); if(d.v==='owing') S.enterList=true; const cur=TAB_OF[S.view.v]; if(cur===d.v && S.view.v===d.v){ window.scrollTo({top:0,behavior:'smooth'}); return; } S.F=null; S.compose=null; S.modal=null; go({v:d.v}); },
   setSize:async(d)=>{ await saveMeta({textSize:d.val}); applyTheme(); render(); },
   setHand:async(d)=>{ await saveMeta({hand:d.val}); applyTheme(); render(); toast(d.val==='left'?t('handLeft'):t('handRight')); },
+  setPlainBg:async(d)=>{ await saveMeta({plainBg:d.val==='1'}); render(); },
   setTheme:async(d)=>{ await saveMeta({theme:d.val}); applyTheme(); render(); },
   period:(d)=>{ S.period=d.p; render(); },
 
@@ -7353,7 +7361,7 @@ function viewSales(){
       <div class="seg">${['all','owing','part','paid','cancelled'].map(k=>`<button class="${st===k?'on':''}" data-act="salesS" data-v="${k}">${esc(k==='all'?t('allL'):stLbl[k])}</button>`).join('')}</div></div>
     <div class="statgrid"><div class="stat"><small>${esc(t('salesTot'))} · ${live.length}</small><b class="num">${esc(fmt(sum))}</b></div>
       <div class="stat in"><small>${esc(t('paidOnThese'))}</small><b class="num">${esc(fmt(paid))}</b></div>
-      <div class="stat owe"><small>${esc(t('stillOwing'))}</small><b class="num">${esc(fmt(owe))}</b></div></div>
+      <div class="stat owe"><small>${esc(t('toRecover'))}</small><b class="num">${esc(fmt(owe))}</b></div></div>
     ${rows.length?`<div class="tblwrap"><table class="ptable"><thead><tr><th>${esc(t('colDate'))}</th><th>${esc(t('colRef'))}</th><th>${esc(t('colCust'))}</th><th>${esc(t('colItems'))}</th><th class="r">${esc(t('colTotal'))}</th><th class="r">${esc(t('colPaid'))}</th><th class="r">${esc(t('colBal'))}</th><th>${esc(t('colStatus'))}</th></tr></thead><tbody>
       ${rows.slice(0,300).map(r=>`<tr class="${r.status}" data-act="${r.p&&!r.p.walkin?'person':'noop'}" data-id="${r.p?r.p.id:''}"><td data-l="${esc(t('colDate'))}">${esc(fmtDate(r.d.day))}</td><td data-l="${esc(t('colRef'))}">${esc(r.d.ref||'')}</td><td data-l="${esc(t('colCust'))}" class="cust">${esc(r.cust)}</td><td data-l="${esc(t('colItems'))}" class="its">${esc(r.items)}</td>
         <td data-l="${esc(t('colTotal'))}" class="r num">${esc(fmt(r.d.amount))}</td><td data-l="${esc(t('colPaid'))}" class="r num in">${esc(fmt(r.d.paidAmt))}</td><td data-l="${esc(t('colBal'))}" class="r num owe">${esc(fmt(r.d.rev?0:r.d.bal))}</td><td data-l="${esc(t('colStatus'))}"><span class="sst ${r.status}">${esc(stLbl[r.status])}</span></td></tr>`).join('')}</tbody></table></div>`
@@ -7422,7 +7430,7 @@ function viewSide(){
     <div class="sbrand">${S.meta.shopPhoto?`<span class="av"><img src="${S.meta.shopPhoto}" alt=""></span>`:`<span class="av shopico">${svg('shop')}</span>`}<b>${esc(S.meta.shopName||'Paychase')}</b></div>
     <nav>
       ${it('tab','data-v="home"','home',t('home'),v==='home'||v==='person')}
-      ${it('tab','data-v="owing"','ledger',t('stillOwing'),v==='owing',badge(L.owing.length))}
+      ${it('tab','data-v="owing"','ledger',t('toRecover'),v==='owing',badge(L.owing.length))}
       ${it('tab','data-v="inbox"','bell',t('notes'),v==='inbox',badge(n))}
       ${allowed('money')?it('tab','data-v="money"','chart',t('myMoney'),v==='money'):''}
       <h4>${esc(t('sideRecord'))}</h4>
@@ -8032,20 +8040,20 @@ document.addEventListener('keydown', e=>{ if(!S.tour) return; if(e.key==='Escape
 
 /* ---------- Strings for this release (all six languages; Hausa, Yoruba and Igbo are drafts) ---------- */
 const TOUR_T = {
-  en:{tagline:'The debt notebook that helps you get paid.', introT:'Get back the money people owe you', introB:'Write down every credit sale, record each payment, and send a polite reminder when pay day comes.',
+  en:{moneyToRecover:'Money yet to recover', toRecover:'To recover', homeBg:'Home background', homeBgSub:'Colourful blur, or a plain clean background.', bgColour:'Colourful', bgPlain:'Plain', tagline:'The debt notebook that helps you get paid.', introT:'Get back the money people owe you', introB:'Write down every credit sale, record each payment, and send a polite reminder when pay day comes.',
     i1t:'Record a sale on credit', i1b:'Who bought, what, and how much is still owed.', i2t:'Record each payment', i2b:'The balance updates by itself, always correct.', i3t:'Send a polite reminder', i3b:'By WhatsApp or SMS. Nothing is sent without you.',
     introGo:'Record my first sale', tourRow:'Take the quick tour', tourLater:'Later', tourDoneB:'Done',
-    tr1t:'Money people owe you', tr1b:'This is the total still owed to you. Tap it to see who owes and how much.',
+    tr1t:'Money yet to recover', tr1b:'This is the money customers still owe you. Tap it to see who owes and how much.',
     tr2t:'The menu', tr2b:'Open the menu to record a New sale or a Payment. Sales, Money out and Reminders are here too.',
-    tr3t:'Still owing', tr3b:'Everyone who still owes you, with late payers first. Tap Remind to send a polite message.',
+    tr3t:'To recover', tr3b:'Everyone who still owes you, with late payers first. Tap Remind to send a polite message.',
     tr4t:'Notifications', tr4b:'Pay days, transfer alerts to check, and anything that needs you today.',
     tr5t:'My money', tr5b:'Money in, money out and the money at hand, for today, this week or this month.',
     tr6t:'Settings', tr6b:'Your business details, bank account, language, backup and PIN.',
     tr7t:'You are ready', tr7b:'Start by recording a sale on credit. You can replay this tour from Settings.',
-    gMorning:'Good morning', gAfternoon:'Good afternoon', gEvening:'Good evening', totalOwed:'Total still owed',
+    gMorning:'Good morning', gAfternoon:'Good afternoon', gEvening:'Good evening', totalOwed:'Total yet to recover',
     langVoice:'Language & voice', display:'Text & appearance', payDetails:'Payment details', payToSub:'Shown on receipts and reminders so customers know where to pay.',
     bizSect:'Business', appSect:'App', dataSect:'Data & security', helpSect:'Help'},
-  pcm:{tagline:'Di debt book wey dey help you collect your money.', introT:'Collect di money wey people owe you', introB:'Write every credit sale, record every payment, and send correct reminder when pay day reach.',
+  pcm:{moneyToRecover:'Money wey I never collect back', toRecover:'To collect back', homeBg:'Home background', homeBgSub:'Colour wey blur, or plain clean background.', bgColour:'Colour', bgPlain:'Plain', tagline:'Di debt book wey dey help you collect your money.', introT:'Collect di money wey people owe you', introB:'Write every credit sale, record every payment, and send correct reminder when pay day reach.',
     i1t:'Write sale wey dem never pay', i1b:'Who buy, wetin dem buy, and how much remain.', i2t:'Record every payment', i2b:'Di balance go change by itself, e no go ever wrong.', i3t:'Send reminder wey get respect', i3b:'For WhatsApp or SMS. Nothing go send without you.',
     introGo:'Write my first sale', tourRow:'See quick tour', tourLater:'Later', tourDoneB:'Finish',
     tr1t:'Money wey people owe you', tr1b:'Na di total wey people still owe you. Touch am to see who owe and how much.',
@@ -8058,7 +8066,7 @@ const TOUR_T = {
     gMorning:'Good morning', gAfternoon:'Good afternoon', gEvening:'Good evening', totalOwed:'All di money wey remain',
     langVoice:'Language and voice', display:'Text and how e be', payDetails:'Payment details', payToSub:'E go show for receipt and reminder so customer go know where to pay.',
     bizSect:'Business', appSect:'App', dataSect:'Data and security', helpSect:'Help'},
-  ha:{tagline:'Littafin bashi da ke taimaka maka ka karɓi kuɗinka.', introT:'Karɓi kuɗin da mutane ke binka', introB:'Rubuta kowace siyarwa ta bashi, rubuta kowane biya, kuma aika tunatarwa mai ladabi a ranar biya.',
+  ha:{moneyToRecover:'Kuɗin da ban karɓo ba tukuna', toRecover:'Don karɓowa', homeBg:'Bango na gida', homeBgSub:'Launuka masu dushewa, ko bango mai tsabta.', bgColour:'Mai launi', bgPlain:'Fari', tagline:'Littafin bashi da ke taimaka maka ka karɓi kuɗinka.', introT:'Karɓi kuɗin da mutane ke binka', introB:'Rubuta kowace siyarwa ta bashi, rubuta kowane biya, kuma aika tunatarwa mai ladabi a ranar biya.',
     i1t:'Rubuta siyarwa ta bashi', i1b:'Wa ya saya, me, da nawa ya rage.', i2t:'Rubuta kowane biya', i2b:'Ragowar yana gyara kansa, koyaushe daidai.', i3t:'Aika tunatarwa mai ladabi', i3b:'Ta WhatsApp ko SMS. Ba abin da za a aika ba tare da kai ba.',
     introGo:'Rubuta siyarwata ta farko', tourRow:'Duba gajeren rangadi', tourLater:'Daga baya', tourDoneB:'Gama',
     tr1t:'Kuɗin da ake binka', tr1b:'Wannan jimillar abin da ake binka ne. Taɓa shi don ganin waye ke bi.',
@@ -8071,20 +8079,20 @@ const TOUR_T = {
     gMorning:'Barka da safiya', gAfternoon:'Barka da rana', gEvening:'Barka da yamma', totalOwed:'Jimillar bashi',
     langVoice:'Harshe da murya', display:'Rubutu da kamanni', payDetails:'Bayanan biya', payToSub:'Ana nuna su a rasit da tunatarwa.',
     bizSect:'Kasuwanci', appSect:'Manhaja', dataSect:'Bayanai da tsaro', helpSect:'Taimako'},
-  fr:{tagline:'Le carnet de crédits qui vous aide à vous faire payer.', introT:'Récupérez l’argent qu’on vous doit', introB:'Notez chaque vente à crédit, chaque paiement, et envoyez une relance polie le jour prévu.',
+  fr:{moneyToRecover:'Argent à récupérer', toRecover:'À récupérer', homeBg:'Fond de l’accueil', homeBgSub:'Flou coloré, ou fond simple et net.', bgColour:'Coloré', bgPlain:'Simple', tagline:'Le carnet de crédits qui vous aide à vous faire payer.', introT:'Récupérez l’argent qu’on vous doit', introB:'Notez chaque vente à crédit, chaque paiement, et envoyez une relance polie le jour prévu.',
     i1t:'Noter une vente à crédit', i1b:'Qui a acheté, quoi, et ce qui reste dû.', i2t:'Noter chaque paiement', i2b:'Le solde se met à jour tout seul, toujours juste.', i3t:'Envoyer une relance polie', i3b:'Par WhatsApp ou SMS. Rien ne part sans vous.',
     introGo:'Noter ma première vente', tourRow:'Voir la visite guidée', tourLater:'Plus tard', tourDoneB:'Terminé',
     tr1t:'L’argent qu’on vous doit', tr1b:'Le total qui vous est encore dû. Touchez pour voir qui doit combien.',
     tr2t:'Le menu', tr2b:'Ouvrez le menu pour noter une Vente ou un Paiement. Ventes, Dépenses et Relances y sont aussi.',
-    tr3t:'Reste dû', tr3b:'Tous ceux qui vous doivent, les retards en premier. Touchez Relancer pour envoyer un message.',
+    tr3t:'À récupérer', tr3b:'Tous ceux qui vous doivent, les retards en premier. Touchez Relancer pour envoyer un message.',
     tr4t:'Notifications', tr4b:'Jours de paiement, virements à vérifier et tout ce qui vous attend aujourd’hui.',
     tr5t:'Mon argent', tr5b:'Entrées, sorties et argent en main, aujourd’hui, cette semaine ou ce mois.',
     tr6t:'Réglages', tr6b:'Infos de l’entreprise, compte bancaire, langue, sauvegarde et code PIN.',
     tr7t:'C’est parti', tr7b:'Commencez par noter une vente à crédit. Revoyez cette visite dans Réglages.',
-    gMorning:'Bonjour', gAfternoon:'Bon après-midi', gEvening:'Bonsoir', totalOwed:'Total encore dû',
+    gMorning:'Bonjour', gAfternoon:'Bon après-midi', gEvening:'Bonsoir', totalOwed:'Total à récupérer',
     langVoice:'Langue et voix', display:'Texte et apparence', payDetails:'Coordonnées de paiement', payToSub:'Affichées sur les reçus et relances pour indiquer où payer.',
     bizSect:'Entreprise', appSect:'Appli', dataSect:'Données et sécurité', helpSect:'Aide'},
-  yo:{tagline:'Ìwé gbèsè tó ń ràn ọ́ lọ́wọ́ láti gba owó rẹ.', introT:'Gba owó tí àwọn ènìyàn jẹ ọ́', introB:'Kọ gbogbo ọjà àwìn, kọ gbogbo ìsanwó, kí o sì fi ìránnilétí tó bọ̀wọ̀ ránṣẹ́ ní ọjọ́ ìsanwó.',
+  yo:{moneyToRecover:'Owó tí mi ò tíì gbà padà', toRecover:'Láti gbà padà', homeBg:'Ẹ̀yìn ojú ilé', homeBgSub:'Àwọ̀ tó rọ̀, tàbí ẹ̀yìn tó mọ́.', bgColour:'Aláwọ̀', bgPlain:'Mímọ́', tagline:'Ìwé gbèsè tó ń ràn ọ́ lọ́wọ́ láti gba owó rẹ.', introT:'Gba owó tí àwọn ènìyàn jẹ ọ́', introB:'Kọ gbogbo ọjà àwìn, kọ gbogbo ìsanwó, kí o sì fi ìránnilétí tó bọ̀wọ̀ ránṣẹ́ ní ọjọ́ ìsanwó.',
     i1t:'Kọ ọjà àwìn sílẹ̀', i1b:'Ẹni tó rà, ohun tó rà, àti iye tó kù.', i2t:'Kọ gbogbo ìsanwó', i2b:'Iye tó kù yóò yí padà fúnra rẹ̀, ó máa ń tọ̀nà.', i3t:'Fi ìránnilétí ránṣẹ́', i3b:'Lórí WhatsApp tàbí SMS. Kò sí ohun tí yóò lọ láìsí ọ.',
     introGo:'Kọ ọjà mi àkọ́kọ́', tourRow:'Wo ìrìnàjò kúkúrú', tourLater:'Nígbà míì', tourDoneB:'Ó parí',
     tr1t:'Owó tí wọ́n jẹ ọ́', tr1b:'Èyí ni àpapọ̀ owó tí wọ́n ṣì jẹ ọ́. Fọwọ́ kàn án láti rí ẹni tó jẹ.',
@@ -8097,7 +8105,7 @@ const TOUR_T = {
     gMorning:'Ẹ káàárọ̀', gAfternoon:'Ẹ káàsán', gEvening:'Ẹ kúrọ̀lẹ́', totalOwed:'Àpapọ̀ owó tó kù',
     langVoice:'Èdè àti ohùn', display:'Ọ̀rọ̀ àti ìrísí', payDetails:'Àlàyé ìsanwó', payToSub:'Yóò hàn lórí rìsíìtì àti ìránnilétí.',
     bizSect:'Iṣẹ́', appSect:'Áàpù', dataSect:'Dátà àti ààbò', helpSect:'Ìrànlọ́wọ́'},
-  ig:{tagline:'Akwụkwọ ụgwọ na-enyere gị aka ịnata ego gị.', introT:'Nweta ego ndị mmadụ ji gị', introB:'Dee ahịa mbinye ọ bụla, dee ịkwụ ụgwọ ọ bụla, ma zipu ncheta nwere nsọpụrụ n’ụbọchị ịkwụ ụgwọ.',
+  ig:{moneyToRecover:'Ego m ka ga-anata', toRecover:'Ka anata', homeBg:'Azụ ihuenyo ụlọ', homeBgSub:'Agba na-agbaghasị, ma ọ bụ azụ dị ọcha.', bgColour:'Nwere agba', bgPlain:'Dị ọcha', tagline:'Akwụkwọ ụgwọ na-enyere gị aka ịnata ego gị.', introT:'Nweta ego ndị mmadụ ji gị', introB:'Dee ahịa mbinye ọ bụla, dee ịkwụ ụgwọ ọ bụla, ma zipu ncheta nwere nsọpụrụ n’ụbọchị ịkwụ ụgwọ.',
     i1t:'Dee ahịa mbinye', i1b:'Onye zụrụ, ihe ọ zụrụ, na ego fọdụrụ.', i2t:'Dee ịkwụ ụgwọ ọ bụla', i2b:'Ego fọdụrụ na-agbanwe onwe ya, ọ na-adị mma mgbe niile.', i3t:'Zipu ncheta', i3b:'Site na WhatsApp ma ọ bụ SMS. Ọ dịghị ihe a ga-ezipu na-enweghị gị.',
     introGo:'Dee ahịa m mbụ', tourRow:'Lee njem nkenke', tourLater:'Ma emechaa', tourDoneB:'Emechaala',
     tr1t:'Ego ndị mmadụ ji gị', tr1b:'Nke a bụ ngụkọta ego a ka ji gị. Pịa ya ịhụ onye ji.',

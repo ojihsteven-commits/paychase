@@ -373,7 +373,7 @@ function viewSales(){
       <div class="seg">${['all','owing','part','paid','cancelled'].map(k=>`<button class="${st===k?'on':''}" data-act="salesS" data-v="${k}">${esc(k==='all'?t('allL'):stLbl[k])}</button>`).join('')}</div></div>
     <div class="statgrid"><div class="stat"><small>${esc(t('salesTot'))} · ${live.length}</small><b class="num">${esc(fmt(sum))}</b></div>
       <div class="stat in"><small>${esc(t('paidOnThese'))}</small><b class="num">${esc(fmt(paid))}</b></div>
-      <div class="stat owe"><small>${esc(t('stillOwing'))}</small><b class="num">${esc(fmt(owe))}</b></div></div>
+      <div class="stat owe"><small>${esc(t('toRecover'))}</small><b class="num">${esc(fmt(owe))}</b></div></div>
     ${rows.length?`<div class="tblwrap"><table class="ptable"><thead><tr><th>${esc(t('colDate'))}</th><th>${esc(t('colRef'))}</th><th>${esc(t('colCust'))}</th><th>${esc(t('colItems'))}</th><th class="r">${esc(t('colTotal'))}</th><th class="r">${esc(t('colPaid'))}</th><th class="r">${esc(t('colBal'))}</th><th>${esc(t('colStatus'))}</th></tr></thead><tbody>
       ${rows.slice(0,300).map(r=>`<tr class="${r.status}" data-act="${r.p&&!r.p.walkin?'person':'noop'}" data-id="${r.p?r.p.id:''}"><td data-l="${esc(t('colDate'))}">${esc(fmtDate(r.d.day))}</td><td data-l="${esc(t('colRef'))}">${esc(r.d.ref||'')}</td><td data-l="${esc(t('colCust'))}" class="cust">${esc(r.cust)}</td><td data-l="${esc(t('colItems'))}" class="its">${esc(r.items)}</td>
         <td data-l="${esc(t('colTotal'))}" class="r num">${esc(fmt(r.d.amount))}</td><td data-l="${esc(t('colPaid'))}" class="r num in">${esc(fmt(r.d.paidAmt))}</td><td data-l="${esc(t('colBal'))}" class="r num owe">${esc(fmt(r.d.rev?0:r.d.bal))}</td><td data-l="${esc(t('colStatus'))}"><span class="sst ${r.status}">${esc(stLbl[r.status])}</span></td></tr>`).join('')}</tbody></table></div>`
@@ -442,7 +442,7 @@ function viewSide(){
     <div class="sbrand">${S.meta.shopPhoto?`<span class="av"><img src="${S.meta.shopPhoto}" alt=""></span>`:`<span class="av shopico">${svg('shop')}</span>`}<b>${esc(S.meta.shopName||'Paychase')}</b></div>
     <nav>
       ${it('tab','data-v="home"','home',t('home'),v==='home'||v==='person')}
-      ${it('tab','data-v="owing"','ledger',t('stillOwing'),v==='owing',badge(L.owing.length))}
+      ${it('tab','data-v="owing"','ledger',t('toRecover'),v==='owing',badge(L.owing.length))}
       ${it('tab','data-v="inbox"','bell',t('notes'),v==='inbox',badge(n))}
       ${allowed('money')?it('tab','data-v="money"','chart',t('myMoney'),v==='money'):''}
       <h4>${esc(t('sideRecord'))}</h4>
