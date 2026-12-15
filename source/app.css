@@ -1422,3 +1422,16 @@ button.mrow:active{background:var(--band3)}
 .cshowall{display:block;width:100%;margin-top:10px;padding:11px;border-radius:12px;background:var(--grp);color:var(--tint);font-weight:600;font-size:15px}
 .cnone{padding:14px;text-align:center;color:var(--mute);font-size:14.5px}
 .orow2.open+.orow2::before{display:none}
+/* Transactions as separate numbered cards inside each day */
+.ctl{background:none;border-radius:0;overflow:visible;display:grid;gap:10px}
+.cday{display:flex;justify-content:space-between;align-items:baseline;padding:8px 4px 0;background:none}
+.cday:first-child{padding-top:0}
+.cday small{font-size:12px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--lbl2)}
+.ctx{display:block;padding:0;border-radius:12px;background:var(--grp);overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,.06),inset 3px 0 0 #FF9500}
+.ctx.pay{box-shadow:0 1px 2px rgba(16,24,40,.06),inset 3px 0 0 #34C759}
+.ctx+.ctx::before{display:none}
+.chd{display:flex;align-items:center;gap:8px;padding:8px 12px 8px 14px;border-bottom:1px solid var(--sep);font-size:13px;color:var(--mute)}
+.cno{font-weight:700;color:var(--owe-ink);background:rgba(255,149,0,.13);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.cno.in{color:var(--in-ink);background:rgba(52,199,89,.14)}
+.cref{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cbd{display:flex;gap:11px;padding:11px 12px 12px 14px}

@@ -144,21 +144,32 @@ function custPanel(p, i){
   const bought=p.debts.filter(d=>!d.rev).reduce((a,d)=>a+d.amount,0);
   const paidAll=p.pays.filter(y=>!y.rev && y.state==='Confirmed').reduce((a,y)=>a+y.amount,0);
   const act=(cls,act,icon,label,extra='')=>`<button class="cact ${cls}" data-act="${act}" data-pid="${p.id}" ${extra}><span>${sfIcon(icon)}</span>${esc(label)}</button>`;
-  let rows='', last='';
-  for(const e of ev.slice(0,lim)){
-    if(e.day!==last){ last=e.day; rows+=`<li class="cday">${esc(fmtDate(e.day,true))}</li>`; }
-    if(e.k==='sale'){ const d=e.d;
-      const items=(d.items&&d.items.length)?`<ul class="citems">${d.items.map(it=>`<li><span>${it.qty>1?`${it.qty} × `:''}${esc(it.desc)}</span><b class="num">${esc(fmt(it.price*it.qty))}</b></li>`).join('')}</ul>`:'';
-      const st=d.bal===0?`<span class="cst ok">${svg('check')}${esc(t('stPaid'))}</span>`:d.paidAmt?`<span class="cst part">${esc(t('stillOwing'))} ${esc(fmt(d.bal))}</span>`:`<span class="cst owe">${esc(t('stOwing'))}</span>`;
-      rows+=`<li class="ctx sale"><span class="cic owe">${sfIcon('goods')}</span><div class="ctb">
-        <div class="ctt"><b>${esc(d.desc||t('newSale'))}</b><b class="num">${esc(fmt(d.amount))}</b></div>${items}
-        <div class="cts"><span>${esc(fmtTime(d.at))} · ${esc(d.ref)}${d.bal>0&&d.due?` · ${esc(t('payBy'))} ${esc(fmtDate(d.due))}`:''}</span>${st}</div>
-        <button class="clink" data-act="shareDoc" data-id="${d.id}">${svg('share')}${esc(t('shareInvoice'))}</button></div></li>`;
-    } else { const y=e.y; const m={Cash:t('cash'),Transfer:t('transfer'),Other:t('other'),Paystack:t('paystackL')}[y.method]||y.method;
-      rows+=`<li class="ctx pay ${y.state==='Waiting'?'wait':''}"><span class="cic in">${sfIcon('cashIn')}</span><div class="ctb">
-        <div class="ctt"><b>${esc(y.forDebt?payKindLbl(y):t('payment'))} · ${esc(m)}</b><b class="num in">+${esc(fmt(y.amount))}</b></div>
-        <div class="cts"><span>${esc(fmtTime(y.at))}${y.rc&&y.state==='Confirmed'?' · '+esc(y.rc):''}</span>${y.state==='Waiting'?`<span class="cst part">${esc(t('waiting'))}</span>`:''}</div>
-        ${y.state==='Confirmed'?`<button class="clink" data-act="shareDoc" data-id="${y.id}">${svg('share')}${esc(t('shareReceipt'))}</button>`:''}</div></li>`;
+  /* Each sale or payment is its own card, numbered per day (Transaction 1, 2, 3…) so nothing looks like one invoice */
+  const shown=ev.slice(0,lim), days=[];
+  for(const e of shown){ let g=days[days.length-1]; if(!g||g.day!==e.day){ g={day:e.day, xs:[]}; days.push(g); } g.xs.push(e); }
+  const nOfDay=day=>ev.filter(e=>e.day===day).sort((a,b)=>a.at-b.at);
+  let rows='';
+  for(const g of days){
+    const all=nOfDay(g.day);
+    rows+=`<li class="cday"><span>${esc(fmtDate(g.day,true))}</span><small>${esc(t('cTxCount',all.length))}</small></li>`;
+    for(const e of g.xs.slice().sort((a,b)=>a.at-b.at)){
+      const n=all.indexOf(e)+1;
+      if(e.k==='sale'){ const d=e.d;
+        const items=(d.items&&d.items.length)?`<ul class="citems">${d.items.map(it=>`<li><span>${it.qty>1?`${it.qty} × `:''}${esc(it.desc)}</span><b class="num">${esc(fmt(it.price*it.qty))}</b></li>`).join('')}</ul>`:'';
+        const st=d.bal===0?`<span class="cst ok">${svg('check')}${esc(t('stPaid'))}</span>`:d.paidAmt?`<span class="cst part">${esc(t('stillOwing'))} ${esc(fmt(d.bal))}</span>`:`<span class="cst owe">${esc(t('stOwing'))}</span>`;
+        rows+=`<li class="ctx sale"><div class="chd"><span class="cno">${esc(t('cTxN',n))}</span><span>${esc(t('cSale'))} · ${esc(fmtTime(d.at))}</span><span class="cref">${esc(d.ref)}</span></div>
+          <div class="cbd"><span class="cic owe">${sfIcon('goods')}</span><div class="ctb">
+          <div class="ctt"><b>${esc(d.desc||t('newSale'))}</b><b class="num">${esc(fmt(d.amount))}</b></div>${items}
+          <div class="cts"><span>${d.bal>0&&d.due?`${esc(t('payBy'))} ${esc(fmtDate(d.due))}`:''}</span>${st}</div>
+          <button class="clink" data-act="shareDoc" data-id="${d.id}">${svg('share')}${esc(t('shareInvoice'))}</button></div></div></li>`;
+      } else { const y=e.y; const m={Cash:t('cash'),Transfer:t('transfer'),Other:t('other'),Paystack:t('paystackL')}[y.method]||y.method;
+        const forRefs=(y.apps||[]).map(x=>L.debts[x.debtId]?.ref).filter(Boolean);
+        rows+=`<li class="ctx pay ${y.state==='Waiting'?'wait':''}"><div class="chd"><span class="cno in">${esc(t('cTxN',n))}</span><span>${esc(t('payment'))} · ${esc(fmtTime(y.at))}</span>${y.rc&&y.state==='Confirmed'?`<span class="cref">${esc(y.rc)}</span>`:''}</div>
+          <div class="cbd"><span class="cic in">${sfIcon('cashIn')}</span><div class="ctb">
+          <div class="ctt"><b>${esc(y.forDebt?payKindLbl(y):t('payment'))} · ${esc(m)}</b><b class="num in">+${esc(fmt(y.amount))}</b></div>
+          <div class="cts"><span>${forRefs.length?esc(t('cFor',forRefs.join(', '))):''}</span>${y.state==='Waiting'?`<span class="cst part">${esc(t('waiting'))}</span>`:''}</div>
+          ${y.state==='Confirmed'?`<button class="clink" data-act="shareDoc" data-id="${y.id}">${svg('share')}${esc(t('shareReceipt'))}</button>`:''}</div></div></li>`;
+      }
     }
   }
   return `<div class="cpanel" id="cp-${p.id}">
