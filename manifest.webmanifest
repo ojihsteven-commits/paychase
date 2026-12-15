@@ -1,0 +1,16 @@
+{
+  "name": "Paychase — Recover what's yours",
+  "short_name": "Paychase",
+  "description": "The debt notebook that shows who owes you, records what they pay, and helps you remind them.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2A303A",
+  "theme_color": "#2A303A",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
