@@ -13,7 +13,7 @@ const VOICE_KEYS = [
   'outWhatQ','outWhatSub','outNoteQ','outHowQ',
   'fullPayment','total','discountQ','discBig','discFree','depTooBig','moreThanOwe','needItem','walkInOnlyFull','blockedDebt','emptyBody',
   'dueTitle','msgSub','remindToday','backupAsk','voiceOn','linkPaid',
-  'shopQ','shopPhotoQ','currencyQ','vq1','vq2','vq3',
+  'photoFromQ','takePhoto','fromGallery','shopQ','shopPhotoQ','currencyQ','vq1','vq2','vq3',
 ].filter((k,i,a)=>a.indexOf(k)===i && typeof T.en[k]==='string');
 const VOICE_CACHE = 'paychase-voice';
 

@@ -118,6 +118,14 @@ const PRO_TR = {
 };
 for(const k in PRO_TR) if(T[k]) Object.assign(T[k], PRO_TR[k]);
 
+/* Camera or gallery, in every language */
+Object.assign(A, { photoCam:()=>openPicker(true), photoGal:()=>openPicker(false) });
+for(const [L,v] of Object.entries({en:{photoFromQ:'Add a photo',takePhoto:'Take a photo',fromGallery:'Choose from gallery'},
+  pcm:{photoFromQ:'Add picture',takePhoto:'Snap picture',fromGallery:'Pick from gallery'},
+  ha:{photoFromQ:'Saka hoto',takePhoto:'Ɗauki hoto',fromGallery:'Zaɓi daga hotuna'},
+  yo:{photoFromQ:'Fi fọ́tò kún un',takePhoto:'Ya fọ́tò',fromGallery:'Mú láti inú àwòrán'},
+  ig:{photoFromQ:'Tinye foto',takePhoto:'See foto',fromGallery:'Họrọ site na foto gị'},
+  fr:{photoFromQ:'Ajouter une photo',takePhoto:'Prendre une photo',fromGallery:'Choisir dans la galerie'}})) if(T[L]) Object.assign(T[L], v, {addPhoto:v.photoFromQ});
 /* Sales list is free: its words in every language */
 if(T.en) Object.assign(T.en, {"seeAllSales": "See every sale"});
 if(T.pcm) Object.assign(T.pcm, {"salesT": "Sales", "seeAllSales": "See all di sales", "salesSub": "Every sale, wetin dem don pay and wetin remain.", "salesTot": "Sales", "paidOnThese": "Dem don pay", "stPaid": "Don pay finish", "stPart": "Pay small", "stOwing": "Still owe", "stCancelled": "Cancel", "noSales": "No sale for this time", "allL": "All", "colDate": "Date", "colCust": "Customer", "colItems": "Wetin dem buy", "colTotal": "Total", "colPaid": "Paid", "colBal": "Still owe", "colStatus": "Status", "topSellers": "Wetin sell pass"});
@@ -406,6 +414,10 @@ function proModal(m){
     case 'upsell': { const soon=SOON.has(m.f); const p=FEAT[m.f]||'pro';
       return `<div class="vres"><span class="tic rem">${svg(soon?'clock':'lock')}</span><h2>${esc(soon?t('soonT'):t('upsellT',planName(p)))}</h2><p>${esc(soon?t('soonB'):t('upsellB'))}</p></div>
         <div class="stack">${soon?'':`<button class="btn block" data-act="go" data-v="plans">${esc(t('seePlans'))}</button>`}<button class="btn ghost block" data-act="closeModal">${esc(t('notNow'))}</button></div>`; }
+    case 'photoSrc': return `<h2>${esc(t('photoFromQ'))}</h2>
+      <div class="phsrc"><button class="phbtn" data-act="photoCam"><span class="phic">${svg('camera')}</span><span>${esc(t('takePhoto'))}</span></button>
+      <button class="phbtn" data-act="photoGal"><span class="phic gal">${svg('upload')}</span><span>${esc(t('fromGallery'))}</span></button></div>
+      <button class="linkbtn" data-act="closeModal">${esc(t('cancel'))}</button>`;
     case 'subSoon': return `<div class="vres"><span class="tic in">${svg('bank')}</span><h2>${esc(t('subSoonT'))}</h2><p>${esc(t('subSoonB'))}</p></div><div class="stack"><button class="btn block" data-act="closeModal">${esc(t('done'))}</button></div>`;
     case 'bizType': return `<h2>${esc(t('bizTypeQ'))}</h2><p>${esc(t('bizTypeSub'))}</p><div class="tiles" style="margin:0">${BIZ_TYPES.map(([k,ic])=>`<button class="tile ${bizType()===k&&S.meta.bizType?'on':''}" data-act="setBizType" data-v="${k}"><span class="tic rem">${svg(ic)}</span><span>${esc(t('bt_'+k))}<small>${esc(t('bt_'+k+'Sub'))}</small></span></button>`).join('')}</div>
       <button class="linkbtn" data-act="closeModal">${esc(t('close'))}</button>`;

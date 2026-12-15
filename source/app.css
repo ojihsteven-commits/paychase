@@ -1176,3 +1176,8 @@ textarea.field{min-height:190px;padding:14px 16px;font-size:16px;line-height:1.5
 .vb{min-width:44px;height:44px;border-radius:22px;background:var(--band3);display:grid;place-items:center;font-weight:700;padding:0 12px}
 .vb .ic{width:20px;height:20px} .vb.rec{color:#FF3B30;font-size:18px} .vb.rec.on{background:#FF3B30;color:#fff}
 .vb.save{background:var(--rem);color:#0D2036}
+/* Camera or gallery */
+.phsrc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 8px}
+.phbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:132px;border-radius:16px;background:var(--band);font-weight:600;font-size:16px;text-align:center;padding:12px}
+.phic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:#007AFF;color:#fff} .phic.gal{background:#34C759}
+.phic .ic{width:28px;height:28px}

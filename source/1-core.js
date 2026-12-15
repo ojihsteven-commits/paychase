@@ -1346,9 +1346,14 @@ function compressImage(file, max=900, q=.72){
     fr.onerror=rej; fr.readAsDataURL(file);
   });
 }
-function pickPhoto(cb){
-  const i=document.createElement('input'); i.type='file'; i.accept='image/*'; i.setAttribute('capture','environment');
-  i.onchange=async()=>{ const f=i.files&&i.files[0]; if(!f) return; try{ cb(await compressImage(f)); }catch(e){ toast(t('errPhoto')); } };
+/* Photos: ask "camera or gallery" with two big buttons, then open the right picker from that tap */
+let photoCb=null;
+function pickPhoto(cb){ photoCb=cb; S.modal={kind:'photoSrc', back:S.modal}; render(); speak(t('photoFromQ'),'photoFromQ'); }
+function openPicker(camera){
+  const cb=photoCb; const back=S.modal&&S.modal.back; S.modal=back||null; render();
+  const i=document.createElement('input'); i.type='file'; i.accept='image/*'; if(camera) i.setAttribute('capture','environment');
+  i.style.display='none'; document.body.appendChild(i);
+  i.onchange=async()=>{ const f=i.files&&i.files[0]; i.remove(); if(!f||!cb) return; try{ cb(await compressImage(f)); }catch(e){ toast(t('errPhoto')); } };
   i.click();
 }
 
