@@ -67,6 +67,7 @@ function postRender(){
     }
     S.shownTotal=to;
   }
+  tourAuto();
 }
 function backdrop(img){ return `<div class="backdrop" aria-hidden="true">${img?`<img src="${img}" alt="">`:''}</div>`; }
 function curName(){ return `${S.meta.currency} ${curLabel(S.meta.currency)}`.trim(); }
@@ -140,27 +141,32 @@ function viewOwing(){
   const tot=cnt('all'), lateN=cnt('late');
   const label={all:'fAll',late:'fLate',soon:'fSoon',later:'fLater',nodate:'fNoDate'};
   const shownAmt=list.reduce((a,x)=>a+x.p.balance,0);
+  const fp=fmtParts(tot.amt);
   const row=({p,i},k)=>{
     const pct=i.total?Math.round(i.paid/i.total*100):0;
-    const items=i.open.slice(0,2).map(d=>`<span class="oitem">${esc(d.desc||t('newSale'))} · <b>${esc(fmt(d.bal))}</b></span>`).join('')+(i.open.length>2?`<span class="oitem more">${esc(t('moreItems',i.open.length-2))}</span>`:'');
-    const status = i.late?`<span class="tag-late">${esc(t('daysLate',i.days))}</span>` : i.firstDue?`<span class="ostat">${svg('calendar')}${esc(t('dueOn',fmtDate(i.firstDue)))}</span>`:`<span class="ostat">${esc(t('noDate'))}</span>`;
-    return `<li class="orow" style="--i:${Math.min(k,12)}"><button class="obody" data-act="person" data-id="${p.id}">
-        <span class="avw">${avatar(p)}<i class="mdot ${i.late?'late':'owe'}">${svg(i.late?'clock':'goods')}</i></span>
-        <span class="nm"><b>${esc(personLabel(p))}</b><small>${esc(personSub(p))}</small>${items}</span>
-        <span class="amt"><span class="num">${esc(fmt(p.balance))}</span>${status}</span></button>
-      <div class="ofoot"><div class="opwrap"><small>${esc(t('paid'))}: <b>${esc(fmt(i.paid))}</b> / ${esc(fmt(i.total))}</small><div class="opbar" role="img" aria-label="${esc(t('paidOf',fmt(i.paid),fmt(i.total)))}"><i style="width:${pct}%"></i></div></div>
-        ${p.phone?`<button class="mini rem" data-act="composeFor" data-pid="${p.id}">${svg('remind')}${esc(t('remind'))}</button>`:''}</div></li>`;
+    const what=i.open.slice(0,2).map(d=>d.desc||t('newSale')).join(', ')+(i.open.length>2?` ${t('moreItems',i.open.length-2)}`:'');
+    const status = i.late?`<span class="tag-late">${esc(t('daysLate',i.days))}</span>` : i.firstDue?`<span class="ostat">${esc(t('dueOn',fmtDate(i.firstDue)))}</span>`:`<span class="ostat">${esc(t('noDate'))}</span>`;
+    return `<li class="orow2" style="--i:${Math.min(k,12)}"><button class="obody2" data-act="person" data-id="${p.id}">
+        <span class="avw">${avatar(p)}${i.late?'<i class="ldot" aria-hidden="true"></i>':''}</span>
+        <span class="onm"><b>${esc(personLabel(p))}</b><small>${esc(what||personSub(p))}</small>
+          <span class="opb" role="img" aria-label="${esc(t('paidOf',fmt(i.paid),fmt(i.total)))}"><i style="width:${pct}%"></i></span>
+          <small class="opaid">${esc(t('paid'))} ${esc(fmt(i.paid))} · ${pct}%</small></span>
+        <span class="oamt"><b class="num">${esc(fmt(p.balance))}</b>${status}</span></button>
+        ${p.phone?`<button class="orem" data-act="composeFor" data-pid="${p.id}" aria-label="${esc(t('remind'))} ${esc(personLabel(p))}">${sfIcon('remind')}<span>${esc(t('remind'))}</span></button>`:''}</li>`;
   };
-  return `<section class="page">
+  return `<section class="page owing2">
     ${navBar({title:t('stillOwing'), large:true, hide:true})}${largeTitle(t('stillOwing'), sayBtn(`${t('stillOwing')}: ${sayAmount(tot.amt)}. ${t('owingSum',tot.n,lateN.n)}.`,'owing'))}
-    <div class="ohero"><div class="onum num"><span class="cur">${esc(fmtParts(tot.amt).cur)}</span>${esc(fmtParts(tot.amt).n)}</div>
-      <div class="osum">${esc(t('owingSum',tot.n,lateN.n))}</div>
-      ${tot.amt?`<div class="ostack" role="img" aria-label="${esc(t('fLate'))} ${esc(fmt(lateN.amt))}">${['late','soon','later','nodate'].map(g=>{ const c=cnt(g); return c.amt?`<i class="g-${g}" style="flex:${c.amt}"></i>`:''; }).join('')}</div>`:''}
+    <div class="osum2">
+      <small>${esc(t('totalOwed'))}</small>
+      <div class="onum2 num">${esc(fp.cur)}${esc(fp.n)}</div>
+      <div class="ometa">${esc(t('owingSum',tot.n,lateN.n))}</div>
+      ${tot.amt?`<div class="ostack2" role="img" aria-label="${esc(t('fLate'))} ${esc(fmt(lateN.amt))}">${['late','soon','later','nodate'].map(g=>{ const c=cnt(g); return c.amt?`<i class="g-${g}" style="flex:${c.amt}"></i>`:''; }).join('')}</div>
+      <div class="olegend">${['late','soon','later','nodate'].map(g=>{ const c=cnt(g); return c.n?`<span class="g-${g}"><i></i>${esc(t(label[g]))} <b class="num">${esc(fmt(c.amt))}</b></span>`:''; }).join('')}</div>`:''}
     </div>
-    <div class="ofilters" role="tablist">${groups.map(g=>{ const c=cnt(g); return `<button class="ofil g-${g} ${f===g?'on':''}" data-act="owingFilter" data-v="${g}" role="tab" aria-selected="${f===g}"><span>${esc(t(label[g]))}</span><b>${c.n}</b><small>${esc(fmt(c.amt))}</small></button>`; }).join('')}</div>
-    <div class="osort"><span>${esc(t('sortBy'))}</span><div class="seg">${[['big','sBig'],['late','sLate'],['old','sOld']].map(([k,l])=>`<button class="${sort===k?'on':''}" data-act="owingSort" data-v="${k}">${esc(t(l))}</button>`).join('')}</div></div>
-    ${list.length?`<ul class="olist ${S.enterList?'enter':''}">${list.map(row).join('')}</ul>
-      <div class="ototal"><span>${esc(t(label[f]))} · ${list.length}</span><b class="num">${esc(fmt(shownAmt))}</b></div>`
+    <div class="ofilt2" role="tablist">${groups.map(g=>{ const c=cnt(g); return (g==='all'||c.n)?`<button class="g-${g} ${f===g?'on':''}" data-act="owingFilter" data-v="${g}" role="tab" aria-selected="${f===g}">${esc(t(label[g]))}<b>${c.n}</b></button>`:''; }).join('')}</div>
+    ${list.length?`<div class="ghead2"><span>${esc(t(label[f]))} · ${esc(fmt(shownAmt))}</span>
+      <label class="osel">${esc(t('sortBy'))}: <select data-sel="owingSort" aria-label="${esc(t('sortBy'))}">${[['big','sBig'],['late','sLate'],['old','sOld']].map(([k,l])=>`<option value="${k}" ${sort===k?'selected':''}>${esc(t(l))}</option>`).join('')}</select>${svg('chev')}</label></div>
+      <ul class="olist2 ${S.enterList?'enter':''}">${list.map(row).join('')}</ul>`
       :`<div class="empty"><div class="eic" style="background:var(--in)">${svg('check')}</div><p>${esc(all.length?t('nobodyHere'):t('allPaidUp'))}</p></div>`}
   </section>`;
 }
@@ -203,20 +209,20 @@ function tools(sayHtml){
 /* ---------- Home: colour-block rail + list ---------- */
 function viewHome(){
   const T0=L.totals, owing=L.owing, late=owing.filter(p=>p.late).length;
-  const codes={'₦':'NGN','GH₵':'GHS','KSh':'KES','CFA':'XOF','$':'USD'};
   const shopAv = S.meta.shopPhoto ? `<span class="av xl"><img src="${S.meta.shopPhoto}" alt=""></span>` : `<span class="av xl shopico">${svg('shop')}</span>`;
   return `<section class="home2">
     <header class="hhero">${backdrop(S.meta.shopPhoto)}
       <div class="hbar">
         <button class="hamb" data-act="drawer" aria-label="${esc(t('menu'))}" aria-expanded="false" data-tip="${esc(t('menu'))}"><i></i><i></i><i></i></button>
         <b class="htitle">${esc(S.meta.shopName||'Paychase')}</b>
-        ${sayBtn(t('hearHome', sayAmount(T0.owed), owing.length, late),'home','say','home')}
+        <button class="hhelp" data-act="tourStart" aria-label="${esc(t('tourRow'))}" data-tip="${esc(t('tourRow'))}">?</button>
       </div>
+      <p class="hgreet"><b>${esc(greet())}</b> · <span id="hclock">${esc(clockLine())}</span></p>
       ${owing.length?`<label class="gsearch">${svg('search')}<span class="sr">${esc(t('search'))}</span><input id="q" type="search" autocomplete="off" placeholder="${esc(t('search'))}" value="${esc(S.q)}" data-in="q"></label>`:''}
       <button class="hbal" data-act="go" data-v="owing" data-tip="${esc(t('tipOwing'))}">
         <span class="hb-av">${shopAv}</span>
         <span class="hb-t"><small>${esc(t('stillOwing'))}:</small>
-          <b><span id="totn">${esc(fmtParts(S.shownTotal==null?0:S.shownTotal).n)}</span> <i>${esc(codes[S.meta.currency]||S.meta.currency)}</i></b>
+          <b>${S.meta.currency==='CFA'?'':`<i class="hcur">${esc(S.meta.currency||'₦')}</i>`}<span id="totn">${esc(fmtParts(S.shownTotal==null?0:S.shownTotal).n)}</span>${S.meta.currency==='CFA'?' <i>CFA</i>':''}</b>
           <span class="hb-sub">${esc(t('owingSum',owing.length,late))} · <u>${esc(t('seeAll'))} ›</u></span></span>
       </button>
     </header>
@@ -226,11 +232,24 @@ function viewHome(){
       <div class="strip remind"><span class="tlnode rem">${svg('remind')}</span><h2>${esc(t('remindDue',L.due.length))}</h2>
       <button class="btn rem block sm" data-act="openRemind">${esc(t('openRemind'))}${svg('chev')}</button></div>`:''}
     ${owing.length ? `<ul class="hlist ${S.enterList?'enter':''}" id="plist">${homeRows()}</ul>` : `
-      <div class="empty"><div class="eic">${svg('goods')}</div><h2>${esc(t('emptyTitle'))}</h2><p>${esc(t('emptyBody'))}</p>
-        ${S.recs.size===0?`<button class="linkbtn" data-act="demo">${esc(t('demo'))}</button>`:''}</div>`}
+      ${introCard()}`}
     </div>
   </section>
   ${viewDrawer()}`;
+}
+/* Greeting + live clock under the shop name; intro card that explains the app to a new user */
+function fmtTime(at){ try{ return new Date(at).toLocaleTimeString(numLoc()==='fr-FR'?'fr-FR':'en-GB',{hour:'2-digit',minute:'2-digit',timeZone:S.meta.tz||undefined}); }catch(e){ return new Date(at).toTimeString().slice(0,5); } }
+function greet(){ const h=+nowHM().slice(0,2); return t(h<12?'gMorning':h<17?'gAfternoon':'gEvening'); }
+function clockLine(){ const td=today(); let d; try{ d=new Date(td+'T12:00:00Z').toLocaleDateString(dateLoc(),{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}); }catch(e){ d=td; } return `${d} · ${nowHM()}`; }
+setInterval(()=>{ const c=document.getElementById('hclock'); if(c) c.textContent=clockLine(); }, 20000);
+function introCard(){
+  const steps=[['goods','owe','i1t','i1b'],['cashIn','in','i2t','i2b'],['remind','rem','i3t','i3b']];
+  return `<div class="intro">
+    <div class="ihead">${logoSvg(44)}<div><b>${esc(t('introT'))}</b><small>${esc(t('introB'))}</small></div>${sayBtn(`${t('introT')}. ${t('introB')} ${steps.map(s=>t(s[2])+'. '+t(s[3])).join(' ')}`,'intro')}</div>
+    <ol class="isteps">${steps.map(([ic,c,a,b],i)=>`<li><span class="isic ${c}">${sfIcon(ic)}</span><span><b>${esc(t(a))}</b><small>${esc(t(b))}</small></span></li>`).join('')}</ol>
+    <div class="iacts">${allowed('sale')?`<button class="btn block" data-act="startCredit">${sfIcon('goods')}${esc(t('introGo'))}</button>`:''}<button class="btn ghost block" data-act="tourStart">${esc(t('tourRow'))}</button></div>
+    ${S.recs.size===0?`<button class="linkbtn" data-act="demo">${esc(t('demo'))}</button>`:''}
+  </div>`;
 }
 /* ---------- Quick guide: the core loop as a picture map + illustrated steps ---------- */
 const GUIDE = [
@@ -349,7 +368,7 @@ function homeRows(){
     const day=d?d.day:td;
     if(day!==lastDay){ lastDay=day; const yd=addDays(td,-1); out+=`<li class="dayrow"><span>${esc(day===td?t('today_')+' · '+fmtDate(day,true).replace(/^\S+\s/,''):day===yd?t('yesterday')+' · '+fmtDate(day,true).replace(/^\S+\s/,''):fmtDate(day,true))}</span></li>`; }
     const on=sp&&sp.id===p.id; const n=p.debts.filter(x=>!x.rev&&x.bal>0).length;
-    const time = d ? (d.day===td ? new Date(d.at).toLocaleTimeString(numLoc()==='fr-FR'?'fr-FR':'en-GB',{hour:'2-digit',minute:'2-digit'}) : fmtDate(d.day)) : '';
+    const time = d ? fmtTime(d.at) : '';
     const spot = on ? `<span class="spotnote ${sp.why}">${svg(sp.why==='due'?'remind':'clock')}${esc(sp.why==='due'?t('spotDue'):t('spotNew'))}</span>` : '';
     out+=`<li style="--i:${Math.min(i++,12)}" class="hrow ${on?`spot ${sp.why} ${sp.urgent?'urgent':''}`:''}"><button class="row" data-act="person" data-id="${p.id}">
       <span class="tav">${avatar(p)}</span><span class="tnode ${p.late?'late':'owe'}">${svg(p.late?'clock':'goods')}</span>
@@ -484,7 +503,6 @@ function viewMoney(){
   const chip=(k,l)=>`<button class="chip ${per===k?'on':''}" data-act="period" data-p="${k}">${esc(t(l))}</button>`;
   return `<section class="page nodock">
     ${navBar({title:t('myMoney'), large:true, hide:true})}${largeTitle(t('myMoney'), sayBtn(`${t('moneyAtHandSay',sayAmount(mIn),sayAmount(mOut),sayAmount(hand))} ${t('creditGiven')} ${sayAmount(given)}. ${t('stillOwing')} ${sayAmount(owed)}.`,''))}
-    ${allowed('sales')?`<div class="card" style="padding:10px 16px"><button class="btn ghost block" data-act="go" data-v="sales">${svg('chart')}${esc(t('seeAllSales'))}${svg('chev')}</button></div>`:''}
     <div class="periods">${chip('today','today_p')}${chip('week','thisWeek')}${chip('month','thisMonth')}${chip('year','thisYear')}${chip('all','allTime')}</div>
     <div class="hand">
       <div class="hrow2"><span>${esc(t('moneyIn'))}</span><b class="num in">${esc(fmt(mIn))}</b></div>
@@ -494,19 +512,17 @@ function viewMoney(){
       ${byCat.cGoods?`<p class="restock">${svg('goods')}<span>${esc(t('restockNote',fmt(byCat.cGoods)))}</span></p>`:''}
     </div>
     ${mOut?`<div class="card spent"><h2>${esc(t('spentOn'))}</h2>${Object.entries(byCat).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{ const ic=(OUT_CATS.find(c=>c[0]===k)||[k,'other'])[1]; return `<div class="srow"><span class="oic c-${k}">${svg(ic)}</span><span class="sl">${esc(t(k))}<i style="width:${Math.max(3,Math.round(v/mOut*100))}%"></i></span><b class="num">${esc(fmt(v))}</b></div>`; }).join('')}</div>`:''}
-    <div class="sect"><span>${esc(t('salesSect'))}</span></div>
-    <div class="eq">
-      <div class="cell given"><span>${esc(t('creditGiven'))}</span><span class="num">${esc(fmt(given))}</span></div>
-      <div class="op">=</div>
-      <div class="cell paid"><span>${esc(t('paid'))}</span><span class="num">${esc(fmt(recv))}</span></div>
-      <div class="op">+</div>
-      <button class="cell owe link" data-act="go" data-v="owing"><span>${esc(t('stillOwing'))}<small class="seewho2">${esc(t('seeWho'))} ›</small></span><span class="num">${esc(fmt(owed))}</span></button>
+    <p class="ghead">${esc(t('salesSect'))}</p>
+    <div class="mgroup">
+      <div class="mrow"><span>${esc(t('creditGiven'))}</span><b class="num">${esc(fmt(given))}</b></div>
+      <div class="mrow"><span><i class="mdot2 in"></i>${esc(t('paid'))}</span><b class="num in">${esc(fmt(recv))}</b></div>
+      <button class="mrow link" data-act="go" data-v="owing"><span><i class="mdot2 owe"></i>${esc(t('stillOwing'))}</span><b class="num owe">${esc(fmt(owed))}</b>${svg('chev','dchev')}</button>
+      <div class="mbar"><div class="bar3" role="img" aria-label="${pct}% ${esc(t('paid'))}"><i style="width:${pct}%"></i></div><small>${esc(t('paid'))} ${pct}%</small></div>
     </div>
-    <div class="bar2" role="img" aria-label="${pct}% ${esc(t('paid'))}"><i style="width:${pct}%"></i></div>
-    <div class="legend"><span>${esc(t('paid'))} ${pct}%</span><span>${esc(t('stillOwing'))}</span></div>
-    <p class="hint">${esc(per==='all'?t('equation'):t('owedTodayNote'))}</p>
+    <p class="gfoot">${esc(per==='all'?t('equation'):t('owedTodayNote'))}</p>
     ${discs>0?`<div class="mcard"><span class="mic disc">${svg('goods')}</span><span class="ml">${esc(t('discountsGiven'))}</span><b class="num">${esc(fmt(discs))}</b></div>`:''}
     ${S.meta.vatOn||vat>0?vatCard(vat,vatOwed):''}
+    ${allowed('sales')?`<div class="sgroup" style="margin-bottom:20px">${setRow({act:'go', data:'data-v="sales"', icon:'chart', sf:1, c:'#30B0C7', label:t('seeAllSales'), sub:t('salesSub')})}</div>`:''}
   </section>`;
 }
 /* VAT for the chosen period + filing date for last month's return */
@@ -617,15 +633,29 @@ function taxCard(){
   </div>`;
 }
 function socialRows(){ const m=S.meta; if(Array.isArray(m.bizSocials)) return m.bizSocials; const s=socials(); return s.length?s:[{plat:'Instagram',handle:''}]; }
-function viewShop(){
+/* ---------- Settings: iOS-style grouped list; every topic opens its own page ---------- */
+const SHOP_SECS = {
+  biz:{icon:'shop', c:'#F0A23B', t:'bizProfile', biz:1},
+  pay:{icon:'bank', c:'#34C759', t:'payDetails', biz:1},
+  tax:{icon:'doc', c:'#5856D6', t:'tax', biz:1},
+  brand:{icon:'pen', c:'#AF52DE', t:'brandFiles', biz:1},
+  lang:{icon:'globe', c:'#007AFF', t:'langVoice'},
+  display:{icon:'sun', c:'#5AC8FA', t:'display'},
+  rem:{icon:'bell', c:'#FF3B30', t:'remind'},
+  bak:{icon:'download', c:'#30B0C7', t:'backup'},
+  pin:{icon:'lock', c:'#8E8E93', t:'pin'},
+  about:{icon:'other', c:'#8E8E93', t:'about'},
+};
+function setRow(o){ /* {act, data, icon, c, label, value, badge, tip} */
+  return `<button class="srow2" data-act="${o.act}" ${o.data||''}><span class="sic" style="background:${o.c}">${o.sf?sfIcon(o.icon):svg(o.icon)}</span><span class="sl2">${esc(o.label)}${o.sub?`<small>${esc(o.sub)}</small>`:''}</span>${o.value?`<span class="sv">${esc(o.value)}</span>`:''}${o.badge?`<i class="dbadge">${o.badge}</i>`:''}${svg('chev','dchev')}</button>`;
+}
+function secRow(k, value){ const s=SHOP_SECS[k]; return setRow({act:'shopSec', data:`data-v="${k}"`, icon:s.icon, c:s.c, label:t(s.t), value}); }
+function shopSecBody(k){
   const m=S.meta;
   const seg=(act,cur,opts)=>`<div class="seg">${opts.map(([k,n])=>`<button class="${cur===k?'on':''}" data-act="${act}" data-val="${k}">${esc(n)}</button>`).join('')}</div>`;
   const hasDemo=[...S.recs.values()].some(r=>r.demo);
-  return `<section class="page nodock">
-    ${navBar({title:t('myShop'), large:true, hide:true})}${largeTitle(t('myShop'))}
-    ${acctCard()}${allowed('plans')?planCard():''}
-    ${S.meta.voiceAdmin?`<div class="card"><div class="set"><span class="l">Voice studio<small>Record natural voices for every language</small></span><button class="btn ghost sm" data-act="goStudio">${svg('speaker')}${svg('chev')}</button></div></div>`:''}
-    <!--biz--><div class="card biz"><h2>${esc(t('bizProfile'))}</h2><p class="hint" style="margin:-4px 0 6px">${esc(t('bizProfileSub'))}</p>
+  switch(k){
+    case 'biz': return `<div class="card biz"><p class="hint" style="margin:-4px 0 6px">${esc(t('bizProfileSub'))}</p>
       <div class="set"><label for="sn">${esc(t('shopName'))}</label><input id="sn" class="inp" value="${esc(m.shopName||'')}" data-meta="shopName" maxlength="60"></div>
       <div class="set"><label for="sp">${esc(t('shopPhone'))}</label><input id="sp" class="inp" type="tel" inputmode="tel" value="${esc(m.shopPhone||'')}" data-meta="shopPhone" maxlength="20"></div>
       <div class="set"><span class="l">${esc(t('onWa'))}</span><div class="seg"><button class="${m.phoneWa?'on':''}" data-act="setPhoneWa" data-val="1">${esc(t('yes'))}</button><button class="${m.phoneWa?'':'on'}" data-act="setPhoneWa" data-val="0">${esc(t('no'))}</button></div></div>
@@ -638,14 +668,15 @@ function viewShop(){
         ${socialRows().length<3?`<button class="btn ghost sm" data-act="socAdd">${svg('at')}${esc(t('addSocial'))}</button>`:''}</div>
       <div class="set"><label for="sw">${esc(t('bizWebsite'))}</label><input id="sw" class="inp" inputmode="url" value="${esc(m.bizWebsite||'')}" data-meta="bizWebsite" maxlength="60"></div>
       <div class="set"><label for="sr">${esc(t('bizReg'))}</label><input id="sr" class="inp" value="${esc(m.bizReg||'')}" data-meta="bizReg" maxlength="20"></div>
-      <h3 class="subh">${esc(t('payTo'))}</h3>
+    </div>`;
+    case 'pay': return `<p class="ghead">${esc(t('payToSub'))}</p><div class="card biz">
       <div class="set"><label for="sbk">${esc(t('bankName'))}</label><input id="sbk" class="inp" value="${esc(m.bankName||'')}" data-meta="bankName" maxlength="40"></div>
       <div class="set"><label for="sac">${esc(t('acctNo'))}</label><input id="sac" class="inp" inputmode="numeric" value="${esc(m.acctNo||'')}" data-meta="acctNo" maxlength="12"></div>
       <div class="set"><label for="san">${esc(t('acctName'))}</label><input id="san" class="inp" value="${esc(m.acctName||'')}" data-meta="acctName" maxlength="60"></div>
       <div class="set"><label for="srn">${esc(t('receiptNote'))}</label><input id="srn" class="inp" value="${esc(m.receiptNote||'')}" data-meta="receiptNote" maxlength="90" placeholder="${esc(t('receiptNotePh'))}"></div>
-    </div>
-    ${taxCard()}
-    <div class="card bfcard"><h2>${esc(t('brandFiles'))}</h2><p class="hint" style="margin:-4px 0 10px">${esc(t('brandFilesSub'))}</p>
+    </div>`;
+    case 'tax': return taxCard().replace(/<h2>[\s\S]*?<\/h2>/,'');
+    case 'brand': return `<div class="card bfcard"><p class="hint" style="margin:-4px 0 10px">${esc(t('brandFilesSub'))}</p>
       <div class="bfiles">${[['logo','bizLogo',t('logo')],['sign','bizSign',t('signature')],['stamp','bizStamp',t('stamp')]].map(([k,key,l])=>`<div class="bfile">
         <div class="bprev ${m[key]?'has':''}">${m[key]?`<img src="${m[key]}" alt="${esc(l)}">`:svg(k==='logo'?'shop':k==='sign'?'pen':'stampI')}</div>
         <b>${esc(l)}</b>
@@ -654,38 +685,66 @@ function viewShop(){
       <div class="set"><label for="ssn">${esc(t('signName'))}</label><input id="ssn" class="inp" value="${esc(m.signName||'')}" data-meta="signName" maxlength="50" placeholder="${esc(t('signNamePh'))}"></div>
       <div class="set"><span class="l">${esc(t('shopPic'))}</span><button class="btn ghost sm" data-act="shopPhoto">${m.shopPhoto?`<span class="av" style="width:32px;height:32px;border-radius:9px"><img src="${m.shopPhoto}" alt=""></span>`:svg('camera')}${esc(m.shopPhoto?t('changePhoto'):t('addPhoto'))}</button></div>
       <button class="btn block" style="margin-top:12px" data-act="previewDoc">${svg('doc')}${esc(t('previewDoc'))}</button>
-    </div>
-    <!--/biz--><div class="card"><h2>${esc(t('appLang'))}</h2>
+    </div>`;
+    case 'lang': return `<div class="card">
       <div class="set col"><span class="l">${esc(t('appLang'))}</span>${langRows('setLang',m.lang)}${['ha','yo','ig'].includes(m.lang)?`<small class="hint" style="margin:0">${esc(t('draftNote'))}</small>`:''}</div>
       <div class="set col"><span class="l">${esc(t('remLang'))}</span>${langRows('setRemLang',m.remLang)}</div>
       ${m.lang!=='en'?`<div class="set col"><button class="btn ghost block" data-act="resetLang">${svg('undo')}${esc(t('resetLang'))} · English</button><small class="hint" style="margin:0;text-align:center">${esc(t('resetSub'))}</small></div>`:''}
       <div class="set"><span class="l">${esc(t('voice'))}</span><div class="seg"><button class="${m.voice?'on':''}" data-act="setVoice" data-val="1">${svg('speaker')}${esc(t('on'))}</button><button class="${m.voice?'':'on'}" data-act="setVoice" data-val="0"><span class="round off" style="width:20px;height:20px;background:none;border:0;backdrop-filter:none">${svg('speaker')}</span>${esc(t('off'))}</button></div></div>
-    </div>
-    <div class="card"><h2>${esc(t('easy'))}</h2>
+    </div>`;
+    case 'display': return `<div class="card"><h2>${esc(t('easy'))}</h2>
       <div class="set col"><span class="l">${esc(t('textSize'))}</span><div class="seg"><button class="${m.textSize!=='large'?'on':''}" data-act="setSize" data-val="normal" style="font-size:15px">Aa ${esc(t('sizeNormal'))}</button><button class="${m.textSize==='large'?'on':''}" data-act="setSize" data-val="large" style="font-size:19px">Aa ${esc(t('sizeLarge'))}</button></div></div>
       <p class="hint" style="margin:4px 0 0">${esc(t('swipeHint'))}</p>
-    </div>
-    <div class="card"><h2>${esc(t('theme'))}</h2>
+    </div><div class="card"><h2>${esc(t('theme'))}</h2>
       <div class="set col"><div class="seg">${[['system','auto','phone'],['light','light','sun'],['dark','dark','moon']].map(([k,l,ic])=>`<button class="${(m.theme||'system')===k?'on':''}" data-act="setTheme" data-val="${k}">${svg(ic)}${esc(t(l))}</button>`).join('')}</div></div>
-    </div>
-    <div class="card"><h2>${esc(t('remind'))}</h2>
+    </div>`;
+    case 'rem': return `<div class="card">
       <div class="set"><span class="l">${esc(t('notif'))}<small>${esc(notifState()==='on'?t('notifSub'):notifState()==='blocked'?t('notifBlocked'):notifState()==='na'?t('notifNA'):t('notifSub'))}</small></span>
         ${notifState()==='on'?`<span class="tag-wait" style="background:var(--in);color:var(--on-warm)">${esc(t('notifOnTxt'))}</span>`:notifState()==='ask'?`<button class="btn rem sm" data-act="notifOn">${svg('remind')}${esc(t('turnOn'))}</button>`:''}</div>
       <div class="set"><label class="l" for="dt">${esc(t('dailyTime'))}<small>${esc(t('dailySub'))}</small></label><input id="dt" class="inp" type="time" value="${esc(m.dailyTime)}" data-meta="dailyTime" style="max-width:130px"></div>
-    </div>
-    <div class="card"><h2>${esc(t('backup'))}</h2><p class="hint" style="margin:0 0 12px">${esc(t('backupSub'))}</p>
+    </div>`;
+    case 'bak': return `<div class="card"><p class="hint" style="margin:0 0 12px">${esc(t('backupSub'))}</p>
       ${m.lastBackup?`<p class="hint" style="margin:0 0 12px">${esc(t('lastBackup'))}: ${esc(fmtDate(m.lastBackup,true))}</p>`:''}
       <div class="stack"><button class="btn block" data-act="exportBackup">${svg('download')}${esc(t('saveBackup'))}</button>
       <button class="btn ghost block" data-act="importBackup">${svg('upload')}${esc(t('restore'))}</button></div>
-    </div>
-    <div class="card"><h2>${esc(t('pin'))}</h2><p class="hint" style="margin:0 0 12px">${esc(t('pinSub'))}</p>
+    </div>`;
+    case 'pin': return `<div class="card"><p class="hint" style="margin:0 0 12px">${esc(t('pinSub'))}</p>
       ${m.pinHash?`<button class="btn ghost block" data-act="removePin">${svg('lock')}${esc(t('removePin'))}</button>`:`<button class="btn ghost block" data-act="setPin">${svg('lock')}${esc(t('setPin'))}</button>`}
-    </div>
-    <div class="card"><h2>${esc(t('currency'))}</h2><p class="hint" style="margin:0">${esc(m.currency)} · ${esc(curLabel(m.currency))}</p></div>
-    <div class="card"><h2>${esc(t('about'))}</h2><p class="hint" style="margin:0">${esc(t('aboutSub'))}</p>
+    </div>`;
+    case 'about': return `<div class="aboutcard">${logoSvg(64)}<b>Paychase</b><small>${esc(t('tagline'))}</small></div><div class="card"><p class="hint" style="margin:0">${esc(t('aboutSub'))}</p>
       ${hasDemo?`<button class="btn ghost block" style="margin-top:12px" data-act="demoRemove">${esc(t('demoRemove'))}</button>`:''}
       ${DB.mem?`<p class="notice" style="margin-top:12px">${svg('warn')}${esc(t('storageOff'))}</p>`:''}
-    </div>
+    </div>`;
+  }
+  return '';
+}
+function viewShop(){
+  const m=S.meta, sec=S.view.sec, bizOk=allowed('bizEdit');
+  if(sec && SHOP_SECS[sec] && (!SHOP_SECS[sec].biz || bizOk)){
+    const s=SHOP_SECS[sec];
+    return `<section class="page nodock ssec">
+      ${navBar({back:'goBack', backLabel:t('myShop'), title:t(s.t), hide:true})}${largeTitle(t(s.t))}
+      ${shopSecBody(sec)}
+    </section>`;
+  }
+  const shopAv = m.shopPhoto ? `<span class="av lg"><img src="${m.shopPhoto}" alt=""></span>` : `<span class="av lg shopico">${svg('shop')}</span>`;
+  const sub=[m.shopPhone, m.bizEmail, m.bizAddress].filter(Boolean)[0] || t('bizProfileSub');
+  const dark=(m.theme||'system');
+  const notif=notifState();
+  return `<section class="page nodock sroot">
+    ${navBar({title:t('myShop'), large:true, hide:true})}${largeTitle(t('myShop'))}
+    <${bizOk?'button data-act="shopSec" data-v="biz"':'div'} class="sprof">${shopAv}<span class="sp-t"><b>${esc(m.shopName||'Paychase')}</b><small>${esc(sub)}</small></span>${bizOk?svg('chev','dchev'):''}</${bizOk?'button':'div'}>
+    ${acctCard()}${allowed('plans')?planCard():''}
+    ${bizOk?`<p class="ghead">${esc(t('bizSect'))}</p><div class="sgroup">${secRow('biz')}${secRow('pay', m.bankName||'')}${secRow('tax', m.vatOn?t('on'):'')}${secRow('brand')}</div>`:''}
+    <p class="ghead">${esc(t('appSect'))}</p>
+    <div class="sgroup">${secRow('lang', T[m.lang]?T[m.lang].langName:'')}${secRow('display', t(dark==='system'?'auto':dark))}${secRow('rem', notif==='on'?m.dailyTime:'')}
+      ${m.voiceAdmin?setRow({act:'goStudio', icon:'speaker', c:'#FF9500', label:'Voice studio', sub:'Record natural voices for every language'}):''}</div>
+    <p class="ghead">${esc(t('dataSect'))}</p>
+    <div class="sgroup">${secRow('bak', m.lastBackup?fmtDate(m.lastBackup):'')}${secRow('pin', m.pinHash?t('on'):t('off'))}
+      <div class="srow2 static"><span class="sic" style="background:#FFCC00;color:#1D222B">${svg('cash')}</span><span class="sl2">${esc(t('currency'))}</span><span class="sv">${esc(m.currency)} · ${esc(curLabel(m.currency))}</span></div></div>
+    <p class="ghead">${esc(t('helpSect'))}</p>
+    <div class="sgroup">${setRow({act:'tourStart', icon:'map', sf:1, c:'#FF9500', label:t('tourRow')})}${setRow({act:'go', data:'data-v="guide"', icon:'doc', sf:1, c:'#34C759', label:t('guide')})}${secRow('about')}</div>
+    <p class="sfoot">Paychase · ${esc(t('tagline'))}</p>
   </section>`;
 }
 
@@ -694,6 +753,8 @@ function viewOnb(){
   const st=S.view.onb||'lang'; const m=S.meta;
   const brand=`<div class="brand">${backdrop()}${logoSvg(54)}<b class="wordmark">Paychase</b></div>`;
   if(st==='lang') return `<section class="onb">${brand}
+    <div class="onbwhy"><b>${esc(t('tagline'))}</b><span>${esc(t('introB'))}</span>
+      <ul>${[['goods','owe','i1t'],['cashIn','in','i2t'],['remind','rem','i3t']].map(([ic,c,k])=>`<li><span class="isic ${c}">${sfIcon(ic)}</span>${esc(t(k))}</li>`).join('')}</ul></div>
     <div class="langs">${LANGS.map(([k])=>`<button class="lang ${m.lang===k?'on':''}" data-act="pickLang" data-l="${k}"><span>${esc(T[k].langName)}<small>${esc(T[k].langSub||T.en.langSub)}</small></span>${svg('speaker')}</button>`).join('')}</div>
     <div class="fbody"></div>
     <div class="cta"><button class="btn grow" data-act="onb" data-to="shop">${esc(t('next'))}</button></div></section>`;

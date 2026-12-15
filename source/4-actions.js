@@ -24,6 +24,7 @@ const A = {
   drawerClose:()=>toggleDrawer(false),
   noop:()=>{},
   owingFilter:(d)=>{ S.owingFilter=d.v; S.enterList=true; render(); },
+  shopSec:(d)=>{ buzz(6); go({v:'shop', sec:d.v||''}); },
   owingSort:(d)=>{ S.owingSort=d.v; S.enterList=true; render(); },
   goHome:()=>goHome(),
   leaveFlow:()=>{ S.modal=null; S.F=null; S.compose=null; stopSpeak(); go({v:'home'}); },
@@ -574,6 +575,7 @@ async function boot(){
     if(el.dataset.metaOnb) S.meta[el.dataset.metaOnb]=el.value;
   });
   document.addEventListener('change', e=>{ const k=e.target.dataset.meta; if(k) saveMeta({[k]:e.target.value.trim()});
+    if(e.target.dataset.sel==='owingSort'){ S.owingSort=e.target.value; S.enterList=true; render(); return; }
     const sc=e.target.dataset.soc; if(sc){ const [i,f]=sc.split('.'); const l=socialRows().map(x=>({...x})); if(l[i]){ l[i][f]=f==='handle'?cleanHandle(e.target.value):e.target.value; if(f==='handle') e.target.value=l[i][f]; saveMeta({bizSocials:l}); } } });
   document.addEventListener('keydown', e=>{ if(e.key==='Escape' && document.querySelector('.drawer.open')){ toggleDrawer(false); return; }
     if(e.key==='Enter' && e.target.matches('input.field')){ const b=document.querySelector('.cta .btn.grow:not([disabled])'); if(b){ e.preventDefault(); b.click(); } }
@@ -595,6 +597,7 @@ function goBack(fromHistory){
   if(S.modal){ S.modal=null; render(); if(fromHistory) pushNav(); return; }
   if(S.view.v==='flow' && S.F){ flowBack(); if(fromHistory && S.view.v!=='home') pushNav(); return; }
   if(S.view.v==='compose'){ A.fback(); if(fromHistory && S.view.v!=='home') pushNav(); return; }
+  if(S.view.v==='shop' && S.view.sec){ stopSpeak(); S.view={v:'shop'}; render(); window.scrollTo(0,0); if(fromHistory) pushNav(); return; }
   if(S.view.v!=='home'){ stopSpeak(); S.F=null; S.compose=null; S.view={v:'home'}; S.enterList=true; render(); window.scrollTo(0,0); }
 }
 function toggleDrawer(force){

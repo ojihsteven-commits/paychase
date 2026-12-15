@@ -85,6 +85,3 @@ Object.assign(A, {
 });
 if(location.hash==='#studio') setTimeout(()=>A.goStudio(), 3000);
 
-/* Start the app only after every part has loaded */
-boot().then(authFromLink);
-setTimeout(()=>{ if(linked()) syncNow(); }, 2500);
