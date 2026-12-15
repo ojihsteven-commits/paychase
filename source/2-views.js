@@ -30,7 +30,7 @@ function render(){
     case 'guide': h=viewGuide(); break;
     case 'plans': h=viewPlans(); break; case 'hub': h=viewHub(); break; case 'catalogue': h=viewCatalogue(); break; case 'item': h=viewItem(); break;
     case 'quotes': h=viewQuotes(); break; case 'quoteNew': h=viewQuoteNew(); break; case 'quote': h=viewQuote(); break; case 'sales': h=viewSales(); break; case 'stock': h=viewStock(); break;
-    case 'account': h=viewAccount(); break; case 'team': h=viewTeam(); break; case 'staff': h=viewStaff(); break;
+    case 'account': h=viewAccount(); break; case 'team': h=viewTeam(); break; case 'staff': h=viewStaff(); break; case 'studio': h=viewStudio(); break;
     default: h=`<div class="hgrid">${viewHome()}${homePanel()}</div>`;
   }
   app().innerHTML = h + (S.locked?'':viewUndo()) + (S.locked?'':viewTabBar()) + viewSide() + viewModal();
@@ -374,7 +374,7 @@ function viewWaiting(){
 /* ---------- Apple-style navigation ----------
    Tab bar at the bottom (Home always one tap away), navigation bar at the top with "‹ Back" on the left,
    large titles on tab pages, edge swipe to go back. */
-const TAB_OF = {guide:'home', home:'home', person:'home', remind:'home', owing:'owing', inbox:'inbox', money:'money', shop:'shop', hub:'home', catalogue:'home', item:'home', quotes:'home', quoteNew:'home', quote:'home', sales:'home', stock:'home', plans:'shop', account:'shop', team:'home', staff:'home'};
+const TAB_OF = {guide:'home', home:'home', person:'home', remind:'home', owing:'owing', inbox:'inbox', money:'money', shop:'shop', hub:'home', catalogue:'home', item:'home', quotes:'home', quoteNew:'home', quote:'home', sales:'home', stock:'home', plans:'shop', account:'shop', team:'home', staff:'home', studio:'shop'};
 function viewTabBar(){
   if(!S.meta.onboarded || !(S.view.v in TAB_OF)) return '';
   const cur=TAB_OF[S.view.v]; const n=notes().items.length;
@@ -624,6 +624,7 @@ function viewShop(){
   return `<section class="page nodock">
     ${navBar({title:t('myShop'), large:true, hide:true})}${largeTitle(t('myShop'))}
     ${acctCard()}${allowed('plans')?planCard():''}
+    ${S.meta.voiceAdmin?`<div class="card"><div class="set"><span class="l">Voice studio<small>Record natural voices for every language</small></span><button class="btn ghost sm" data-act="goStudio">${svg('speaker')}${svg('chev')}</button></div></div>`:''}
     <!--biz--><div class="card biz"><h2>${esc(t('bizProfile'))}</h2><p class="hint" style="margin:-4px 0 6px">${esc(t('bizProfileSub'))}</p>
       <div class="set"><label for="sn">${esc(t('shopName'))}</label><input id="sn" class="inp" value="${esc(m.shopName||'')}" data-meta="shopName" maxlength="60"></div>
       <div class="set"><label for="sp">${esc(t('shopPhone'))}</label><input id="sp" class="inp" type="tel" inputmode="tel" value="${esc(m.shopPhone||'')}" data-meta="shopPhone" maxlength="20"></div>

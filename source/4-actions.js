@@ -75,7 +75,7 @@ const A = {
     if(F.walkIn && d.v!=='all'){ S.modal={kind:'msg',title:t('walkInOnlyFull')}; render(); speak(t('walkInOnlyFull')); return; }
     const el=e&&e.target&&e.target.closest('.paym');
     if(el && !d.go){ document.querySelectorAll('.paym').forEach(x=>x.classList.toggle('on',x===el)); buzz(10);
-      const sent=t({all:'sentAll',part:'sentPart',none:'sentNone'}[d.v]); const h=document.querySelector('.flow .q h1'); if(h){ h.textContent=sent; h.classList.add('done'); } speak(sent);
+      const sent=t({all:'sentAll',part:'sentPart',none:'sentNone'}[d.v]); const h=document.querySelector('.flow .q h1'); if(h){ h.textContent=sent; h.classList.add('done'); } speak(sent, {all:'sentAll',part:'sentPart',none:'sentNone'}[d.v]);
       setTimeout(()=>{ if(S.F===F && F.step==='deposit') A.pickDeposit({...d,go:1}); }, window.__flashMs!=null?window.__flashMs:650); return; }
     F.payMode=d.v; F.method=null; F.alert=null; F.proof=null;
     if(d.v==='none'){ F.dep=''; goStep('when'); }

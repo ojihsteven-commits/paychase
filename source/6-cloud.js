@@ -116,6 +116,7 @@ async function refreshMembership(){
   const list=await rpc('my_businesses'); const a=acct();
   const b=(list||[]).find(x=>x.business_id===a.bid);
   if(!b){ await saveMeta({acct:{...a, role:null, removed:true}}); throw new Error('no access'); }
+  isVoiceAdmin();
   await saveMeta({acct:{...a, role:b.role, name:b.display_name||a.name||'', bizName:b.name, plan:b.plan, trialPlan:b.trial_plan, trialUntil:b.trial_until, trialUsed:b.trial_used, periodEnd:b.current_period_end, removed:false}});
 }
 async function pushRecs(){
@@ -347,5 +348,4 @@ async function authFromLink(){
     S.myBiz=await rpc('my_businesses').catch(()=>[]); S.AF=null; toast(t('signedInOk')); if(S.meta.onboarded) go({v:'account'}); else render();
   }catch(e){ console.error(e); }
 }
-boot().then(authFromLink);
-setTimeout(()=>{ if(linked()) syncNow(); }, 2500);
+/* boot runs at the end of Part 7 */

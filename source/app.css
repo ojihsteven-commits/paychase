@@ -1167,3 +1167,12 @@ textarea.field{min-height:190px;padding:14px 16px;font-size:16px;line-height:1.5
 .drawer.v2 .dcard,.drawer.v2 .drow{opacity:0;transform:translateY(-8px)}
 .drawer.v2.open .dcard,.drawer.v2.open .drow{opacity:1;transform:none;transition:opacity .3s ease,transform .35s cubic-bezier(.2,.9,.25,1);transition-delay:calc(60ms + var(--k) * 35ms)}
 @media (prefers-reduced-motion:reduce){.drawer.v2 .dcard,.drawer.v2 .drow{opacity:1;transform:none;transition:none}}
+/* Voice studio */
+.vlist{margin:0 14px 24px;border-radius:12px;overflow:hidden;background:var(--band)}
+.vrow{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.vrow.ok{box-shadow:inset 3px 0 0 #34C759}
+.vtx{flex:1;min-width:0} .vtx b{display:block;font-size:16px;line-height:1.35} .vtx small{color:var(--mute);font-size:12.5px}
+.vbtns{display:flex;gap:8px;flex:none}
+.vb{min-width:44px;height:44px;border-radius:22px;background:var(--band3);display:grid;place-items:center;font-weight:700;padding:0 12px}
+.vb .ic{width:20px;height:20px} .vb.rec{color:#FF3B30;font-size:18px} .vb.rec.on{background:#FF3B30;color:#fff}
+.vb.save{background:var(--rem);color:#0D2036}

@@ -1,9 +1,9 @@
 /* Paychase service worker — offline app shell + pay-day notifications */
-const CACHE = 'remi-v41';
+const CACHE = 'remi-v42';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== 'remi-state').map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== 'remi-state' && k !== 'paychase-voice').map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return;
@@ -15,6 +15,10 @@ self.addEventListener('fetch', e => {
       return;
     }
     e.respondWith(caches.match(r).then(hit => hit || fetch(r).then(res => { if (res.ok) { const cp = res.clone(); caches.open(CACHE).then(c => c.put(r, cp)); } return res; })));
+    return;
+  }
+  if (u.pathname.includes('/storage/v1/object/public/voice/')) {   // recorded voices: offline first
+    e.respondWith(caches.open('paychase-voice').then(c => c.match(r).then(hit => hit || fetch(r).then(res => { if (res.ok) c.put(r, res.clone()); return res; }))));
     return;
   }
   if (u.hostname.endsWith('fonts.googleapis.com') || u.hostname.endsWith('fonts.gstatic.com')) {
@@ -56,6 +60,13 @@ function dueCount(recs, td) {
   for (const r of recs) if (r.t === 'app') {
     const p = pays[r.payId], d = debts[r.debtId]; if (!p || !d || revs.has(p.id) || revs.has(d.id)) continue;
     if ((pst[p.id] || p.state) !== 'Confirmed') continue; d.bal -= r.amount;
+  }
+  /* Paystack-confirmed payments apply themselves oldest debt first, as in the app */
+  const applied = new Set(recs.filter(r => r.t === 'app').map(r => r.payId));
+  for (const p of Object.values(pays)) {
+    if (p.method !== 'Paystack' || applied.has(p.id) || revs.has(p.id) || (pst[p.id] || p.state) !== 'Confirmed') continue;
+    let left = p.amount;
+    for (const d of Object.values(debts).filter(d => d.personId === p.personId && !revs.has(d.id) && d.bal > 0).sort((a, b) => ((b.id === p.forDebt) - (a.id === p.forDebt)) || (a.day < b.day ? -1 : 1))) { if (left <= 0) break; const x = Math.min(left, d.bal); d.bal -= x; left -= x; }
   }
   const people = new Set();
   for (const id in debts) { const d = debts[id]; if (revs.has(id) || d.bal <= 0 || !d.due || d.due > td) continue; people.add(d.personId); }

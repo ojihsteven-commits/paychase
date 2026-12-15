@@ -1181,6 +1181,15 @@ textarea.field{min-height:190px;padding:14px 16px;font-size:16px;line-height:1.5
 .drawer.v2 .dcard,.drawer.v2 .drow{opacity:0;transform:translateY(-8px)}
 .drawer.v2.open .dcard,.drawer.v2.open .drow{opacity:1;transform:none;transition:opacity .3s ease,transform .35s cubic-bezier(.2,.9,.25,1);transition-delay:calc(60ms + var(--k) * 35ms)}
 @media (prefers-reduced-motion:reduce){.drawer.v2 .dcard,.drawer.v2 .drow{opacity:1;transform:none;transition:none}}
+/* Voice studio */
+.vlist{margin:0 14px 24px;border-radius:12px;overflow:hidden;background:var(--band)}
+.vrow{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.vrow.ok{box-shadow:inset 3px 0 0 #34C759}
+.vtx{flex:1;min-width:0} .vtx b{display:block;font-size:16px;line-height:1.35} .vtx small{color:var(--mute);font-size:12.5px}
+.vbtns{display:flex;gap:8px;flex:none}
+.vb{min-width:44px;height:44px;border-radius:22px;background:var(--band3);display:grid;place-items:center;font-weight:700;padding:0 12px}
+.vb .ic{width:20px;height:20px} .vb.rec{color:#FF3B30;font-size:18px} .vb.rec.on{background:#FF3B30;color:#fff}
+.vb.save{background:var(--rem);color:#0D2036}
 </style>
 </head><body><div id="app"></div><div id="toast" aria-live="polite"></div><div id="print"></div>
 <script>//---------------------------------------------------------------------
@@ -4748,12 +4757,18 @@ function loadVoices(){ try{ voices=speechSynthesis.getVoices()||[]; }catch(e){ v
 if('speechSynthesis' in window){ loadVoices(); try{ speechSynthesis.addEventListener('voiceschanged', loadVoices); }catch(e){ speechSynthesis.onvoiceschanged=loadVoices; } }
 /* Pick a real installed voice: exact language, then same language family, then English, then the default.
    Asking for a voice the phone does not have (for example en-NG) made some phones say nothing. */
-function pickVoice(){
+/* Among voices of the right language, prefer the natural-sounding ones phones ship:
+   iPhone "Enhanced"/"Premium" downloads, Android "Google" network voices, Edge "Natural/Neural". */
+const voiceScore = v => (/premium/i.test(v.name)?6:0)+(/enhanced|natural|neural/i.test(v.name)?5:0)+(/google/i.test(v.name)?3:0)+(/siri/i.test(v.name)?4:0)-(/compact|eloquence|espeak/i.test(v.name)?4:0)-(/bad news|bells|boing|bubbles|cellos|jester|organ|trinoids|whisper|zarvox|albert|fred|junior|ralph|kathy|superstar|wobble|bahh/i.test(v.name)?20:0);
+function pickVoice(langOverride){
   if(!voices.length) loadVoices();
-  const want=({ha:['ha-NG','ha'], yo:['yo-NG','yo','en-NG','en-GB','en'], ig:['ig-NG','ig','en-NG','en-GB','en'], fr:['fr-FR','fr'], pcm:['en-NG','en-GB','en'], en:['en-NG','en-GB','en-US','en']})[S.meta.lang]||['en'];
+  const lang=langOverride||S.meta.lang;
+  const want=({ha:['ha-NG','ha'], yo:['yo-NG','yo'], ig:['ig-NG','ig'], fr:['fr-FR','fr-CA','fr'], pcm:['en-NG','en-GB','en'], en:['en-NG','en-GB','en-US','en']})[lang]||['en'];
   const norm=v=>String(v.lang||'').replace('_','-').toLowerCase();
-  for(const w of want){ const x=voices.find(v=>norm(v)===w.toLowerCase()) || voices.find(v=>norm(v).startsWith(w.toLowerCase()+'-')) ; if(x) return x; }
-  return voices.find(v=>norm(v).startsWith('en')) || voices.find(v=>v.default) || voices[0] || null;
+  for(const w of want){ const lw=w.toLowerCase(); const xs=voices.filter(v=>norm(v)===lw || norm(v).startsWith(lw+'-')); if(xs.length) return xs.sort((a,b)=>voiceScore(b)-voiceScore(a))[0]; }
+  if(['yo','ig','ha'].includes(lang)) return null;   // no voice for this language on the phone: speak() falls back to Pidgin
+  const en=voices.filter(v=>norm(v).startsWith('en')).sort((a,b)=>voiceScore(b)-voiceScore(a));
+  return en[0] || voices.find(v=>v.default) || voices[0] || null;
 }
 function stopSpeak(){
   try{ if('speechSynthesis' in window && (speechSynthesis.speaking || speechSynthesis.pending)){ speechSynthesis.cancel(); lastCancel=Date.now(); } }catch(e){}
@@ -4761,13 +4776,13 @@ function stopSpeak(){
   clearTimeout(speakTimer); S.speaking=null; markSpeaking();
 }
 let ttsKeep=null, lastCancel=0;
-function tts(text, done){
+function tts(text, done, langOverride){
   try{
     if(!('speechSynthesis' in window)) return done();
     const ss=speechSynthesis;
     const u=new SpeechSynthesisUtterance(String(text).replace(/<[^>]+>/g,''));
-    const v=pickVoice(); u.lang=v&&v.lang ? String(v.lang).replace('_','-') : (({ha:'ha-NG', fr:'fr-FR'})[S.meta.lang]||'en-GB'); if(v){ try{ u.voice=v; }catch(e){} }
-    u.rate=.92; u.volume=1; u.onend=done; u.onerror=done;
+    const v=pickVoice(langOverride); u.lang=v&&v.lang ? String(v.lang).replace('_','-') : (({ha:'ha-NG', fr:'fr-FR'})[langOverride||S.meta.lang]||'en-GB'); if(v){ try{ u.voice=v; }catch(e){} }
+    u.rate=/premium|enhanced|natural|neural|google|siri/i.test(v&&v.name||'')?.98:.9; u.pitch=1; u.volume=1; u.onend=done; u.onerror=done;
     ttsKeep=u;                                  // keep a reference: some browsers drop un-referenced utterances mid-sentence
     let busy=ss.speaking||ss.pending;
     if(busy){ ss.cancel(); lastCancel=Date.now(); }
@@ -4790,13 +4805,16 @@ function speak(text, key, force, sid){
   const mine = sid || sayId(String(text), key); S.speaking=mine; markSpeaking();
   const done=()=>{ if(S.speaking===mine){ clearTimeout(speakTimer); S.speaking=null; curAudio=null; markSpeaking(); } };
   speakTimer=setTimeout(done, Math.min(25000, 1500+String(text).length*80));
-  const vk=`${S.meta.lang}/${key}`;
-  if(key && VOICE_FILES.has(vk) && location.protocol.startsWith('http') && !NOVOICE.has(vk)){
-    try{ const a=new Audio(`voice/${vk}.mp3`); curAudio=a; let fell=false;
-      const fb=()=>{ if(!fell && S.speaking===mine){ fell=true; NOVOICE.add(vk); curAudio=null; tts(text,done);} };
+  const lang=S.meta.lang, vk=`${lang}/${key}`;
+  /* No phone voice for Yoruba, Igbo or Hausa: read the Pidgin wording instead of mangling the text */
+  const say=()=>{ if(['yo','ig','ha'].includes(lang) && !pickVoice(lang)){ const p=key&&T.pcm[key]; if(typeof p==='string') return tts(p, done, 'pcm'); return tts(text, done, 'en'); } tts(text, done); };
+  const src = key && typeof clipUrl==='function' ? clipUrl(lang,key) : null;   // recorded human voice (Part 7)
+  if(src && !NOVOICE.has(vk)){
+    try{ const a=new Audio(src); curAudio=a; let fell=false;
+      const fb=()=>{ if(!fell && S.speaking===mine){ fell=true; NOVOICE.add(vk); curAudio=null; say(); } };
       a.onended=done; a.onerror=fb; a.play().catch(fb); return; }catch(e){}
   }
-  tts(text, done);
+  say();
 }
 function buzz(ms=10){ try{ if(navigator.vibrate) navigator.vibrate(ms); }catch(e){} }
 function applyTheme(){
@@ -4901,7 +4919,7 @@ function render(){
     case 'guide': h=viewGuide(); break;
     case 'plans': h=viewPlans(); break; case 'hub': h=viewHub(); break; case 'catalogue': h=viewCatalogue(); break; case 'item': h=viewItem(); break;
     case 'quotes': h=viewQuotes(); break; case 'quoteNew': h=viewQuoteNew(); break; case 'quote': h=viewQuote(); break; case 'sales': h=viewSales(); break; case 'stock': h=viewStock(); break;
-    case 'account': h=viewAccount(); break; case 'team': h=viewTeam(); break; case 'staff': h=viewStaff(); break;
+    case 'account': h=viewAccount(); break; case 'team': h=viewTeam(); break; case 'staff': h=viewStaff(); break; case 'studio': h=viewStudio(); break;
     default: h=`<div class="hgrid">${viewHome()}${homePanel()}</div>`;
   }
   app().innerHTML = h + (S.locked?'':viewUndo()) + (S.locked?'':viewTabBar()) + viewSide() + viewModal();
@@ -5245,7 +5263,7 @@ function viewWaiting(){
 /* ---------- Apple-style navigation ----------
    Tab bar at the bottom (Home always one tap away), navigation bar at the top with "‹ Back" on the left,
    large titles on tab pages, edge swipe to go back. */
-const TAB_OF = {guide:'home', home:'home', person:'home', remind:'home', owing:'owing', inbox:'inbox', money:'money', shop:'shop', hub:'home', catalogue:'home', item:'home', quotes:'home', quoteNew:'home', quote:'home', sales:'home', stock:'home', plans:'shop', account:'shop', team:'home', staff:'home'};
+const TAB_OF = {guide:'home', home:'home', person:'home', remind:'home', owing:'owing', inbox:'inbox', money:'money', shop:'shop', hub:'home', catalogue:'home', item:'home', quotes:'home', quoteNew:'home', quote:'home', sales:'home', stock:'home', plans:'shop', account:'shop', team:'home', staff:'home', studio:'shop'};
 function viewTabBar(){
   if(!S.meta.onboarded || !(S.view.v in TAB_OF)) return '';
   const cur=TAB_OF[S.view.v]; const n=notes().items.length;
@@ -5495,6 +5513,7 @@ function viewShop(){
   return `<section class="page nodock">
     ${navBar({title:t('myShop'), large:true, hide:true})}${largeTitle(t('myShop'))}
     ${acctCard()}${allowed('plans')?planCard():''}
+    ${S.meta.voiceAdmin?`<div class="card"><div class="set"><span class="l">Voice studio<small>Record natural voices for every language</small></span><button class="btn ghost sm" data-act="goStudio">${svg('speaker')}${svg('chev')}</button></div></div>`:''}
     <!--biz--><div class="card biz"><h2>${esc(t('bizProfile'))}</h2><p class="hint" style="margin:-4px 0 6px">${esc(t('bizProfileSub'))}</p>
       <div class="set"><label for="sn">${esc(t('shopName'))}</label><input id="sn" class="inp" value="${esc(m.shopName||'')}" data-meta="shopName" maxlength="60"></div>
       <div class="set"><label for="sp">${esc(t('shopPhone'))}</label><input id="sp" class="inp" type="tel" inputmode="tel" value="${esc(m.shopPhone||'')}" data-meta="shopPhone" maxlength="20"></div>
@@ -6079,7 +6098,7 @@ const A = {
     if(F.walkIn && d.v!=='all'){ S.modal={kind:'msg',title:t('walkInOnlyFull')}; render(); speak(t('walkInOnlyFull')); return; }
     const el=e&&e.target&&e.target.closest('.paym');
     if(el && !d.go){ document.querySelectorAll('.paym').forEach(x=>x.classList.toggle('on',x===el)); buzz(10);
-      const sent=t({all:'sentAll',part:'sentPart',none:'sentNone'}[d.v]); const h=document.querySelector('.flow .q h1'); if(h){ h.textContent=sent; h.classList.add('done'); } speak(sent);
+      const sent=t({all:'sentAll',part:'sentPart',none:'sentNone'}[d.v]); const h=document.querySelector('.flow .q h1'); if(h){ h.textContent=sent; h.classList.add('done'); } speak(sent, {all:'sentAll',part:'sentPart',none:'sentNone'}[d.v]);
       setTimeout(()=>{ if(S.F===F && F.step==='deposit') A.pickDeposit({...d,go:1}); }, window.__flashMs!=null?window.__flashMs:650); return; }
     F.payMode=d.v; F.method=null; F.alert=null; F.proof=null;
     if(d.v==='none'){ F.dep=''; goStep('when'); }
@@ -7121,7 +7140,7 @@ function proModal(m){
 }
 
 /* ---------- Desktop and tablet: a sidebar replaces the tab bar and the drawer ---------- */
-const WIDE = new Set(['catalogue','item','quotes','quoteNew','quote','sales','stock','plans','hub','account','team','staff']);
+const WIDE = new Set(['catalogue','item','quotes','quoteNew','quote','sales','stock','plans','hub','account','team','staff','studio']);
 function viewSide(){
   if(!S.meta.onboarded || S.locked) return '';
   const v=S.view.v, n=notes().items.length;
@@ -7344,6 +7363,7 @@ async function refreshMembership(){
   const list=await rpc('my_businesses'); const a=acct();
   const b=(list||[]).find(x=>x.business_id===a.bid);
   if(!b){ await saveMeta({acct:{...a, role:null, removed:true}}); throw new Error('no access'); }
+  isVoiceAdmin();
   await saveMeta({acct:{...a, role:b.role, name:b.display_name||a.name||'', bizName:b.name, plan:b.plan, trialPlan:b.trial_plan, trialUntil:b.trial_until, trialUsed:b.trial_used, periodEnd:b.current_period_end, removed:false}});
 }
 async function pushRecs(){
@@ -7575,6 +7595,96 @@ async function authFromLink(){
     S.myBiz=await rpc('my_businesses').catch(()=>[]); S.AF=null; toast(t('signedInOk')); if(S.meta.onboarded) go({v:'account'}); else render();
   }catch(e){ console.error(e); }
 }
+/* boot runs at the end of Part 7 */
+
+/* =====================================================================
+   Part 7: natural voice. Real people's recordings play first; the phone's
+   own voice is the fallback. Clips live in Supabase Storage (bucket "voice",
+   public to play, writable only by voice admins), are listed into meta.clips
+   and kept in the offline cache, so they still play with no network.
+   ===================================================================== */
+/* Every prompt the app speaks with a fixed key, in the order a voice artist reads them */
+const VOICE_KEYS = [
+  'newSale','payment','moneyOut','remind',
+  'whoTook','whoPaid','phoneQ','phoneSub','nameQ','nameSub','bizQ','bizSub','sameQ','sameSub',
+  'whatQ','whatSub','howMuch','howMuchSub','howMuchPaid','outHowMuch',
+  'payNowQ','payNowSub','sentAll','sentPart','sentNone','depAmtQ','whenQ','whenBalQ','howPaid','alertQ','alertSub','checkQ',
+  'outWhatQ','outWhatSub','outNoteQ','outHowQ',
+  'fullPayment','total','discountQ','discBig','discFree','depTooBig','moreThanOwe','needItem','walkInOnlyFull','blockedDebt','emptyBody',
+  'dueTitle','msgSub','remindToday','backupAsk','voiceOn','linkPaid',
+  'shopQ','shopPhotoQ','currencyQ','vq1','vq2','vq3',
+].filter((k,i,a)=>a.indexOf(k)===i && typeof T.en[k]==='string');
+const VOICE_CACHE = 'paychase-voice';
+
+function clipUrl(lang, key){ const n=((S.meta.clips||{})[lang]||{})[key]; return n ? `${CLOUD.url}/storage/v1/object/public/voice/${lang}/${n}` : null; }
+const playable = mime => { try{ const a=document.createElement('audio'); return !!a.canPlayType(String(mime||'').split(';')[0]); }catch(e){ return false; } };
+
+/* List the clips for a language (newest file per prompt wins) and keep them in the offline cache */
+async function loadClips(lang){
+  if(!navigator.onLine) return;
+  try{
+    const r=await fetch(`${CLOUD.url}/storage/v1/object/list/voice`,{method:'POST', headers:{apikey:CLOUD.key, Authorization:'Bearer '+CLOUD.key, 'Content-Type':'application/json'},
+      body:JSON.stringify({prefix:lang+'/', limit:1000, offset:0, sortBy:{column:'updated_at', order:'asc'}})});
+    if(!r.ok) return; const list=await r.json(); const map={};
+    for(const o of list||[]){ if(!o || !o.name || !o.metadata) continue; const mime=o.metadata.mimetype||''; if(!playable(mime)) continue;
+      const key=o.name.replace(/\.[a-z0-9]+$/i,''); map[key]=`${o.name}?v=${Date.parse(o.updated_at||o.created_at||0)||0}`; }
+    const clips={...(S.meta.clips||{}), [lang]:map};
+    if(JSON.stringify(clips)!==JSON.stringify(S.meta.clips||{})) await saveMeta({clips});
+    if('caches' in window){ const c=await caches.open(VOICE_CACHE); for(const k in map){ const u=clipUrl(lang,k); if(!(await c.match(u))) c.add(u).catch(()=>{}); } }
+  }catch(e){ console.warn('voice clips', e); }
+}
+let clipLang=null;
+setInterval(()=>{ if(S.meta && S.meta.onboarded && clipLang!==S.meta.lang){ clipLang=S.meta.lang; loadClips(clipLang); } }, 2000);
+window.addEventListener('online', ()=>{ if(S.meta) loadClips(S.meta.lang); });
+
+/* ---------- Voice studio: record a native speaker straight from a phone ---------- */
+const ST = { lang:null, rec:null, key:null, takes:{}, busy:null };
+async function isVoiceAdmin(){ if(!linked()) return false; try{ const v=await rpc('is_voice_admin'); if(v!==S.meta.voiceAdmin) await saveMeta({voiceAdmin:!!v}); return !!v; }catch(e){ return !!S.meta.voiceAdmin; } }
+function studioMime(){ const opts=['audio/mp4','audio/mp4;codecs=mp4a.40.2','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus']; for(const m of opts){ try{ if(window.MediaRecorder && MediaRecorder.isTypeSupported(m)) return m; }catch(e){} } return ''; }
+const extOf = m => /mp4|aac|m4a/.test(m)?'m4a':/webm/.test(m)?'webm':/ogg/.test(m)?'ogg':'mp3';
+function viewStudio(){
+  const lang=ST.lang||S.meta.lang||'en'; ST.lang=lang; const have=(S.meta.clips||{})[lang]||{};
+  const done=VOICE_KEYS.filter(k=>have[k]).length;
+  const row=k=>{ const tx=(T[lang]&&typeof T[lang][k]==='string')?T[lang][k]:T.en[k]; const take=ST.takes[lang+'/'+k]; const recNow=ST.rec&&ST.key===k;
+    return `<div class="vrow ${have[k]?'ok':''}"><div class="vtx"><b>${esc(tx)}</b><small>${esc(k)}${have[k]?' · ✓':''}</small></div>
+      <div class="vbtns">${have[k]||take?`<button class="vb" data-act="stPlay" data-k="${k}" aria-label="Play">${svg('speaker')}</button>`:''}
+      <button class="vb rec ${recNow?'on':''}" data-act="${recNow?'stStop':'stRec'}" data-k="${k}" aria-label="${recNow?'Stop':'Record'}">${recNow?'■':'●'}</button>
+      ${take?`<button class="vb save" data-act="stSave" data-k="${k}" ${ST.busy===k?'disabled':''}>${ST.busy===k?'…':'Save'}</button>`:''}</div></div>`; };
+  return proPage('Voice studio', `<p class="gsub">Record each line in a quiet room, holding the phone about a hand's width from the mouth. Speak warmly and a little slower than normal. Tap ● to start and ■ to stop, ▶ to listen, then Save. Saved lines play for every Paychase user in that language.</p>
+    <div class="wtools"><div class="seg">${LANGS.map(([c,n])=>`<button class="${lang===c?'on':''}" data-act="stLang" data-v="${c}">${esc(n)}</button>`).join('')}</div></div>
+    <p class="gsub"><b>${done} / ${VOICE_KEYS.length}</b> recorded in ${esc((LANGS.find(x=>x[0]===lang)||[])[1]||lang)}${studioMime()?'':' · this browser cannot record audio'}</p>
+    <div class="vlist">${VOICE_KEYS.map(row).join('')}</div>`, {back:'tab', backLabel:t('myShop')}).replace('data-act="tab"','data-act="tab" data-v="shop"');
+}
+Object.assign(A, {
+  stLang:(d)=>{ ST.lang=d.v; loadClips(d.v).then(()=>render()); render(); },
+  stRec:async(d)=>{
+    if(ST.rec) return; const mime=studioMime(); if(!mime){ toast('This browser cannot record audio'); return; }
+    try{
+      const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true, autoGainControl:true}});
+      const rec=new MediaRecorder(stream,{mimeType:mime, audioBitsPerSecond:64000}); const chunks=[];
+      rec.ondataavailable=e=>{ if(e.data && e.data.size) chunks.push(e.data); };
+      rec.onstop=()=>{ stream.getTracks().forEach(x=>x.stop()); const blob=new Blob(chunks,{type:mime.split(';')[0]}); ST.takes[ST.lang+'/'+d.k]={blob, url:URL.createObjectURL(blob), mime:mime.split(';')[0]}; ST.rec=null; ST.key=null; render(); };
+      ST.rec=rec; ST.key=d.k; rec.start(); render();
+      setTimeout(()=>{ if(ST.rec===rec) rec.stop(); }, 15000);   // a prompt never needs more than 15 seconds
+    }catch(e){ toast('Microphone not allowed'); }
+  },
+  stStop:()=>{ if(ST.rec) ST.rec.stop(); },
+  stPlay:(d)=>{ const take=ST.takes[ST.lang+'/'+d.k]; const src=take?take.url:clipUrl(ST.lang,d.k); if(!src) return; stopSpeak(); const a=new Audio(src); curAudio=a; a.play().catch(()=>toast('Cannot play this clip here')); },
+  stSave:async(d)=>{
+    const take=ST.takes[ST.lang+'/'+d.k]; if(!take || ST.busy) return; ST.busy=d.k; render();
+    try{
+      await ensureToken();
+      const r=await fetch(`${CLOUD.url}/storage/v1/object/voice/${ST.lang}/${d.k}.${extOf(take.mime)}`,{method:'POST', headers:{apikey:CLOUD.key, Authorization:'Bearer '+acct().access, 'Content-Type':take.mime, 'x-upsert':'true', 'cache-control':'3600'}, body:take.blob});
+      if(!r.ok){ const j=await r.json().catch(()=>({})); throw new Error(j.message||j.error||('HTTP '+r.status)); }
+      delete ST.takes[ST.lang+'/'+d.k]; await loadClips(ST.lang); toast('Saved');
+    }catch(e){ toast(String(e.message||e)); }
+    finally{ ST.busy=null; render(); }
+  },
+  goStudio:async()=>{ if(!(await isVoiceAdmin())){ toast('Voice studio is for Paychase voice admins'); return; } go({v:'studio'}); },
+});
+if(location.hash==='#studio') setTimeout(()=>A.goStudio(), 3000);
+
+/* Start the app only after every part has loaded */
 boot().then(authFromLink);
 setTimeout(()=>{ if(linked()) syncNow(); }, 2500);
 </script>

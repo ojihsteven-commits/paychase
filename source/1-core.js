@@ -1265,12 +1265,18 @@ function loadVoices(){ try{ voices=speechSynthesis.getVoices()||[]; }catch(e){ v
 if('speechSynthesis' in window){ loadVoices(); try{ speechSynthesis.addEventListener('voiceschanged', loadVoices); }catch(e){ speechSynthesis.onvoiceschanged=loadVoices; } }
 /* Pick a real installed voice: exact language, then same language family, then English, then the default.
    Asking for a voice the phone does not have (for example en-NG) made some phones say nothing. */
-function pickVoice(){
+/* Among voices of the right language, prefer the natural-sounding ones phones ship:
+   iPhone "Enhanced"/"Premium" downloads, Android "Google" network voices, Edge "Natural/Neural". */
+const voiceScore = v => (/premium/i.test(v.name)?6:0)+(/enhanced|natural|neural/i.test(v.name)?5:0)+(/google/i.test(v.name)?3:0)+(/siri/i.test(v.name)?4:0)-(/compact|eloquence|espeak/i.test(v.name)?4:0)-(/bad news|bells|boing|bubbles|cellos|jester|organ|trinoids|whisper|zarvox|albert|fred|junior|ralph|kathy|superstar|wobble|bahh/i.test(v.name)?20:0);
+function pickVoice(langOverride){
   if(!voices.length) loadVoices();
-  const want=({ha:['ha-NG','ha'], yo:['yo-NG','yo','en-NG','en-GB','en'], ig:['ig-NG','ig','en-NG','en-GB','en'], fr:['fr-FR','fr'], pcm:['en-NG','en-GB','en'], en:['en-NG','en-GB','en-US','en']})[S.meta.lang]||['en'];
+  const lang=langOverride||S.meta.lang;
+  const want=({ha:['ha-NG','ha'], yo:['yo-NG','yo'], ig:['ig-NG','ig'], fr:['fr-FR','fr-CA','fr'], pcm:['en-NG','en-GB','en'], en:['en-NG','en-GB','en-US','en']})[lang]||['en'];
   const norm=v=>String(v.lang||'').replace('_','-').toLowerCase();
-  for(const w of want){ const x=voices.find(v=>norm(v)===w.toLowerCase()) || voices.find(v=>norm(v).startsWith(w.toLowerCase()+'-')) ; if(x) return x; }
-  return voices.find(v=>norm(v).startsWith('en')) || voices.find(v=>v.default) || voices[0] || null;
+  for(const w of want){ const lw=w.toLowerCase(); const xs=voices.filter(v=>norm(v)===lw || norm(v).startsWith(lw+'-')); if(xs.length) return xs.sort((a,b)=>voiceScore(b)-voiceScore(a))[0]; }
+  if(['yo','ig','ha'].includes(lang)) return null;   // no voice for this language on the phone: speak() falls back to Pidgin
+  const en=voices.filter(v=>norm(v).startsWith('en')).sort((a,b)=>voiceScore(b)-voiceScore(a));
+  return en[0] || voices.find(v=>v.default) || voices[0] || null;
 }
 function stopSpeak(){
   try{ if('speechSynthesis' in window && (speechSynthesis.speaking || speechSynthesis.pending)){ speechSynthesis.cancel(); lastCancel=Date.now(); } }catch(e){}
@@ -1278,13 +1284,13 @@ function stopSpeak(){
   clearTimeout(speakTimer); S.speaking=null; markSpeaking();
 }
 let ttsKeep=null, lastCancel=0;
-function tts(text, done){
+function tts(text, done, langOverride){
   try{
     if(!('speechSynthesis' in window)) return done();
     const ss=speechSynthesis;
     const u=new SpeechSynthesisUtterance(String(text).replace(/<[^>]+>/g,''));
-    const v=pickVoice(); u.lang=v&&v.lang ? String(v.lang).replace('_','-') : (({ha:'ha-NG', fr:'fr-FR'})[S.meta.lang]||'en-GB'); if(v){ try{ u.voice=v; }catch(e){} }
-    u.rate=.92; u.volume=1; u.onend=done; u.onerror=done;
+    const v=pickVoice(langOverride); u.lang=v&&v.lang ? String(v.lang).replace('_','-') : (({ha:'ha-NG', fr:'fr-FR'})[langOverride||S.meta.lang]||'en-GB'); if(v){ try{ u.voice=v; }catch(e){} }
+    u.rate=/premium|enhanced|natural|neural|google|siri/i.test(v&&v.name||'')?.98:.9; u.pitch=1; u.volume=1; u.onend=done; u.onerror=done;
     ttsKeep=u;                                  // keep a reference: some browsers drop un-referenced utterances mid-sentence
     let busy=ss.speaking||ss.pending;
     if(busy){ ss.cancel(); lastCancel=Date.now(); }
@@ -1307,13 +1313,16 @@ function speak(text, key, force, sid){
   const mine = sid || sayId(String(text), key); S.speaking=mine; markSpeaking();
   const done=()=>{ if(S.speaking===mine){ clearTimeout(speakTimer); S.speaking=null; curAudio=null; markSpeaking(); } };
   speakTimer=setTimeout(done, Math.min(25000, 1500+String(text).length*80));
-  const vk=`${S.meta.lang}/${key}`;
-  if(key && VOICE_FILES.has(vk) && location.protocol.startsWith('http') && !NOVOICE.has(vk)){
-    try{ const a=new Audio(`voice/${vk}.mp3`); curAudio=a; let fell=false;
-      const fb=()=>{ if(!fell && S.speaking===mine){ fell=true; NOVOICE.add(vk); curAudio=null; tts(text,done);} };
+  const lang=S.meta.lang, vk=`${lang}/${key}`;
+  /* No phone voice for Yoruba, Igbo or Hausa: read the Pidgin wording instead of mangling the text */
+  const say=()=>{ if(['yo','ig','ha'].includes(lang) && !pickVoice(lang)){ const p=key&&T.pcm[key]; if(typeof p==='string') return tts(p, done, 'pcm'); return tts(text, done, 'en'); } tts(text, done); };
+  const src = key && typeof clipUrl==='function' ? clipUrl(lang,key) : null;   // recorded human voice (Part 7)
+  if(src && !NOVOICE.has(vk)){
+    try{ const a=new Audio(src); curAudio=a; let fell=false;
+      const fb=()=>{ if(!fell && S.speaking===mine){ fell=true; NOVOICE.add(vk); curAudio=null; say(); } };
       a.onended=done; a.onerror=fb; a.play().catch(fb); return; }catch(e){}
   }
-  tts(text, done);
+  say();
 }
 function buzz(ms=10){ try{ if(navigator.vibrate) navigator.vibrate(ms); }catch(e){} }
 function applyTheme(){

@@ -419,7 +419,7 @@ function proModal(m){
 }
 
 /* ---------- Desktop and tablet: a sidebar replaces the tab bar and the drawer ---------- */
-const WIDE = new Set(['catalogue','item','quotes','quoteNew','quote','sales','stock','plans','hub','account','team','staff']);
+const WIDE = new Set(['catalogue','item','quotes','quoteNew','quote','sales','stock','plans','hub','account','team','staff','studio']);
 function viewSide(){
   if(!S.meta.onboarded || S.locked) return '';
   const v=S.view.v, n=notes().items.length;
