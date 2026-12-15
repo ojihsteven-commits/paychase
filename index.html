@@ -1152,6 +1152,35 @@ textarea.field{min-height:190px;padding:14px 16px;font-size:16px;line-height:1.5
 .qrsvg{width:min(240px,64vw);height:auto;padding:10px;background:#fff;border-radius:12px;shape-rendering:crispEdges}
 .qrbox p{color:var(--mute);font-size:14px;text-align:center}
 .blk.b6{background:#2E9B4E;color:#fff} .blk.b6 .sfi{color:#2E9B4E}
+
+/* ---------- Menu, Apple style (replaces the stacked colour blocks) ---------- */
+.drawer.v2{width:min(84vw,340px);display:block;overflow-y:auto;overscroll-behavior:contain;
+  background:var(--bg2);padding:0 0 calc(env(safe-area-inset-bottom) + 18px);font-family:var(--f-ui);box-shadow:12px 0 40px rgba(0,0,0,.35)}
+:root:not([data-theme="dark"]) .drawer.v2{background:#F2F2F7}
+.drawer.v2 .dhead{background:transparent;min-height:56px;padding:calc(env(safe-area-inset-top) + 8px) 12px 4px;justify-content:flex-start}
+.dclose2{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--band3);color:var(--ink)}
+.dclose2 .ic{width:20px;height:20px;stroke-width:2.4}
+.dhero{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:6px 16px 18px}
+.dcard{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:16px;min-height:112px;padding:14px;border-radius:18px;color:#fff;
+  font-size:17px;font-weight:600;letter-spacing:-.01em;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.dcard.owe{background:linear-gradient(160deg,#FFA23A,#F07F12)} .dcard.in{background:linear-gradient(160deg,#3FCB67,#22A14A)}
+.dcic{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.24);display:grid;place-items:center}
+.dcic .sf{width:26px;height:26px;color:#fff}
+.dgroup{margin:0 16px 18px;border-radius:14px;overflow:hidden;background:var(--band)}
+:root:not([data-theme="dark"]) .dgroup{background:#fff}
+.drow{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:0 14px;text-align:left;color:var(--ink);font-size:17px;font-weight:500;letter-spacing:-.01em}
+.drow+.drow::before{content:"";position:absolute;top:0;left:64px;right:0;height:1px;background:var(--line)}
+:root:not([data-theme="dark"]) .drow+.drow::before{background:rgba(60,60,67,.18)}
+.drow:active{background:var(--band3)}
+.dic{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;flex:none;color:#fff}
+.dic .sf{width:21px;height:21px;color:#fff}
+.dic.c-sales{background:#30B0C7}.dic.c-out{background:#FF3B30}.dic.c-rem{background:#007AFF}.dic.c-ws{background:#5856D6}.dic.c-guide{background:#AF52DE}.dic.c-set{background:#8E8E93}
+.drow .dl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dbadge{min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:#FF3B30;color:#fff;font-style:normal;font-size:14px;font-weight:600;display:grid;place-items:center}
+.dchev{width:16px;height:16px;color:var(--faint);flex:none}
+.drawer.v2 .dcard,.drawer.v2 .drow{opacity:0;transform:translateY(-8px)}
+.drawer.v2.open .dcard,.drawer.v2.open .drow{opacity:1;transform:none;transition:opacity .3s ease,transform .35s cubic-bezier(.2,.9,.25,1);transition-delay:calc(60ms + var(--k) * 35ms)}
+@media (prefers-reduced-motion:reduce){.drawer.v2 .dcard,.drawer.v2 .drow{opacity:1;transform:none;transition:none}}
 </style>
 </head><body><div id="app"></div><div id="toast" aria-live="polite"></div><div id="print"></div>
 <script>//---------------------------------------------------------------------
@@ -5144,20 +5173,25 @@ function viewGuide(){
 }
 /* Side panel: slides out from the menu button, blocks drop in one after another */
 function viewDrawer(){
-  const blocks=[
-    ...(allowed('sale')?[{cls:'owe',act:'startCredit',icon:'goods',label:t('newSale'),tip:t('tipCredit')},
-    {cls:'in',act:'startPay',icon:'cashIn',label:t('payment'),tip:t('tipPay')}]:[]),
-    ...(allowed('sales')?[{cls:'b6',act:'go',data:'data-v="sales"',icon:'chart',label:t('salesT'),tip:t('salesSub')}]:[]),
-    ...(allowed('out')?[{cls:'outb',act:'startOut',icon:'wallOut',label:t('moneyOut'),tip:t('tipOut')}]:[]),
-    {cls:'rem',act:'openRemind',icon:'remind',label:t('remind'),tip:t('tipRemind'),badge:L.due.length||''},
-    {cls:'b4',act:'go',data:'data-v="guide"',icon:'map',label:t('guide'),tip:t('tipGuide')},
-    ...(proOn()?[{cls:'b5',act:'go',data:'data-v="hub"',icon:'doc',label:t('workspace'),tip:t('workspaceSub')}]:[]),
-    {cls:'b3',act:'tab',data:'data-v="shop"',icon:'gear',label:t('myShop'),tip:t('tipShop')},
-  ];
+  /* Apple-style menu: the two everyday actions as big cards, everything else as a grouped list */
+  const hero=allowed('sale')?[
+    {cls:'owe',act:'startCredit',icon:'goods',label:t('newSale'),tip:t('tipCredit')},
+    {cls:'in',act:'startPay',icon:'cashIn',label:t('payment'),tip:t('tipPay')}]:[];
+  const groups=[
+    [ ...(allowed('sales')?[{cls:'c-sales',act:'go',data:'data-v="sales"',icon:'chart',label:t('salesT'),tip:t('salesSub')}]:[]),
+      ...(allowed('out')?[{cls:'c-out',act:'startOut',icon:'wallOut',label:t('moneyOut'),tip:t('tipOut')}]:[]),
+      {cls:'c-rem',act:'openRemind',icon:'remind',label:t('remind'),tip:t('tipRemind'),badge:L.due.length||''} ],
+    [ ...(proOn()?[{cls:'c-ws',act:'go',data:'data-v="hub"',icon:'doc',label:t('workspace'),tip:t('workspaceSub')}]:[]),
+      {cls:'c-guide',act:'go',data:'data-v="guide"',icon:'map',label:t('guide'),tip:t('tipGuide')},
+      {cls:'c-set',act:'tab',data:'data-v="shop"',icon:'gear',label:t('myShop'),tip:t('tipShop')} ],
+  ].filter(g=>g.length);
+  let k=0;
+  const row=b=>`<button class="drow" style="--k:${k++}" data-act="${b.act}" ${b.data||''} data-tip="${esc(b.tip)}"><span class="dic ${b.cls}">${sfIcon(b.icon)}</span><span class="dl">${esc(b.label)}</span>${b.badge?`<i class="dbadge">${b.badge}</i>`:''}${svg('chev','dchev')}</button>`;
   return `<div class="dscrim" data-act="drawerClose" aria-hidden="true"></div>
-  <aside class="drawer" aria-label="${esc(t('menu'))}">
-    <div class="dhead"><button class="hamb x dclose" data-act="drawerClose" aria-label="${esc(t('closeMenu'))}" data-tip="${esc(t('closeMenu'))}"><i></i><i></i><i></i></button></div>
-    ${blocks.map((b,k)=>`<button class="blk ${b.cls}" style="--k:${k}" data-act="${b.act}" ${b.data||''} data-tip="${esc(b.tip)}"><span class="sfi">${sfIcon(b.icon)}</span><span>${esc(b.label)}</span>${b.badge?`<i class="badge">${b.badge}</i>`:''}</button>`).join('')}
+  <aside class="drawer v2" aria-label="${esc(t('menu'))}">
+    <div class="dhead"><button class="dclose2" data-act="drawerClose" aria-label="${esc(t('closeMenu'))}" data-tip="${esc(t('closeMenu'))}">${svg('x')}</button></div>
+    ${hero.length?`<div class="dhero">${hero.map(b=>`<button class="dcard ${b.cls}" style="--k:${k++}" data-act="${b.act}" data-tip="${esc(b.tip)}"><span class="dcic">${sfIcon(b.icon)}</span><span>${esc(b.label)}</span></button>`).join('')}</div>`:''}
+    ${groups.map(g=>`<div class="dgroup">${g.map(row).join('')}</div>`).join('')}
   </aside>`;
 }
 function matches(p, q){

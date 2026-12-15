@@ -302,20 +302,25 @@ function viewGuide(){
 }
 /* Side panel: slides out from the menu button, blocks drop in one after another */
 function viewDrawer(){
-  const blocks=[
-    ...(allowed('sale')?[{cls:'owe',act:'startCredit',icon:'goods',label:t('newSale'),tip:t('tipCredit')},
-    {cls:'in',act:'startPay',icon:'cashIn',label:t('payment'),tip:t('tipPay')}]:[]),
-    ...(allowed('sales')?[{cls:'b6',act:'go',data:'data-v="sales"',icon:'chart',label:t('salesT'),tip:t('salesSub')}]:[]),
-    ...(allowed('out')?[{cls:'outb',act:'startOut',icon:'wallOut',label:t('moneyOut'),tip:t('tipOut')}]:[]),
-    {cls:'rem',act:'openRemind',icon:'remind',label:t('remind'),tip:t('tipRemind'),badge:L.due.length||''},
-    {cls:'b4',act:'go',data:'data-v="guide"',icon:'map',label:t('guide'),tip:t('tipGuide')},
-    ...(proOn()?[{cls:'b5',act:'go',data:'data-v="hub"',icon:'doc',label:t('workspace'),tip:t('workspaceSub')}]:[]),
-    {cls:'b3',act:'tab',data:'data-v="shop"',icon:'gear',label:t('myShop'),tip:t('tipShop')},
-  ];
+  /* Apple-style menu: the two everyday actions as big cards, everything else as a grouped list */
+  const hero=allowed('sale')?[
+    {cls:'owe',act:'startCredit',icon:'goods',label:t('newSale'),tip:t('tipCredit')},
+    {cls:'in',act:'startPay',icon:'cashIn',label:t('payment'),tip:t('tipPay')}]:[];
+  const groups=[
+    [ ...(allowed('sales')?[{cls:'c-sales',act:'go',data:'data-v="sales"',icon:'chart',label:t('salesT'),tip:t('salesSub')}]:[]),
+      ...(allowed('out')?[{cls:'c-out',act:'startOut',icon:'wallOut',label:t('moneyOut'),tip:t('tipOut')}]:[]),
+      {cls:'c-rem',act:'openRemind',icon:'remind',label:t('remind'),tip:t('tipRemind'),badge:L.due.length||''} ],
+    [ ...(proOn()?[{cls:'c-ws',act:'go',data:'data-v="hub"',icon:'doc',label:t('workspace'),tip:t('workspaceSub')}]:[]),
+      {cls:'c-guide',act:'go',data:'data-v="guide"',icon:'map',label:t('guide'),tip:t('tipGuide')},
+      {cls:'c-set',act:'tab',data:'data-v="shop"',icon:'gear',label:t('myShop'),tip:t('tipShop')} ],
+  ].filter(g=>g.length);
+  let k=0;
+  const row=b=>`<button class="drow" style="--k:${k++}" data-act="${b.act}" ${b.data||''} data-tip="${esc(b.tip)}"><span class="dic ${b.cls}">${sfIcon(b.icon)}</span><span class="dl">${esc(b.label)}</span>${b.badge?`<i class="dbadge">${b.badge}</i>`:''}${svg('chev','dchev')}</button>`;
   return `<div class="dscrim" data-act="drawerClose" aria-hidden="true"></div>
-  <aside class="drawer" aria-label="${esc(t('menu'))}">
-    <div class="dhead"><button class="hamb x dclose" data-act="drawerClose" aria-label="${esc(t('closeMenu'))}" data-tip="${esc(t('closeMenu'))}"><i></i><i></i><i></i></button></div>
-    ${blocks.map((b,k)=>`<button class="blk ${b.cls}" style="--k:${k}" data-act="${b.act}" ${b.data||''} data-tip="${esc(b.tip)}"><span class="sfi">${sfIcon(b.icon)}</span><span>${esc(b.label)}</span>${b.badge?`<i class="badge">${b.badge}</i>`:''}</button>`).join('')}
+  <aside class="drawer v2" aria-label="${esc(t('menu'))}">
+    <div class="dhead"><button class="dclose2" data-act="drawerClose" aria-label="${esc(t('closeMenu'))}" data-tip="${esc(t('closeMenu'))}">${svg('x')}</button></div>
+    ${hero.length?`<div class="dhero">${hero.map(b=>`<button class="dcard ${b.cls}" style="--k:${k++}" data-act="${b.act}" data-tip="${esc(b.tip)}"><span class="dcic">${sfIcon(b.icon)}</span><span>${esc(b.label)}</span></button>`).join('')}</div>`:''}
+    ${groups.map(g=>`<div class="dgroup">${g.map(row).join('')}</div>`).join('')}
   </aside>`;
 }
 function matches(p, q){
