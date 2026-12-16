@@ -75,17 +75,66 @@ function parseWhen(raw){
 /* ---------- On-phone reading (English and Pidgin) ---------- */
 const SALE_V=/\b(took|take|taken|bought|buy|buys|collected|collect|carried|carry|picked|ordered|order|sold|sell|give him|gave him|give her|gave her|on credit|credit)\b/i;
 const PAY_V=/\b(paid|pay|pays|sent|send|transferred|transfer|gave me|give me|deposited|brought|bring|settled|cleared)\b/i;
-function findCustomer(s){
-  const low=s.toLowerCase(); let best=null, bl=0;
-  for(const p of customers()){ for(const nm of [p.name, p.biz, (p.name||'').split(' ')[0]].filter(x=>x&&x.length>=3)){ const n=nm.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); if(new RegExp('(^|[^a-z\u00c0-\u024f])'+n+'($|[^a-z\u00c0-\u024f])').test(low)){ if(n.length>bl){ best=p; bl=n.length; } } } }
-  return best;
+/* ---------- Names: speech engines often mishear Nigerian names ("Chioma" → "Kioma", "chi oma", "cheer ma").
+   1) exact match, 2) names the owner taught it before ("heard as"), 3) sound-alike match
+   (ch/sh/j/k sound the same here, gb/kp, ph/f…) over single and joined words, using every
+   alternative the speech engine heard. ---------- */
+function deacc(x){ return String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(); }
+function soundKey(w){
+  return deacc(w).replace(/[^a-z]/g,'').replace(/c(?=[eiy])/g,'s')
+    .replace(/ph/g,'f').replace(/gb/g,'b').replace(/kp/g,'p').replace(/gh/g,'g').replace(/wh/g,'w')
+    .replace(/(ch|sh|tch|j|zh|c|q|ck|x)/g,'k').replace(/v/g,'f').replace(/z/g,'s').replace(/y/g,'i').replace(/th/g,'t')
+    .replace(/([a-z])\1+/g,'$1').replace(/[aeiou]+/g,m=>m[0]);
 }
+function skel(k){ return k.replace(/[aeiouhw]/g,''); }
+function jw(a,b){ /* Jaro-Winkler similarity 0..1 */
+  if(a===b) return 1; const la=a.length, lb=b.length; if(!la||!lb) return 0;
+  const md=Math.max(0,Math.floor(Math.max(la,lb)/2)-1); const ma=new Array(la).fill(false), mb=new Array(lb).fill(false); let m=0;
+  for(let i=0;i<la;i++){ for(let j=Math.max(0,i-md);j<Math.min(lb,i+md+1);j++){ if(!mb[j] && a[i]===b[j]){ ma[i]=mb[j]=true; m++; break; } } }
+  if(!m) return 0; let tr=0,k=0; for(let i=0;i<la;i++) if(ma[i]){ while(!mb[k]) k++; if(a[i]!==b[k]) tr++; k++; }
+  const j=(m/la+m/lb+(m-tr/2)/m)/3; let p=0; while(p<4 && a[p]===b[p]) p++; return j+p*0.1*(1-j);
+}
+const STOPW=new Set(['took','take','bought','buy','paid','pay','sent','send','gave','give','the','and','for','her','him','she','his','with','from','balance','cash','transfer','today','tomorrow','next','week','bags','bag','rice','oil','yards','naira','thousand','million','half','all','full','she','will','said','says','madam','oga','aunty','please','sorry','money','owe','owes','customer','carry','collect','collected']);
+function nameCandidates(texts){
+  const out=new Set();
+  for(const tx of texts){ const ws=deacc(tx).replace(/[^a-z\s'-]/g,' ').split(/\s+/).filter(Boolean);
+    for(let i=0;i<ws.length;i++){ const w=ws[i]; if(w.length>=3 && !STOPW.has(w)) out.add(w);
+      if(i+1<ws.length && !STOPW.has(w) && !STOPW.has(ws[i+1])){ out.add(w+ws[i+1]); out.add(w+' '+ws[i+1]); }
+      if(i+2<ws.length && [w,ws[i+1],ws[i+2]].every(x=>!STOPW.has(x)&&x.length<=4)) out.add(w+ws[i+1]+ws[i+2]); } }
+  return [...out];
+}
+function nameKeys(p){
+  const ks=new Set(); const add=x=>{ x=deacc(x).trim(); if(x.length>=3) ks.add(x); };
+  add(p.name); add(p.biz); add((p.name||'').split(' ')[0]); ((p.name||'').split(' ').slice(1)).forEach(add);
+  return [...ks];
+}
+function customerMatches(texts, limit=3){
+  texts=(Array.isArray(texts)?texts:[texts]).filter(Boolean);
+  const all=texts.map(deacc).join(' | ');
+  const scored=[];
+  const cands=nameCandidates(texts); const ck=cands.map(c=>[c, soundKey(c)]);
+  for(const p of customers()){
+    let best=0, heard='', how='';
+    for(const nm of nameKeys(p)){ const re=new RegExp('(^|[^a-z])'+nm.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^a-z])'); if(re.test(all)){ const sc=1+nm.length/100; if(sc>best){ best=sc; heard=nm; how='exact'; } } }
+    for(const h of ((p.info&&p.info.heard)||[])){ if(all.includes(deacc(h))){ const sc=1.2; if(sc>best){ best=sc; heard=h; how='taught'; } } }
+    if(best<1){ for(const nm of nameKeys(p)){ const nk=soundKey(nm), nn=nm.replace(/\s/g,'');
+        for(const [c,ckey] of ck){ if(Math.abs(c.length-nn.length)>4) continue;
+          const sk1=skel(nk), sk2=skel(ckey);
+          const sc=Math.max(jw(nn,c.replace(/\s/g,'')), jw(nk,ckey)*0.97, (sk1.length>=2&&sk1===sk2&&nk[0]===ckey[0])?0.86:0);
+          if(sc>best){ best=sc; heard=c; how='sound'; } } } }
+    if(best>=0.78) scored.push({p, score:best, heard, how});
+  }
+  return scored.sort((a,b)=>(b.score-a.score)||(b.p.lastAct-a.p.lastAct)).slice(0,limit);
+}
+function findCustomer(s, alts){ const m=customerMatches([s, ...(alts||[])],1)[0]; return m && m.score>=0.88 ? m.p : null; }
 function ruleDraft(text, task){
   const raw=String(text||'').trim(); const s=wordsToDigits(raw); const low=s.toLowerCase();
   const d={kind:'unknown', customer_id:null, customer_name:null, description:null, items:[], total_naira:null, paid_naira:null, method:null, due_date:null, promise_amount_naira:null, confidence:.4, unclear:null, basic:true};
-  const p=findCustomer(s); if(p){ d.customer_id=p.id; d.customer_name=personLabel(p); }
+  const ms=customerMatches([s, ...((S.V&&S.V.alts)||[])],3); const top=ms[0];
+  const p = top && top.score>=0.88 ? top.p : null; if(p){ d.customer_id=p.id; d.customer_name=personLabel(p); d.heard=top.how==='sound'?top.heard:''; }
+  d.alts=ms.filter(m=>!p||m.p.id!==p.id).map(m=>m.p.id);
   const vm=s.search(SALE_V), pm=s.search(PAY_V);
-  if(!p){ const cut=[vm,pm].filter(x=>x>0).sort((a,b)=>a-b)[0]; if(cut>0){ const nm=s.slice(0,cut).replace(/^(my customer|customer|madam|mama|oga|aunty|auntie|uncle|brother|sister|mr\.?|mrs\.?|miss)\s+/i,'').trim().split(/\s+/).slice(0,3).join(' '); if(nm && /^[A-Za-z]/.test(nm)) d.customer_name=nm.replace(/\b\w/g,c=>c.toUpperCase()); } }
+  if(!p){ const cut=[vm,pm].filter(x=>x>0).sort((a,b)=>a-b)[0]; if(cut>0){ const nm=s.slice(0,cut).replace(/^(my customer|customer|madam|mama|oga|aunty|auntie|uncle|brother|sister|mr\.?|mrs\.?|miss)\s+/i,'').trim().split(/\s+/).slice(0,3).join(' '); if(nm && /^[A-Za-z]/.test(nm)){ d.customer_name=nm.replace(/\b\w/g,c=>c.toUpperCase()); d.heardNew=d.customer_name; } } }
   const amts=amountsIn(s).filter(a=>!/^\s*(st|nd|rd|th)\b/i.test(s.slice(a.end,a.end+3)));
   const after=(re)=>{ const m=low.match(re); if(!m) return null; const at=m.index+m[0].length; return amts.find(a=>a.at>=at && a.at-at<24)||null; };
   d.due_date=parseWhen(low.replace(/^.*?\b(balance|remaining|rest|pay(?:\s+the)?\s+(?:rest|balance)|promise[sd]?|by|on|pay)\b/,''))||null;
@@ -128,8 +177,13 @@ async function smartDraft(text, task){
   return null;
 }
 async function readText(text, task){
-  const smart=await smartDraft(text, task);
-  return smart || ruleDraft(text, task);
+  const alts=(S.V&&task!=='promise'&&S.V.alts)||[];
+  const smart=await smartDraft(alts.length?`${text}\n(The speech engine also heard: ${alts.slice(0,4).join(' / ')})`:text, task);
+  const d=smart || ruleDraft(text, task);
+  if(!d.customer_id){ const ms=customerMatches([d.customer_name||'', text, ...alts],3); d.alts=ms.map(m=>m.p.id); }
+  else if(!d.alts) d.alts=customerMatches([text, ...alts],3).map(m=>m.p.id).filter(id=>id!==d.customer_id);
+  if(!d.customer_id && d.customer_name) d.heardNew=d.customer_name;
+  return d;
 }
 
 /* ---------- Turn a draft into the normal check screen (nothing saved yet) ---------- */
@@ -164,10 +218,12 @@ function draftRows(d){
   const p=d.customer_id&&L.P[d.customer_id];
   const row=(l,v,cls='')=>`<div class="srow2 static"><span class="sl2">${esc(l)}</span><span class="sv ${cls}">${v}</span></div>`;
   const who=p?`${esc(personLabel(p))} <small class="vtag">${esc(t('vSaved'))}</small>`:(d.customer_name?`${esc(d.customer_name)} <small class="vtag new">${esc(t('vNew'))}</small>`:`<span class="miss">${esc(t('vMissing'))}</span>`);
+  const fix=(d.kind==='sale'||d.kind==='payment')?`<div class="srow2 static col vfix">${d.heard?`<small class="vheard">${esc(t('vHeardAs',d.heard))}</small>`:''}<span class="vfixq">${esc(p?t('vNotRight'):t('vIsIt'))}</span>
+      <div class="vchips">${(d.alts||[]).filter(id=>L.P[id]).map(id=>`<button data-act="vPickCust" data-id="${id}">${esc(personLabel(L.P[id]))}</button>`).join('')}<button class="more" data-act="vChooseCust">${esc(t('vChoose'))}</button>${p&&d.heardNew?`<button data-act="vPickCust" data-id="">${esc(t('vNewNamed',d.heardNew))}</button>`:''}</div></div>`:'';
   const N=v=>v==null?`<span class="miss">${esc(t('vMissing'))}</span>`:esc(fmt(Math.round(v)*100));
-  if(d.kind==='payment') return row(t('vType'),esc(t('payment')))+row(t('vWho'),who)+row(t('arAmtL'),N(d.paid_naira),'num okc')+row(t('vHow'),esc(d.method==='Transfer'?t('transfer'):d.method==='Other'?t('other'):t('cash')));
+  if(d.kind==='payment') return row(t('vType'),esc(t('payment')))+row(t('vWho'),who)+fix+row(t('arAmtL'),N(d.paid_naira),'num okc')+row(t('vHow'),esc(d.method==='Transfer'?t('transfer'):d.method==='Other'?t('other'):t('cash')));
   if(d.kind==='sale'){ const bal=d.total_naira!=null&&d.paid_naira!=null?Math.max(0,d.total_naira-d.paid_naira):null;
-    return row(t('vType'),esc(t('newSale')))+row(t('vWho'),who)+row(t('vWhat'),d.description?esc(d.description):`<span class="miss">${esc(t('vMissing'))}</span>`)
+    return row(t('vType'),esc(t('newSale')))+row(t('vWho'),who)+fix+row(t('vWhat'),d.description?esc(d.description):`<span class="miss">${esc(t('vMissing'))}</span>`)
       +((d.items||[]).filter(i=>i.desc).map(i=>row('  · '+(i.qty>1?i.qty+' × ':'')+i.desc, i.price_naira?esc(fmt(Math.round(i.price_naira*(i.qty||1))*100)):'')).join(''))
       +row(t('fullPrice'),N(d.total_naira),'num')+row(t('vPaidNow'),N(d.paid_naira),'num')+(bal?row(t('cBalance'),esc(fmt(bal*100)),'num owe'):'')+(bal?row(t('payBy'),d.due_date?esc(fmtDate(d.due_date,true)):esc(t('noDate'))):''); }
   return row(t('vType'),`<span class="miss">${esc(t('vUnknown'))}</span>`);
@@ -184,6 +240,7 @@ function viewSay(){
       <button class="btn block" data-act="vRead" ${V.text.trim()?'':'disabled'}>${sfIcon('spark')}${esc(V.busy?t('vReading'):t('vRead'))}</button></div>
     ${d?`<p class="ghead">${esc(t('vUnderstood'))} <span class="dmode">${esc(d.basic?t('vBasic'):t('vSmart'))}</span></p>
       <div class="sgroup">${draftRows(d)}</div>
+      ${V.pick?`<p class="ghead">${esc(t('vChoose'))}</p><label class="osearch">${svg('search')}<input type="search" placeholder="${esc(t('custSearch'))}" value="${esc(V.pq||'')}" data-in="vpq" autocomplete="off" data-autofocus></label><div class="sgroup" id="vplist">${vPickRows()}</div>`:''}
       ${d.unclear?`<p class="gfoot warnc">${esc(t('vUnclear'))}</p>`:''}
       ${d.kind==='unknown'?'':`<div class="bcgo"><button class="btn block" data-act="vApply">${svg('check')}${esc(t('vApply'))}</button><p class="gfoot" style="margin:8px 4px 0">${esc(t('vApplyNote'))}</p></div>`}`
     :`<p class="ghead">${esc(t('vExamples'))}</p><div class="sgroup vex">${['vEx1','vEx2','vEx3'].map(k=>`<button class="srow2" data-act="vExample" data-k="${k}"><span class="sl2">“${esc(t(k))}”</span></button>`).join('')}</div>`}
@@ -191,6 +248,8 @@ function viewSay(){
   </section>`;
 }
 
+function vPickRows(){ const q=(S.V.pq||'').trim(); const list=customers().filter(p=>!q||matches(p,q)).sort((a,b)=>b.lastAct-a.lastAct).slice(0,40);
+  return list.map(p=>`<button class="crow3" data-act="vPickCust" data-id="${p.id}"><span class="avs">${avatar(p)}</span><span class="cl3"><b>${esc(personLabel(p))}</b><small>${esc(p.phone||'')}</small></span>${svg('chev','dchev')}</button>`).join('')||`<p class="cempty">${esc(t('noMatch'))}</p>`; }
 /* ---------- Promise keeper ---------- */
 function promisesOf(p){ return [...S.recs.values()].filter(r=>r.t==='promise' && r.personId===p.id).sort((a,b)=>b.at-a.at); }
 function brokenPromises(){
@@ -229,9 +288,12 @@ Object.assign(A, {
   goSay:()=>{ buzz(6); if(document.querySelector('.drawer.open')) toggleDrawer(false); S.V={text:'', draft:null, listening:false}; go({v:'say'}); if(hasSR()) setTimeout(()=>A.micStart(),350); },
   sayBack:()=>{ A.micStop(); goBack(); },
   micStart:()=>{ const SRc=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SRc){ const x=$('#vtext'); if(x) x.focus(); return; }
-    try{ stopSpeak(); const r=new SRc(); REC=r; r.lang=SR_LANG[S.meta.lang]||'en-NG'; r.interimResults=true; r.continuous=true;
-      const base=S.V.text?S.V.text.trim()+' ':'';
-      r.onresult=e=>{ let fin='', inter=''; for(let i=0;i<e.results.length;i++){ const x=e.results[i][0].transcript; if(e.results[i].isFinal) fin+=x; else inter+=x; }
+    try{ stopSpeak(); const r=new SRc(); REC=r; r.lang=SR_LANG[S.meta.lang]||'en-NG'; r.interimResults=true; r.continuous=true; r.maxAlternatives=5;
+      /* Where the phone supports it, tell the speech engine the customers' names so it expects them */
+      try{ if(window.SpeechRecognitionPhrase && 'phrases' in r){ r.phrases=customers().map(p=>p.name).filter(Boolean).slice(0,80).map(n=>new SpeechRecognitionPhrase(n, 5)); } }catch(e){}
+      try{ const SGL=window.SpeechGrammarList||window.webkitSpeechGrammarList; if(SGL){ const g=new SGL(); const nm=customers().map(p=>(p.name||'').replace(/[;|<>*=]/g,'')).filter(Boolean).slice(0,80); if(nm.length){ g.addFromString('#JSGF V1.0; grammar names; public <name> = '+nm.join(' | ')+' ;', 1); r.grammars=g; } } }catch(e){}
+      const base=S.V.text?S.V.text.trim()+' ':''; S.V.alts=[];
+      r.onresult=e=>{ let fin='', inter=''; const alts=[]; for(let i=0;i<e.results.length;i++){ const x=e.results[i][0].transcript; if(e.results[i].isFinal){ fin+=x; for(let k=1;k<e.results[i].length;k++) alts.push(e.results[i][k].transcript); } else inter+=x; } S.V.alts=alts;
         S.V.text=(base+fin+inter).trim(); const el=$('#vtext'); if(el) el.value=S.V.text; const b=document.querySelector('[data-act="vRead"]'); if(b) b.disabled=!S.V.text; };
       r.onerror=e=>{ if(e.error==='not-allowed') toast(t('vMicBlocked')); else if(e.error==='language-not-supported'){ r.lang='en-NG'; } };
       r.onend=()=>{ REC=null; if(S.V){ S.V.listening=false; render(); if(S.V.text.trim() && !S.V.draft) A.vRead(); } };
@@ -241,6 +303,14 @@ Object.assign(A, {
   vExample:(d)=>{ S.V.text=t(d.k); A.vRead(); },
   vRead:async()=>{ const V=S.V; if(!V.text.trim()) return; A.micStop(); V.busy=true; render(); V.draft=await readText(V.text,'any'); V.busy=false; render();
     if(V.draft && V.draft.kind!=='unknown') speak(V.draft.kind==='payment'?t('vHeardPay'):t('vHeardSale')); },
+  vChooseCust:()=>{ S.V.pick=!S.V.pick; S.V.pq=''; render(); },
+  vPickCust:async(d)=>{ const V=S.V, dr=V&&V.draft; if(!dr) return;
+    if(!d.id){ dr.customer_id=null; dr.customer_name=dr.heardNew; dr.heard=''; V.pick=false; render(); return; }
+    const p=L.P[d.id]; if(!p) return;
+    /* Learn: next time the same misheard word points to this customer */
+    const heard=(dr.heard||dr.heardNew||'').toLowerCase().trim();
+    if(heard && heard.length>=3 && !nameKeys(p).includes(deacc(heard))){ const old=(p.info&&p.info.heard)||[]; if(!old.includes(heard)) await saveCinfo(p.id,{heard:[heard,...old].slice(0,6)}); }
+    dr.customer_id=p.id; dr.customer_name=personLabel(p); dr.heard=''; dr.alts=(dr.alts||[]).filter(x=>x!==p.id); V.pick=false; render(); toast(t('vLearned',personLabel(p))); },
   vApply:()=>{ const d=S.V&&S.V.draft; if(!d) return; applyDraft(d); },
   goReply:(d)=>{ buzz(6); S.RP={text:(d&&d.text)||'', pid:(d&&d.pid)||null, draft:null, q:''}; if(S.RP.text && !S.RP.pid){ const s=findCustomer(S.RP.text); if(s&&s.balance) S.RP.pid=s.id; } go({v:'reply'}); if(S.RP.text && S.RP.pid) A.pkRead(); },
   pkPaste:async()=>{ try{ const x=await navigator.clipboard.readText(); if(x){ S.RP.text=x; if(!S.RP.pid){ const s=findCustomer(x); if(s&&s.balance) S.RP.pid=s.id; } render(); } }catch(e){ toast(t('arPasteNo')); } },
@@ -254,6 +324,7 @@ Object.assign(A, {
 document.addEventListener('input', e=>{ const k=e.target.dataset.in;
   if(k==='vtext' && S.V){ S.V.text=e.target.value; const b=document.querySelector('[data-act="vRead"]'); if(b) b.disabled=!e.target.value.trim(); }
   else if(k==='pktext' && S.RP){ S.RP.text=e.target.value; const b=document.querySelector('[data-act="pkRead"]'); if(b) b.disabled=!e.target.value.trim(); }
+  else if(k==='vpq' && S.V){ S.V.pq=e.target.value; const l=$('#vplist'); if(l) l.innerHTML=vPickRows(); }
   else if(k==='pkq' && S.RP){ S.RP.q=e.target.value; const l=$('#pklist'); if(l){ const list=L.owing.filter(x=>matches(x,S.RP.q)).slice(0,30); l.innerHTML=list.map(x=>`<button class="crow3" data-act="pkWho" data-id="${x.id}"><span class="avs">${avatar(x)}</span><span class="cl3"><b>${esc(personLabel(x))}</b><small>${esc(t('owesL'))} ${esc(fmt(x.balance))}</small></span>${svg('chev','dchev')}</button>`).join(''); } }
 });
 document.addEventListener('change', e=>{ if(e.target.dataset && e.target.dataset.in==='pkdate' && S.RP && S.RP.draft){ S.RP.draft.due_date=e.target.value||null; render(); } });
@@ -265,7 +336,7 @@ shareIn = function(){ try{ const q=new URLSearchParams(location.search); const x
 
 /* ---------- Strings ---------- */
 const VOICE_T = {
-  en:{vT:'Say it', vSub:'Tell Paychase what happened, in your own words. It fills in the sale or payment for you to check.', vTap:'Tap the microphone and speak', vListening:'Listening… tap again when you finish', vNoSR:'Type it below, or tap the microphone on your keyboard', vStart:'Start speaking', vStop:'Stop',
+  en:{vHeardAs:w=>`Heard as “${w}”`, vNotRight:'Not the right customer?', vIsIt:'Is it one of your customers?', vChoose:'Choose…', vNewNamed:n=>`New: ${n}`, vLearned:n=>`Got it. Paychase will remember this is ${n}.`, vT:'Say it', vSub:'Tell Paychase what happened, in your own words. It fills in the sale or payment for you to check.', vTap:'Tap the microphone and speak', vListening:'Listening… tap again when you finish', vNoSR:'Type it below, or tap the microphone on your keyboard', vStart:'Start speaking', vStop:'Stop',
     vPh:'e.g. Chioma took two bags of rice for 50k, paid 20k, balance Friday', vRead:'Understand it', vReading:'Reading…', vUnderstood:'What Paychase understood', vBasic:'basic reading', vSmart:'smart reading', vSaved:'saved customer', vNew:'new customer', vMissing:'not heard',
     vType:'Type', vWho:'Customer', vWhat:'What', vHow:'Paid by', vPaidNow:'Paid now', vUnknown:'Not clear — try again', vUnclear:'Some parts were not clear. You can fix them on the next screen.',
     vApply:'Looks right — check and save', vApplyNote:'You will see the usual check screen. Nothing is saved until you tap Save.', vExamples:'Try saying', vEx1:'Chioma took two bags of rice for 50k, paid 20k, balance Friday', vEx2:'Musa paid 10k cash', vEx3:'Ada bought bridal makeup for 45000, paid nothing, she will pay next week',
@@ -273,8 +344,8 @@ const VOICE_T = {
     vSmartSign:'Sign in to a Paychase account on Pro to get smart reading in Pidgin, Hausa, Yoruba and Igbo.', vSmartPro:'Smart reading in Pidgin, Hausa, Yoruba and Igbo comes with Pro.', vSmartSoon:'Smart reading is being switched on. Basic reading is used for now.',
     pkT:'Customer replied', pkSub:'Paste or share what the customer said about paying. Paychase finds the date and sets their pay day.', pkPh:'e.g. Please I will pay on Friday', pkWho:'Who sent it?', pkDate:'Promised date', pkAll:a=>`All (${a})`, pkSave:'Set this pay day', pkNote:'Paychase reminds you that morning and tells you if the promise is broken.',
     bPromH:'Promises broken', bPromRow:(d,a)=>`promised ${d}${a?` · ${a}`:''}`, vSayRow:'Say a sale or payment', vSaySub:'Speak in your own words; Paychase fills it in.', pkRow:'A customer replied', pkRowSub:'Paste their “I will pay on…” message.'},
-  pcm:{vT:'Talk am', vSub:'Tell Paychase wetin happen, as you dey talk am. E go fill di sale or payment make you check.', vTap:'Touch di mic make you talk', vListening:'I dey hear… touch am again when you finish', vNoSR:'Type am for down, or touch di mic for your keyboard', vPh:'e.g. Chioma carry two bag of rice for 50k, she pay 20k, balance na Friday', vRead:'Understand am', vUnderstood:'Wetin Paychase understand', vApply:'E correct — check and save', vApplyNote:'You go see di check page. Nothing go save until you press Save.', vExamples:'Try talk', vEx1:'Chioma carry two bag of rice for 50k, she pay 20k, balance na Friday', vEx2:'Musa pay 10k cash', vEx3:'Ada buy makeup for 45000, she never pay, she go pay next week', pkT:'Customer reply', pkSub:'Paste wetin customer talk about payment. Paychase go find di date.', pkPh:'e.g. I go pay you Friday', pkWho:'Who send am?', pkSave:'Set dis pay day', bPromH:'Dem break promise', vSayRow:'Talk sale or payment', pkRow:'Customer don reply'},
-  fr:{vT:'Dites-le', vSub:'Dites à Paychase ce qui s’est passé, avec vos mots. La vente ou le paiement est rempli pour que vous vérifiiez.', vTap:'Touchez le micro et parlez', vListening:'J’écoute… touchez encore à la fin', vNoSR:'Écrivez ci-dessous, ou utilisez le micro du clavier', vPh:'ex. Chioma a pris deux sacs de riz pour 50000, payé 20000, le reste vendredi', vRead:'Comprendre', vUnderstood:'Ce que Paychase a compris', vApply:'C’est juste — vérifier et enregistrer', vApplyNote:'Rien n’est enregistré avant Enregistrer.', vExamples:'Essayez', vEx1:'Chioma a pris deux sacs de riz pour 50000, payé 20000, le reste vendredi', vEx2:'Musa a payé 10000 en espèces', vEx3:'Ada a acheté un maquillage pour 45000, rien payé, paiera la semaine prochaine', pkT:'Réponse du client', pkSub:'Collez ce que le client a dit sur le paiement.', pkPh:'ex. Je paierai vendredi', pkWho:'Qui l’a envoyé ?', pkSave:'Fixer ce jour de paiement', bPromH:'Promesses non tenues', vSayRow:'Dire une vente ou un paiement', pkRow:'Un client a répondu'},
+  pcm:{vHeardAs:w=>`I hear “${w}”`, vNotRight:'No be dis customer?', vIsIt:'Na one of your customers?', vChoose:'Choose…', vLearned:n=>`I don hear. Next time I go know say na ${n}.`, vT:'Talk am', vSub:'Tell Paychase wetin happen, as you dey talk am. E go fill di sale or payment make you check.', vTap:'Touch di mic make you talk', vListening:'I dey hear… touch am again when you finish', vNoSR:'Type am for down, or touch di mic for your keyboard', vPh:'e.g. Chioma carry two bag of rice for 50k, she pay 20k, balance na Friday', vRead:'Understand am', vUnderstood:'Wetin Paychase understand', vApply:'E correct — check and save', vApplyNote:'You go see di check page. Nothing go save until you press Save.', vExamples:'Try talk', vEx1:'Chioma carry two bag of rice for 50k, she pay 20k, balance na Friday', vEx2:'Musa pay 10k cash', vEx3:'Ada buy makeup for 45000, she never pay, she go pay next week', pkT:'Customer reply', pkSub:'Paste wetin customer talk about payment. Paychase go find di date.', pkPh:'e.g. I go pay you Friday', pkWho:'Who send am?', pkSave:'Set dis pay day', bPromH:'Dem break promise', vSayRow:'Talk sale or payment', pkRow:'Customer don reply'},
+  fr:{vHeardAs:w=>`Entendu « ${w} »`, vNotRight:'Pas le bon client ?', vIsIt:'Est-ce un de vos clients ?', vChoose:'Choisir…', vLearned:n=>`Compris. Paychase s’en souviendra pour ${n}.`, vT:'Dites-le', vSub:'Dites à Paychase ce qui s’est passé, avec vos mots. La vente ou le paiement est rempli pour que vous vérifiiez.', vTap:'Touchez le micro et parlez', vListening:'J’écoute… touchez encore à la fin', vNoSR:'Écrivez ci-dessous, ou utilisez le micro du clavier', vPh:'ex. Chioma a pris deux sacs de riz pour 50000, payé 20000, le reste vendredi', vRead:'Comprendre', vUnderstood:'Ce que Paychase a compris', vApply:'C’est juste — vérifier et enregistrer', vApplyNote:'Rien n’est enregistré avant Enregistrer.', vExamples:'Essayez', vEx1:'Chioma a pris deux sacs de riz pour 50000, payé 20000, le reste vendredi', vEx2:'Musa a payé 10000 en espèces', vEx3:'Ada a acheté un maquillage pour 45000, rien payé, paiera la semaine prochaine', pkT:'Réponse du client', pkSub:'Collez ce que le client a dit sur le paiement.', pkPh:'ex. Je paierai vendredi', pkWho:'Qui l’a envoyé ?', pkSave:'Fixer ce jour de paiement', bPromH:'Promesses non tenues', vSayRow:'Dire une vente ou un paiement', pkRow:'Un client a répondu'},
   ha:{vT:'Faɗa', vRead:'Fahimta', vApply:'Daidai ne — duba ka ajiye', pkT:'Abokin ciniki ya amsa', bPromH:'An karya alkawari', vSayRow:'Faɗi siyarwa ko biya'},
   yo:{vT:'Sọ ọ́', vRead:'Ní òye rẹ̀', vApply:'Ó tọ̀nà — ṣàyẹ̀wò kí o fi pamọ́', pkT:'Oníbàárà fèsì', bPromH:'Wọ́n já ìlérí', vSayRow:'Sọ ọjà tàbí ìsanwó'},
   ig:{vT:'Kwuo ya', vRead:'Ghọta ya', vApply:'Ọ dị mma — lelee ma chekwaa', pkT:'Onye ahịa zara', bPromH:'Ha mebiri nkwa', vSayRow:'Kwuo ahịa ma ọ bụ ịkwụ ụgwọ'},
