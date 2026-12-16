@@ -50,6 +50,7 @@ const A = {
   startPay:(d)=>{ speak(t('payment'),'payment'); startFlow('pay', d.pid); },
   fback:()=>{ if(S.view.v==='compose'){ const b=S.compose.back; S.compose=null; S.view=b; render(); return; } flowBack(); },
   pickP:(d)=>{ S.F.personId=d.id; S.F.walkIn=false; goStep(S.F.kind==='credit'?'what':'amount'); },
+  whoRet:()=>{ const i=$('#fq'); if(i){ i.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>i.focus(),250); } },
   walkIn:()=>{ S.F.walkIn=true; S.F.personId=null; S.F.payMode='all'; goStep('what'); },
   np:()=>{ S.F.walkIn=false; S.F.np={phone:'',name:'',biz:'',desc:'',photo:null}; S.F.np.phone = digits(S.F.q).length>=7 ? S.F.q : ''; if(!S.F.np.phone && S.F.q) S.F.np.name=S.F.q; goStep('np_phone'); },
   npNext:()=>npNext(false), npSkip:()=>npNext(true),
@@ -239,7 +240,7 @@ const A = {
   pickLang:async(d)=>{ S.meta.lang=d.l; S.meta.remLang=d.l; render(); speak(T[d.l].greet,'greet',true); },
   onb:(d)=>{ if(d.skip) S.meta.shopName=''; S.view={...S.view, onb:d.to}; render(); },
   pickCur:(d)=>{ S.meta.currency=d.c; render(); },
-  finishOnb:async()=>{ await saveMeta({onboarded:true}); S.view={v:'home'}; render(); speak(t('emptyBody'),'emptyBody'); },
+  finishOnb:async()=>{ await saveMeta({onboarded:true, legalV:LEGAL.v, legalAt:Date.now()}); S.view={v:'home'}; render(); speak(t('emptyBody'),'emptyBody'); },
   shopPhoto:()=>pickPhoto(async u=>{ S.meta.shopPhoto=u; if(S.meta.onboarded) await saveMeta({shopPhoto:u}); render(); }),
   setLang:async(d)=>{ await saveMeta({lang:d.val}); document.documentElement.lang=d.val==='pcm'?'pcm':d.val; render(); },
   resetLang:async()=>{ await saveMeta({lang:'en'}); document.documentElement.lang='en'; render(); toast(t('resetDone')); },
@@ -472,7 +473,7 @@ async function exportBackup(){
 }
 function validateBackup(o){
   if(!o || !['remi','paychase'].includes(o.app) || !Array.isArray(o.records) || !Array.isArray(o.media)) return null;
-  const types=new Set(['person','phone','debt','pay','pstate','app','rev','rem','fup','promise','exp','item','stk','quote','qstate','cset','crule']);
+  const types=new Set(['person','phone','debt','pay','pstate','app','rev','rem','fup','promise','exp','item','stk','quote','qstate','cset','crule','cinfo','bcast']);
   for(const r of o.records){
     if(!r || typeof r.id!=='string' || !types.has(r.t) || typeof r.at!=='number') return null;
     if(['debt','pay','app','exp'].includes(r.t) && (!Number.isInteger(r.amount) || r.amount<=0)) return null;
@@ -606,6 +607,7 @@ function goBack(fromHistory){
   if(S.modal){ S.modal=null; render(); if(fromHistory) pushNav(); return; }
   if(S.view.v==='flow' && S.F){ flowBack(); if(fromHistory && S.view.v!=='home') pushNav(); return; }
   if(S.view.v==='compose'){ A.fback(); if(fromHistory && S.view.v!=='home') pushNav(); return; }
+  if(S.view.v==='legal'){ stopSpeak(); S.view = S.view.doc ? {v:'legal'} : {v:'shop'}; render(); window.scrollTo(0,0); if(fromHistory) pushNav(); return; }
   if(S.view.v==='shop' && S.view.sec){ stopSpeak(); S.view={v:'shop'}; render(); window.scrollTo(0,0); if(fromHistory) pushNav(); return; }
   if(S.view.v!=='home'){ stopSpeak(); S.F=null; S.compose=null; S.view={v:'home'}; S.enterList=true; render(); window.scrollTo(0,0); }
 }

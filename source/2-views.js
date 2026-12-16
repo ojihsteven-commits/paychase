@@ -30,6 +30,7 @@ function render(){
     case 'guide': h=viewGuide(); break;
     case 'plans': h=viewPlans(); break; case 'hub': h=viewHub(); break; case 'catalogue': h=viewCatalogue(); break; case 'item': h=viewItem(); break;
     case 'quotes': h=viewQuotes(); break; case 'quoteNew': h=viewQuoteNew(); break; case 'quote': h=viewQuote(); break; case 'sales': h=viewSales(); break; case 'stock': h=viewStock(); break;
+    case 'legal': h=viewLegal(); break; case 'customers': h=viewCustomers(); break; case 'cust': h=L.P[S.view.id]?viewCust():viewCustomers(); break; case 'bcast': h=viewBcast(); break;
     case 'account': h=viewAccount(); break; case 'team': h=viewTeam(); break; case 'staff': h=viewStaff(); break; case 'studio': h=viewStudio(); break;
     default: h=`<div class="hgrid">${viewHome()}${homePanel()}</div>`;
   }
@@ -67,7 +68,7 @@ function postRender(){
     }
     S.shownTotal=to;
   }
-  tourAuto();
+  tourAuto(); legalAuto();
 }
 function backdrop(img){ if(S.meta.plainBg && S.meta.onboarded) return `<div class="backdrop plain" aria-hidden="true"></div>`; return `<div class="backdrop" aria-hidden="true">${img?`<img src="${img}" alt="">`:''}</div>`; }
 function curName(){ return `${S.meta.currency} ${curLabel(S.meta.currency)}`.trim(); }
@@ -377,7 +378,9 @@ function viewDrawer(){
   const groups=[
     [ ...(allowed('sales')?[{cls:'c-sales',act:'go',data:'data-v="sales"',icon:'chart',label:t('salesT'),tip:t('salesSub')}]:[]),
       ...(allowed('out')?[{cls:'c-out',act:'startOut',icon:'wallOut',label:t('moneyOut'),tip:t('tipOut')}]:[]),
-      {cls:'c-rem',act:'openRemind',icon:'remind',label:t('remind'),tip:t('tipRemind'),badge:L.due.length||''} ],
+      {cls:'c-rem',act:'openRemind',icon:'remind',label:t('remind'),tip:t('tipRemind'),badge:L.due.length||''},
+      {cls:'c-cust',act:'go',data:'data-v="customers"',icon:'contacts',label:t('customersT'),tip:t('customersSub')},
+      ...(allowed('bcast')?[{cls:'c-bcast',act:'goBcast',icon:'bcast',label:t('bcastT'),tip:t('bcastSub')}]:[]) ],
     [ ...(proOn()?[{cls:'c-ws',act:'go',data:'data-v="hub"',icon:'doc',label:t('workspace'),tip:t('workspaceSub')}]:[]),
       {cls:'c-guide',act:'go',data:'data-v="guide"',icon:'map',label:t('guide'),tip:t('tipGuide')},
       {cls:'c-set',act:'tab',data:'data-v="shop"',icon:'gear',label:t('myShop'),tip:t('tipShop')} ],
@@ -442,7 +445,7 @@ function viewWaiting(){
 /* ---------- Apple-style navigation ----------
    Tab bar at the bottom (Home always one tap away), navigation bar at the top with "‹ Back" on the left,
    large titles on tab pages, edge swipe to go back. */
-const TAB_OF = {guide:'home', home:'home', person:'home', remind:'home', owing:'owing', inbox:'inbox', money:'money', shop:'shop', hub:'home', catalogue:'home', item:'home', quotes:'home', quoteNew:'home', quote:'home', sales:'home', stock:'home', plans:'shop', account:'shop', team:'home', staff:'home', studio:'shop'};
+const TAB_OF = {legal:'shop', customers:'home', cust:'home', bcast:'home', guide:'home', home:'home', person:'home', remind:'home', owing:'owing', inbox:'inbox', money:'money', shop:'shop', hub:'home', catalogue:'home', item:'home', quotes:'home', quoteNew:'home', quote:'home', sales:'home', stock:'home', plans:'shop', account:'shop', team:'home', staff:'home', studio:'shop'};
 function viewTabBar(){
   if(!S.meta.onboarded || !(S.view.v in TAB_OF)) return '';
   const cur=TAB_OF[S.view.v]; const n=notes().items.length;
@@ -763,7 +766,7 @@ function shopSecBody(k){
     case 'pin': return `<div class="card"><p class="hint" style="margin:0 0 12px">${esc(t('pinSub'))}</p>
       ${m.pinHash?`<button class="btn ghost block" data-act="removePin">${svg('lock')}${esc(t('removePin'))}</button>`:`<button class="btn ghost block" data-act="setPin">${svg('lock')}${esc(t('setPin'))}</button>`}
     </div>`;
-    case 'about': return `<div class="aboutcard">${logoSvg(64)}<b>Paychase</b><small>${esc(t('tagline'))}</small></div><div class="card"><p class="hint" style="margin:0">${esc(t('aboutSub'))}</p>
+    case 'about': return `<div class="aboutcard">${logoSvg(64)}<b>Paychase</b><small>${esc(t('tagline'))}</small><small>${esc(t('madeBy'))}</small></div><div class="card"><p class="hint" style="margin:0">${esc(t('aboutSub'))}</p>
       ${hasDemo?`<button class="btn ghost block" style="margin-top:12px" data-act="demoRemove">${esc(t('demoRemove'))}</button>`:''}
       ${DB.mem?`<p class="notice" style="margin-top:12px">${svg('warn')}${esc(t('storageOff'))}</p>`:''}
     </div>`;
@@ -795,8 +798,8 @@ function viewShop(){
     <div class="sgroup">${secRow('bak', m.lastBackup?fmtDate(m.lastBackup):'')}${secRow('pin', m.pinHash?t('on'):t('off'))}
       <div class="srow2 static"><span class="sic" style="background:#FFCC00;color:#1D222B">${svg('cash')}</span><span class="sl2">${esc(t('currency'))}</span><span class="sv">${esc(m.currency)} · ${esc(curLabel(m.currency))}</span></div></div>
     <p class="ghead">${esc(t('helpSect'))}</p>
-    <div class="sgroup">${setRow({act:'tourStart', icon:'map', sf:1, c:'#FF9500', label:t('tourRow')})}${setRow({act:'go', data:'data-v="guide"', icon:'doc', sf:1, c:'#34C759', label:t('guide')})}${secRow('about')}</div>
-    <p class="sfoot">Paychase · ${esc(t('tagline'))}</p>
+    <div class="sgroup">${setRow({act:'tourStart', icon:'map', sf:1, c:'#FF9500', label:t('tourRow')})}${setRow({act:'go', data:'data-v="guide"', icon:'doc', sf:1, c:'#34C759', label:t('guide')})}${setRow({act:'legalOpen', data:'data-v=""', icon:'lock', c:'#5856D6', label:t('legalT')})}${secRow('about')}</div>
+    <p class="sfoot">Paychase · ${esc(t('tagline'))}<br>${esc(t('madeBy'))}</p>
   </section>`;
 }
 
@@ -806,9 +809,10 @@ function viewOnb(){
   const brand=`<div class="brand">${backdrop()}${logoSvg(54)}<b class="wordmark">Paychase</b></div>`;
   if(st==='lang') return `<section class="onb">${brand}
     <div class="onbwhy"><b>${esc(t('tagline'))}</b><span>${esc(t('introB'))}</span>
-      <ul>${[['goods','owe','i1t'],['cashIn','in','i2t'],['remind','rem','i3t']].map(([ic,c,k])=>`<li><span class="isic ${c}">${sfIcon(ic)}</span>${esc(t(k))}</li>`).join('')}</ul></div>
+      <ul>${[['goods','owe','i1t'],['cashIn','in','i2t'],['remind','rem','i3t']].map(([ic,c,k])=>`<li><span class="isic ${c}">${sfIcon(ic)}</span>${esc(t(k))}</li>`).join('')}</ul><small class="onbby">${esc(t('madeBy'))}</small></div>
     <div class="langs">${LANGS.map(([k])=>`<button class="lang ${m.lang===k?'on':''}" data-act="pickLang" data-l="${k}"><span>${esc(T[k].langName)}<small>${esc(T[k].langSub||T.en.langSub)}</small></span>${svg('speaker')}</button>`).join('')}</div>
     <div class="fbody"></div>
+    ${legalLine()}
     <div class="cta"><button class="btn grow" data-act="onb" data-to="shop">${esc(t('next'))}</button></div></section>`;
   if(st==='shop') return `<section class="onb">${navBar({back:'onb" data-to="lang'})}${brand}
     <div class="q"><div><h1>${esc(t('shopQ'))}</h1><p class="sub">${esc(t('shopSub'))}</p></div>${sayBtn(t('shopQ'),'shopQ')}</div>

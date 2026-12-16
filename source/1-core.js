@@ -1139,7 +1139,7 @@ const usedIdem = key => { for(const r of S.recs.values()) if(r.idem===key) retur
 let L = null;
 function derive(){
   const recs=[...S.recs.values()].sort((a,b)=>(a.at-b.at)||String(a.id).localeCompare(String(b.id)));
-  const P={}, debts={}, pays={}, revs={}, pstate={}, exps={}; const apps=[], rems=[], phones=[], fups=[], promises=[];
+  const P={}, debts={}, pays={}, revs={}, pstate={}, exps={}; const apps=[], rems=[], phones=[], fups=[], promises=[], cinfos=[];
   for(const r of recs){
     switch(r.t){
       case 'person': P[r.id]={...r, phones:[], phone:'', debts:[], pays:[], rems:[], balance:0, late:false, due:false, lastAct:r.at, lastRem:null, fup:null}; break;
@@ -1153,6 +1153,7 @@ function derive(){
       case 'rem': rems.push(r); break;
       case 'fup': fups.push(r); break;
       case 'promise': promises.push(r); break;
+      case 'cinfo': cinfos.push(r); break;
     }
   }
   for(const id in pstate) if(pays[id]){ pays[id].state=pstate[id].state; pays[id].stateAt=pstate[id].at; if(pstate[id].rc) pays[id].rc=pstate[id].rc; }
@@ -1172,6 +1173,8 @@ function derive(){
     y.unapplied=left; }
   for(const ph of phones) if(P[ph.personId]) P[ph.personId].phones.push(ph);
   for(const id in P){ const p=P[id]; if(p.phones.length) p.phone=p.phones[p.phones.length-1].number; }
+  /* Customer card details (versioned, one per customer): name/business edits, email, note, offers consent */
+  for(const c of cinfos){ const p=P[c.personId]; if(!p) continue; p.info=c; if(c.name) p.name=c.name; if('biz' in c && c.biz!=null) p.biz=c.biz; }
   const td=today(); const T0={given:0, received:0, owed:0};
   for(const id in debts){
     const d=debts[id]; const p=P[d.personId]; if(!p) continue;

@@ -1490,6 +1490,113 @@ button.cshare:active{background:var(--band3)}
 .gsay{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--tint);background:none;border:0}
 .gsay .ic{width:19px;height:19px}
 .gsay.on{background:var(--band3)}
+
+/* ---------- Customers (contact book) + Broadcast ---------- */
+.csub{margin:-4px 20px 12px;font:400 15px/1.4 var(--f-ui);color:var(--mute)}
+.seg2{display:flex;gap:2px;margin:0 16px 14px;padding:2px;border-radius:10px;background:var(--band3);font-family:var(--f-ui)}
+.seg2 button{flex:1;min-height:34px;border-radius:8px;font-size:14px;font-weight:500;color:var(--ink)}
+.seg2 button b{font-weight:500;color:var(--lbl2)}
+.seg2 button.on{background:var(--raise);box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04);font-weight:600}
+:root[data-theme="dark"] .seg2 button.on{background:#636366}
+.ctools{margin-bottom:4px}
+.cletter{margin-top:16px}
+.crow3{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 14px;text-align:left;font-family:var(--f-ui);color:var(--ink)}
+.crow3+.crow3::before{content:"";position:absolute;top:0;left:66px;right:0;height:.5px;background:var(--sep)}
+.crow3:active{background:var(--band3)}
+.avs .av{width:40px;height:40px;font-size:15px;box-shadow:none}
+.cl3{flex:1;min-width:0}
+.cl3 b{display:block;font-size:16.5px;font-weight:500;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl3 small{display:block;font-size:13.5px;color:var(--lbl2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cowe{font-size:14px;color:var(--owe-ink);font-weight:500;white-space:nowrap}
+.cnooff{color:var(--faint)}.cnooff .ic{width:16px;height:16px}
+.srow2 .avs{flex:none}
+.ccard-top{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 16px 16px;text-align:center;font-family:var(--f-ui)}
+.ccard-top .av{width:88px;height:88px;font-size:32px;box-shadow:none}
+.ccard-top h1{font-size:26px;font-weight:700;letter-spacing:-.02em;margin-top:4px}
+.ccard-top p{color:var(--mute);font-size:15px}
+.ccard .cacts4{margin:0 16px 18px;grid-template-columns:repeat(4,1fr)}
+.ccard .cact:disabled{opacity:.35}
+.cinfo .srow2{min-height:56px}
+.cinfo .sl2 small,.ccard .srow2 .sl2 small{color:var(--lbl2);font-size:13px;margin-bottom:1px}
+.srow2.static.col{flex-direction:column;align-items:stretch;gap:10px;padding:12px 14px}
+.srow2.static.col .seg{display:flex;flex-wrap:nowrap;background:var(--band3);border-radius:9px;padding:2px;gap:2px}
+.srow2.static.col .seg button{flex:1;border-radius:7px;min-height:34px;font-size:14px}
+.srow2.static.col .seg button.on{background:var(--raise);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+:root[data-theme="dark"] .srow2.static.col .seg button.on{background:#636366;color:#fff}
+.sv.owe{color:var(--owe-ink)}
+.nb-done{font:600 17px var(--f-ui);color:var(--tint);padding:0 8px;min-height:44px}
+.sh-custNew{padding-top:8px}
+.custnew .mhead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:0 0 12px;font-family:var(--f-ui)}
+.custnew .mhead b{font-size:17px}
+.custnew .mhead .linkbtn{justify-self:start;margin:0;color:var(--tint)}
+.custnew .mhead .linkbtn.strong{justify-self:end;font-weight:600}
+.custnew .card{margin:0;padding:2px 16px;background:var(--grp);border-radius:var(--r-card)}
+.custnew .set .inp{max-width:62%;width:62%;background:var(--band2);border:0;border-radius:10px;padding:9px 12px;text-align:right}
+.custnew .set.col .inp{max-width:none;width:100%;text-align:left}
+.custnew .gfoot{margin:8px 4px 0}
+/* Broadcast */
+.bcchk{width:20px;height:20px;color:var(--tint);flex:none}
+.bcmsg{padding:12px 14px!important}
+.bctpl{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:10px}
+.bctpl::-webkit-scrollbar{display:none}
+.bctpl button{flex:none;height:32px;padding:0 12px;border-radius:999px;background:var(--band3);font:500 14px var(--f-ui);color:var(--ink)}
+.bcmsg textarea{width:100%;max-width:none!important;min-height:120px;text-align:left!important;resize:vertical;line-height:1.45;font-size:16px}
+.bcprev{margin:0 16px;padding:14px;border-radius:var(--r-card);background:#E5DDD5}
+:root[data-theme="dark"] .bcprev{background:#0B141A}
+.bcprev .bubble{max-width:88%;margin-left:auto;padding:8px 11px;border-radius:10px 10px 2px 10px;background:#DCF8C6;color:#111B21;font:400 15px/1.4 var(--f-ui);word-wrap:break-word}
+:root[data-theme="dark"] .bcprev .bubble{background:#005C4B;color:#E9EDEF}
+.bcgo{margin:18px 16px 4px}
+.bcgo .btn{background:#25D366;color:#fff;min-height:52px;border-radius:12px}
+.bcgo .btn .sf{width:22px;height:22px}
+.bcprog{margin:8px 16px 4px;padding:18px;border-radius:var(--r-card);background:var(--grp);font-family:var(--f-ui);text-align:center}
+.bcprog>b{display:block;font-size:34px;font-weight:600;letter-spacing:-.02em}
+.bcprog>span{display:block;color:var(--lbl2);font-size:14px;margin-bottom:12px}
+.bar3.blue{background:var(--band3)} .bar3.blue i{background:#25D366}
+.bcnext{margin-top:16px;background:#25D366;color:#fff;min-height:52px;border-radius:12px}
+.bcdone{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;color:#248A3D;font-weight:600}
+.sv.okc{color:#248A3D}
+.dic.c-cust{background:#FF9500}.dic.c-bcast{background:#34C759}
+.ccard .ccard-top{padding-top:calc(env(safe-area-inset-top) + 58px)}
+.bcadd{padding:0!important;min-height:40px;border-top:.5px solid var(--sep)}
+/* ---------- Legal ---------- */
+.lagree{margin:10px 4px 0;text-align:center;font:400 13px/1.5 var(--f-ui);color:var(--lbl2)}
+.lagree .linkbtn{display:inline;margin:0;padding:0;min-height:0;font:inherit;color:var(--tint);text-decoration:none}
+.onb .lagree{margin:12px 16px 0}
+.onbby{display:block;margin-top:10px;font-size:12px;color:var(--lbl2)}
+.ldoc{font-family:var(--f-ui)}
+.ldoc .leff{margin:-6px 20px 14px;font-size:13.5px;color:var(--lbl2)}
+.lshort{margin:0 16px 18px;padding:14px 16px;border-radius:var(--r-card);background:var(--grp)}
+.lshort b{display:block;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.01em;color:var(--lbl2);margin-bottom:6px}
+.lshort ul{margin:0;padding-left:18px}
+.lshort li{font-size:15.5px;line-height:1.45;margin:4px 0;color:var(--ink)}
+.ldoc h2{margin:22px 20px 6px;font-size:18px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.ldoc p:not(.leff):not(.lsign){margin:0 20px 10px;font-size:15.5px;line-height:1.55;color:var(--ink2)}
+.ldoc ul{margin:0 20px 10px;padding-left:20px}
+.ldoc ul li{font-size:15.5px;line-height:1.55;color:var(--ink2);margin:3px 0}
+.ldoc .lsign{margin:26px 20px 30px;font-size:13.5px;line-height:1.6;color:var(--lbl2)}
+.sfoot br+*{display:block}
+/* New sale → who: Returning / New customer tiles */
+.wtiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 4px;font-family:var(--f-ui)}
+.wtile{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:124px;padding:14px;border-radius:var(--r-card);background:var(--grp);text-align:left;color:var(--ink)}
+.wtile:active{background:var(--band3)}
+.wtile .wic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;color:#fff;margin-bottom:8px}
+.wtile .wic .sf,.wtile .wic .ic{width:22px;height:22px}
+.wtile.ret .wic{background:#007AFF}.wtile.new .wic{background:#FF9500}
+.wtile b{font-size:16.5px;font-weight:600;letter-spacing:-.01em}
+.wtile small{font-size:13px;line-height:1.35;color:var(--lbl2)}
+.flow .ghead,.page .wtiles+.ghead{margin-left:16px}
+.wquick{display:flex;align-items:center;gap:12px;width:100%;margin:18px 0 6px;padding:12px 14px;border-radius:var(--r-card);background:var(--grp);text-align:left;font-family:var(--f-ui);color:var(--ink)}
+.wquick>.ic:first-child{width:22px;height:22px;color:#34C759}
+.wquick span{flex:1}.wquick b{display:block;font-size:15.5px;font-weight:500}.wquick small{display:block;font-size:13px;color:var(--lbl2)}
+.topstar{font-style:normal;color:#FF9F0A;font-size:13px}
+.rank{width:26px;flex:none;text-align:center;font:600 15px var(--f-ui);color:var(--lbl2)}
+.rank.r1{color:#D4A017}.rank.r2{color:#8E8E93}.rank.r3{color:#B87333}
+.topbadge{margin-top:4px;padding:3px 10px;border-radius:999px;background:rgba(255,159,10,.15);color:#C93400;font:600 13px var(--f-ui)}
+:root[data-theme="dark"] .topbadge{color:#FF9F0A}
+.fbody .sgroup,.fbody .osearch{margin-left:0;margin-right:0}
+.fbody .ghead{margin:22px 16px 7px}
+.fbody #flist .crow3+.crow3::before{left:66px}
+.fbody #flist.sgroup{margin:0}
 </style>
 </head><body><div id="app"></div><div id="toast" aria-live="polite"></div><div id="print"></div>
 <script>//---------------------------------------------------------------------
@@ -4931,7 +5038,7 @@ const usedIdem = key => { for(const r of S.recs.values()) if(r.idem===key) retur
 let L = null;
 function derive(){
   const recs=[...S.recs.values()].sort((a,b)=>(a.at-b.at)||String(a.id).localeCompare(String(b.id)));
-  const P={}, debts={}, pays={}, revs={}, pstate={}, exps={}; const apps=[], rems=[], phones=[], fups=[], promises=[];
+  const P={}, debts={}, pays={}, revs={}, pstate={}, exps={}; const apps=[], rems=[], phones=[], fups=[], promises=[], cinfos=[];
   for(const r of recs){
     switch(r.t){
       case 'person': P[r.id]={...r, phones:[], phone:'', debts:[], pays:[], rems:[], balance:0, late:false, due:false, lastAct:r.at, lastRem:null, fup:null}; break;
@@ -4945,6 +5052,7 @@ function derive(){
       case 'rem': rems.push(r); break;
       case 'fup': fups.push(r); break;
       case 'promise': promises.push(r); break;
+      case 'cinfo': cinfos.push(r); break;
     }
   }
   for(const id in pstate) if(pays[id]){ pays[id].state=pstate[id].state; pays[id].stateAt=pstate[id].at; if(pstate[id].rc) pays[id].rc=pstate[id].rc; }
@@ -4964,6 +5072,8 @@ function derive(){
     y.unapplied=left; }
   for(const ph of phones) if(P[ph.personId]) P[ph.personId].phones.push(ph);
   for(const id in P){ const p=P[id]; if(p.phones.length) p.phone=p.phones[p.phones.length-1].number; }
+  /* Customer card details (versioned, one per customer): name/business edits, email, note, offers consent */
+  for(const c of cinfos){ const p=P[c.personId]; if(!p) continue; p.info=c; if(c.name) p.name=c.name; if('biz' in c && c.biz!=null) p.biz=c.biz; }
   const td=today(); const T0={given:0, received:0, owed:0};
   for(const id in debts){
     const d=debts[id]; const p=P[d.personId]; if(!p) continue;
@@ -5224,6 +5334,7 @@ function render(){
     case 'guide': h=viewGuide(); break;
     case 'plans': h=viewPlans(); break; case 'hub': h=viewHub(); break; case 'catalogue': h=viewCatalogue(); break; case 'item': h=viewItem(); break;
     case 'quotes': h=viewQuotes(); break; case 'quoteNew': h=viewQuoteNew(); break; case 'quote': h=viewQuote(); break; case 'sales': h=viewSales(); break; case 'stock': h=viewStock(); break;
+    case 'legal': h=viewLegal(); break; case 'customers': h=viewCustomers(); break; case 'cust': h=L.P[S.view.id]?viewCust():viewCustomers(); break; case 'bcast': h=viewBcast(); break;
     case 'account': h=viewAccount(); break; case 'team': h=viewTeam(); break; case 'staff': h=viewStaff(); break; case 'studio': h=viewStudio(); break;
     default: h=`<div class="hgrid">${viewHome()}${homePanel()}</div>`;
   }
@@ -5261,7 +5372,7 @@ function postRender(){
     }
     S.shownTotal=to;
   }
-  tourAuto();
+  tourAuto(); legalAuto();
 }
 function backdrop(img){ if(S.meta.plainBg && S.meta.onboarded) return `<div class="backdrop plain" aria-hidden="true"></div>`; return `<div class="backdrop" aria-hidden="true">${img?`<img src="${img}" alt="">`:''}</div>`; }
 function curName(){ return `${S.meta.currency} ${curLabel(S.meta.currency)}`.trim(); }
@@ -5571,7 +5682,9 @@ function viewDrawer(){
   const groups=[
     [ ...(allowed('sales')?[{cls:'c-sales',act:'go',data:'data-v="sales"',icon:'chart',label:t('salesT'),tip:t('salesSub')}]:[]),
       ...(allowed('out')?[{cls:'c-out',act:'startOut',icon:'wallOut',label:t('moneyOut'),tip:t('tipOut')}]:[]),
-      {cls:'c-rem',act:'openRemind',icon:'remind',label:t('remind'),tip:t('tipRemind'),badge:L.due.length||''} ],
+      {cls:'c-rem',act:'openRemind',icon:'remind',label:t('remind'),tip:t('tipRemind'),badge:L.due.length||''},
+      {cls:'c-cust',act:'go',data:'data-v="customers"',icon:'contacts',label:t('customersT'),tip:t('customersSub')},
+      ...(allowed('bcast')?[{cls:'c-bcast',act:'goBcast',icon:'bcast',label:t('bcastT'),tip:t('bcastSub')}]:[]) ],
     [ ...(proOn()?[{cls:'c-ws',act:'go',data:'data-v="hub"',icon:'doc',label:t('workspace'),tip:t('workspaceSub')}]:[]),
       {cls:'c-guide',act:'go',data:'data-v="guide"',icon:'map',label:t('guide'),tip:t('tipGuide')},
       {cls:'c-set',act:'tab',data:'data-v="shop"',icon:'gear',label:t('myShop'),tip:t('tipShop')} ],
@@ -5636,7 +5749,7 @@ function viewWaiting(){
 /* ---------- Apple-style navigation ----------
    Tab bar at the bottom (Home always one tap away), navigation bar at the top with "‹ Back" on the left,
    large titles on tab pages, edge swipe to go back. */
-const TAB_OF = {guide:'home', home:'home', person:'home', remind:'home', owing:'owing', inbox:'inbox', money:'money', shop:'shop', hub:'home', catalogue:'home', item:'home', quotes:'home', quoteNew:'home', quote:'home', sales:'home', stock:'home', plans:'shop', account:'shop', team:'home', staff:'home', studio:'shop'};
+const TAB_OF = {legal:'shop', customers:'home', cust:'home', bcast:'home', guide:'home', home:'home', person:'home', remind:'home', owing:'owing', inbox:'inbox', money:'money', shop:'shop', hub:'home', catalogue:'home', item:'home', quotes:'home', quoteNew:'home', quote:'home', sales:'home', stock:'home', plans:'shop', account:'shop', team:'home', staff:'home', studio:'shop'};
 function viewTabBar(){
   if(!S.meta.onboarded || !(S.view.v in TAB_OF)) return '';
   const cur=TAB_OF[S.view.v]; const n=notes().items.length;
@@ -5957,7 +6070,7 @@ function shopSecBody(k){
     case 'pin': return `<div class="card"><p class="hint" style="margin:0 0 12px">${esc(t('pinSub'))}</p>
       ${m.pinHash?`<button class="btn ghost block" data-act="removePin">${svg('lock')}${esc(t('removePin'))}</button>`:`<button class="btn ghost block" data-act="setPin">${svg('lock')}${esc(t('setPin'))}</button>`}
     </div>`;
-    case 'about': return `<div class="aboutcard">${logoSvg(64)}<b>Paychase</b><small>${esc(t('tagline'))}</small></div><div class="card"><p class="hint" style="margin:0">${esc(t('aboutSub'))}</p>
+    case 'about': return `<div class="aboutcard">${logoSvg(64)}<b>Paychase</b><small>${esc(t('tagline'))}</small><small>${esc(t('madeBy'))}</small></div><div class="card"><p class="hint" style="margin:0">${esc(t('aboutSub'))}</p>
       ${hasDemo?`<button class="btn ghost block" style="margin-top:12px" data-act="demoRemove">${esc(t('demoRemove'))}</button>`:''}
       ${DB.mem?`<p class="notice" style="margin-top:12px">${svg('warn')}${esc(t('storageOff'))}</p>`:''}
     </div>`;
@@ -5989,8 +6102,8 @@ function viewShop(){
     <div class="sgroup">${secRow('bak', m.lastBackup?fmtDate(m.lastBackup):'')}${secRow('pin', m.pinHash?t('on'):t('off'))}
       <div class="srow2 static"><span class="sic" style="background:#FFCC00;color:#1D222B">${svg('cash')}</span><span class="sl2">${esc(t('currency'))}</span><span class="sv">${esc(m.currency)} · ${esc(curLabel(m.currency))}</span></div></div>
     <p class="ghead">${esc(t('helpSect'))}</p>
-    <div class="sgroup">${setRow({act:'tourStart', icon:'map', sf:1, c:'#FF9500', label:t('tourRow')})}${setRow({act:'go', data:'data-v="guide"', icon:'doc', sf:1, c:'#34C759', label:t('guide')})}${secRow('about')}</div>
-    <p class="sfoot">Paychase · ${esc(t('tagline'))}</p>
+    <div class="sgroup">${setRow({act:'tourStart', icon:'map', sf:1, c:'#FF9500', label:t('tourRow')})}${setRow({act:'go', data:'data-v="guide"', icon:'doc', sf:1, c:'#34C759', label:t('guide')})}${setRow({act:'legalOpen', data:'data-v=""', icon:'lock', c:'#5856D6', label:t('legalT')})}${secRow('about')}</div>
+    <p class="sfoot">Paychase · ${esc(t('tagline'))}<br>${esc(t('madeBy'))}</p>
   </section>`;
 }
 
@@ -6000,9 +6113,10 @@ function viewOnb(){
   const brand=`<div class="brand">${backdrop()}${logoSvg(54)}<b class="wordmark">Paychase</b></div>`;
   if(st==='lang') return `<section class="onb">${brand}
     <div class="onbwhy"><b>${esc(t('tagline'))}</b><span>${esc(t('introB'))}</span>
-      <ul>${[['goods','owe','i1t'],['cashIn','in','i2t'],['remind','rem','i3t']].map(([ic,c,k])=>`<li><span class="isic ${c}">${sfIcon(ic)}</span>${esc(t(k))}</li>`).join('')}</ul></div>
+      <ul>${[['goods','owe','i1t'],['cashIn','in','i2t'],['remind','rem','i3t']].map(([ic,c,k])=>`<li><span class="isic ${c}">${sfIcon(ic)}</span>${esc(t(k))}</li>`).join('')}</ul><small class="onbby">${esc(t('madeBy'))}</small></div>
     <div class="langs">${LANGS.map(([k])=>`<button class="lang ${m.lang===k?'on':''}" data-act="pickLang" data-l="${k}"><span>${esc(T[k].langName)}<small>${esc(T[k].langSub||T.en.langSub)}</small></span>${svg('speaker')}</button>`).join('')}</div>
     <div class="fbody"></div>
+    ${legalLine()}
     <div class="cta"><button class="btn grow" data-act="onb" data-to="shop">${esc(t('next'))}</button></div></section>`;
   if(st==='shop') return `<section class="onb">${navBar({back:'onb" data-to="lang'})}${brand}
     <div class="q"><div><h1>${esc(t('shopQ'))}</h1><p class="sub">${esc(t('shopSub'))}</p></div>${sayBtn(t('shopQ'),'shopQ')}</div>
@@ -6173,11 +6287,16 @@ function viewFlow(){
   const who = fp ? `<div class="pc" style="margin-bottom:14px;min-height:72px">${avatar(fp)}<span class="nm"><b>${esc(personLabel(fp))}</b><small>${esc(personSub(fp))}</small></span>${fp.balance?`<span class="num">${esc(fmt(fp.balance))}</span>`:''}</div>` : '';
   switch(F.step){
     case 'who':
-      body=`<label class="gsearch" style="background:var(--band);border-color:var(--hi);color:var(--ink)">${svg('search')}<span class="sr">${esc(t('search'))}</span><input id="fq" type="search" autocomplete="off" placeholder="${esc(t('search'))}" value="${esc(F.q)}" data-in="fq"></label>
-        ${credit?`<button class="newp" data-act="np"><span class="ib">${svg('addPerson')}</span>${esc(t('newPerson'))}</button>
-        <button class="newp walk" data-act="walkIn"><span class="ib">${svg('cashIn')}</span><span class="wl">${esc(t('walkIn'))}<small>${esc(t('walkInSub'))}</small></span></button>`:''}
-        <div class="sect"><span>${esc(credit?t('recent'):t('owingPeople'))}</span></div>
-        <div class="stack" id="flist">${whoCards()}</div>`; break;
+      body= credit ? `<div class="wtiles">
+          <button class="wtile ret" data-act="whoRet"><span class="wic">${sfIcon('contacts')}</span><b>${esc(t('wRet'))}</b><small>${esc(t('wRetSub',customers().length))}</small></button>
+          <button class="wtile new" data-act="np"><span class="wic">${svg('addPerson')}</span><b>${esc(t('wNew'))}</b><small>${esc(t('wNewSub'))}</small></button></div>
+        <p class="ghead">${esc(t('wRetList'))}</p>
+        <label class="osearch">${svg('search')}<span class="sr">${esc(t('custSearch'))}</span><input id="fq" type="search" autocomplete="off" placeholder="${esc(t('custSearch'))}" value="${esc(F.q)}" data-in="fq"></label>
+        <div class="sgroup" id="flist">${whoCards()}</div>
+        <button class="wquick" data-act="walkIn">${svg('cashIn')}<span><b>${esc(t('walkIn'))}</b><small>${esc(t('walkInSub'))}</small></span>${svg('chev','dchev')}</button>`
+      : `<label class="osearch">${svg('search')}<span class="sr">${esc(t('custSearch'))}</span><input id="fq" type="search" autocomplete="off" placeholder="${esc(t('custSearch'))}" value="${esc(F.q)}" data-in="fq"></label>
+        <p class="ghead">${esc(t('owingPeople'))}</p>
+        <div class="sgroup" id="flist">${whoCards()}</div>`; break;
     case 'np_phone':
       body=`<input class="field tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="080..." value="${esc(F.np.phone)}" data-in="np.phone" data-autofocus>
         ${('contacts' in navigator && 'select' in (navigator.contacts||{}))?`<button class="photo-btn" data-act="contacts">${svg('contacts')}${esc(t('fromContacts'))}</button>`:''}`;
@@ -6302,11 +6421,14 @@ function dayPicker(act){
 function amtHtml(){ const k=curKobo(); const {cur,n}=fmtParts(k); return `<span class="cur">${esc(cur)}</span>${esc(n)}`; }
 function whoCards(){
   const F=S.F; const credit=F.kind==='credit';
-  let list = credit ? [...L.all].sort((a,b)=>b.lastAct-a.lastAct) : [...L.owing].sort((a,b)=>b.balance-a.balance);
+  let list = credit ? customers().slice().sort((a,b)=>b.lastAct-a.lastAct) : [...L.owing].sort((a,b)=>b.balance-a.balance);
   list=list.filter(p=>matches(p,F.q));
-  if(!F.q && credit) list=list.slice(0,30);
-  if(!list.length) return `<p class="hint" style="padding:4px">${esc(F.q?t('noMatch'):'')}</p>`;
-  return list.map(p=>`<button class="pc" data-act="pickP" data-id="${p.id}">${avatar(p)}<span class="nm"><b>${esc(personLabel(p))}</b><small>${esc(personSub(p))}</small></span><span class="num ${p.balance?'':'zero'}">${esc(fmt(p.balance))}</span></button>`).join('');
+  if(!F.q && credit) list=list.slice(0,40);
+  if(!list.length) return `<p class="cempty">${esc(F.q?t('noMatch'):t('wNoneYet'))}</p>`;
+  const top=topIds();
+  return list.map(p=>{ const v=visits(p); const last=p.debts.filter(d=>!d.rev).reduce((a,d)=>Math.max(a,d.at),0);
+    const sub=[p.phone, v?t('visitsN',v):'', last?t('lastOn',fmtDate(new Date(last).toISOString().slice(0,10))):''].filter(Boolean).join(' · ');
+    return `<button class="crow3" data-act="pickP" data-id="${p.id}"><span class="avs">${avatar(p)}</span><span class="cl3"><b>${esc(personLabel(p))}${top.has(p.id)?` <i class="topstar" title="${esc(t('topCust'))}">★</i>`:''}</b><small>${esc(sub||personSub(p))}</small></span>${p.balance?`<span class="cowe num">${esc(fmt(p.balance))}</span>`:''}${svg('chev','dchev')}</button>`; }).join('');
 }
 function goodsChips(pid){
   const cnt=new Map(), mine=new Set();
@@ -6491,6 +6613,7 @@ const A = {
   startPay:(d)=>{ speak(t('payment'),'payment'); startFlow('pay', d.pid); },
   fback:()=>{ if(S.view.v==='compose'){ const b=S.compose.back; S.compose=null; S.view=b; render(); return; } flowBack(); },
   pickP:(d)=>{ S.F.personId=d.id; S.F.walkIn=false; goStep(S.F.kind==='credit'?'what':'amount'); },
+  whoRet:()=>{ const i=$('#fq'); if(i){ i.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>i.focus(),250); } },
   walkIn:()=>{ S.F.walkIn=true; S.F.personId=null; S.F.payMode='all'; goStep('what'); },
   np:()=>{ S.F.walkIn=false; S.F.np={phone:'',name:'',biz:'',desc:'',photo:null}; S.F.np.phone = digits(S.F.q).length>=7 ? S.F.q : ''; if(!S.F.np.phone && S.F.q) S.F.np.name=S.F.q; goStep('np_phone'); },
   npNext:()=>npNext(false), npSkip:()=>npNext(true),
@@ -6680,7 +6803,7 @@ const A = {
   pickLang:async(d)=>{ S.meta.lang=d.l; S.meta.remLang=d.l; render(); speak(T[d.l].greet,'greet',true); },
   onb:(d)=>{ if(d.skip) S.meta.shopName=''; S.view={...S.view, onb:d.to}; render(); },
   pickCur:(d)=>{ S.meta.currency=d.c; render(); },
-  finishOnb:async()=>{ await saveMeta({onboarded:true}); S.view={v:'home'}; render(); speak(t('emptyBody'),'emptyBody'); },
+  finishOnb:async()=>{ await saveMeta({onboarded:true, legalV:LEGAL.v, legalAt:Date.now()}); S.view={v:'home'}; render(); speak(t('emptyBody'),'emptyBody'); },
   shopPhoto:()=>pickPhoto(async u=>{ S.meta.shopPhoto=u; if(S.meta.onboarded) await saveMeta({shopPhoto:u}); render(); }),
   setLang:async(d)=>{ await saveMeta({lang:d.val}); document.documentElement.lang=d.val==='pcm'?'pcm':d.val; render(); },
   resetLang:async()=>{ await saveMeta({lang:'en'}); document.documentElement.lang='en'; render(); toast(t('resetDone')); },
@@ -6913,7 +7036,7 @@ async function exportBackup(){
 }
 function validateBackup(o){
   if(!o || !['remi','paychase'].includes(o.app) || !Array.isArray(o.records) || !Array.isArray(o.media)) return null;
-  const types=new Set(['person','phone','debt','pay','pstate','app','rev','rem','fup','promise','exp','item','stk','quote','qstate','cset','crule']);
+  const types=new Set(['person','phone','debt','pay','pstate','app','rev','rem','fup','promise','exp','item','stk','quote','qstate','cset','crule','cinfo','bcast']);
   for(const r of o.records){
     if(!r || typeof r.id!=='string' || !types.has(r.t) || typeof r.at!=='number') return null;
     if(['debt','pay','app','exp'].includes(r.t) && (!Number.isInteger(r.amount) || r.amount<=0)) return null;
@@ -7047,6 +7170,7 @@ function goBack(fromHistory){
   if(S.modal){ S.modal=null; render(); if(fromHistory) pushNav(); return; }
   if(S.view.v==='flow' && S.F){ flowBack(); if(fromHistory && S.view.v!=='home') pushNav(); return; }
   if(S.view.v==='compose'){ A.fback(); if(fromHistory && S.view.v!=='home') pushNav(); return; }
+  if(S.view.v==='legal'){ stopSpeak(); S.view = S.view.doc ? {v:'legal'} : {v:'shop'}; render(); window.scrollTo(0,0); if(fromHistory) pushNav(); return; }
   if(S.view.v==='shop' && S.view.sec){ stopSpeak(); S.view={v:'shop'}; render(); window.scrollTo(0,0); if(fromHistory) pushNav(); return; }
   if(S.view.v!=='home'){ stopSpeak(); S.F=null; S.compose=null; S.view={v:'home'}; S.enterList=true; render(); window.scrollTo(0,0); }
 }
@@ -7163,11 +7287,11 @@ const PLAN_PRICE = {free:0, pro:300000, business:1000000};   // kobo per month �
 const TRIAL_DAYS = 30;
 const FEAT = {catalogue:'pro', multi:'pro', quotes:'pro', sales:'free', export:'pro', desk:'pro',
   stock:'business', staff:'business', commission:'business', branches:'business', audit:'business',
-  qr:'pro', links:'pro', sync:'pro'};
+  qr:'pro', links:'pro', sync:'pro', bcast:'pro'};
 const SOON = new Set(['branches','audit']);   // need Paychase accounts (Supabase + Paystack)
 const PLAN_FEATS = {
   free:['fNotebook','fRemind','fReceipts','fMoneyOut','fVat','fLang'],
-  pro:['fCatalogue','fQuotes','fSales','fExport','fDesk','fLinks','fSync','fQr'],
+  pro:['fCatalogue','fQuotes','fSales','fExport','fDesk','fLinks','fSync','fQr','fBcast'],
   business:['fStock','fStaff','fCommission','fBranches','fAudit'],
 };
 const SOON_FEATS = new Set(['fBranches','fAudit']);
@@ -7600,6 +7724,7 @@ function viewSide(){
       ${allowed('sale')?it('startCredit','','goods',t('newSale'),S.F&&S.F.kind==='credit')+it('startPay','','cashIn',t('payment'),S.F&&S.F.kind==='pay'):''}
       ${allowed('out')?it('startOut','','wallOut',t('moneyOut'),S.F&&S.F.kind==='out'):''}
       ${it('openRemind','','remind',t('remind'),v==='remind'||v==='compose',badge(L.due.length))}
+      ${it('go','data-v="customers"','contacts',t('customersT'),v==='customers'||v==='cust'||v==='bcast')}
       <h4>${esc(t('workspace'))}</h4>
       ${w('catalogue','catalogue','goods',catLabel())}
       ${w('quotes','quotes','doc',t('quotes'))}
@@ -7701,18 +7826,18 @@ const isStaff = () => myRole()==='staff', isAcct = () => myRole()==='accountant'
 /* What this role may do on this device (the server enforces the same rules again) */
 function allowed(what){
   const r=myRole();
-  const deny={staff:['money','out','bizEdit','plans','catEdit','stock','team','export','commission','sales'], accountant:['sale','pay','out','catEdit','stock','team','plans','bizEdit','commission'], manager:['plans'], owner:[]}[r]||[];
+  const deny={staff:['bcast','money','out','bizEdit','plans','catEdit','stock','team','export','commission','sales'], accountant:['bcast','sale','pay','out','catEdit','stock','team','plans','bizEdit','commission'], manager:['plans'], owner:[]}[r]||[];
   return !deny.includes(what);
 }
 const SYNC_TYPES = {
   owner:null, manager:null,
-  staff:new Set(['person','phone','debt','pay','pstate','app','rem','promise','fup','quote']),
+  staff:new Set(['person','phone','debt','pay','pstate','app','rem','promise','fup','quote','cinfo']),
   accountant:new Set(['pstate','rem']),
 };
 function canPush(t){ const s=SYNC_TYPES[myRole()]; if(s && !s.has(t)) return false;
   if(['item','quote','qstate'].includes(t) && planRank(plan())<2) return false;
   if(['stk','cset','crule'].includes(t) && planRank(plan())<3) return false; return true; }
-const VERSIONED = new Set(['item','bizprof','crule']);
+const VERSIONED = new Set(['item','bizprof','crule','cinfo','bcast']);
 const BIZ_FIELDS = ['shopName','shopPhone','phoneWa','bizEmail','bizAddress','bizSocials','bizWebsite','bizReg','bankName','acctNo','acctName','receiptNote','vatOn','vatRate','vatIncl','vatTin','currency','bizType','signName'];
 
 /* ---------- Strings ---------- */
@@ -7874,7 +7999,7 @@ function viewAccount(){
       : `<p class="gsub">${esc(t('acctSub'))}</p><div class="card wform">
           <label class="hint" style="display:block;margin:0 0 6px;font-weight:600" for="acin">${esc(t('contactL'))}</label>
           <input id="acin" class="field" inputmode="email" autocomplete="username" maxlength="80" placeholder="0803… / you@mail.com" value="${esc(AF.contact)}" data-af="contact" data-autofocus>
-          <button class="btn block" style="margin-top:12px" data-act="acctSend">${esc(t('sendCode'))}</button></div>`;
+          <button class="btn block" style="margin-top:12px" data-act="acctSend">${esc(t('sendCode'))}</button>${legalLine()}</div>`;
   } else if(!a.bid){
     const list=S.myBiz||[];
     body=`<p class="gsub">${esc(t('signedInAs',a.contact||''))}</p>
@@ -7943,6 +8068,8 @@ function cloudModal(m){
         ${m.url&&!paid?`<div class="qrbox">${qrSvg(m.url)}<p>${esc(t('scanToPay'))}</p></div><p class="plinkurl">${esc(m.url)}</p><div class="stack"><button class="btn wa block" data-act="plinkShare">${svg('chat')}${esc(t('linkShare'))}</button><button class="btn ghost block" data-act="plinkCopy">${esc(t('linkCopy'))}</button>`:'<div class="stack">'}
         <button class="${paid?'btn block':'linkbtn'}" data-act="plinkClose">${esc(paid?t('done'):t('close'))}</button></div>`; }
   }
+  if(m.kind==='custNew') return custNewSheet();
+  if(m.kind==='legalNew') return legalSheet();
   return '';
 }
 
@@ -8292,6 +8419,447 @@ if(T.ha) Object.assign(T.ha, {"gHero": "Paychase cikin minti biyu", "gHeroB": "K
 if(T.fr) Object.assign(T.fr, {"gHero": "Paychase en deux minutes", "gHeroB": "Apprenez ces étapes une fois. Ensuite, Paychase se souvient de qui vous doit et quand.", "gSecBasics": "Les gestes du quotidien", "gSecFind": "Se repérer", "gSecMore": "Être payé plus vite", "gSecSafe": "Protéger vos données", "gShow": "Me montrer", "gFoot": "Revoyez la visite guidée à tout moment dans Réglages → Aide.", "f1t": "À récupérer", "f1b": "Tous ceux qui vous doivent. Cherchez un nom, puis touchez-le pour voir chaque article et ses paiements.", "f4t": "Partager factures et reçus", "f4b": "Ouvrez un client, puis touchez Partager la facture sous un article, ou le bouton de partage d’un paiement.", "f2t": "Notifications", "f2b": "Jours de paiement, virements à vérifier et tout ce qui vous attend aujourd’hui.", "f3t": "Mon argent", "f3b": "Entrées, sorties et argent en main.", "m1t": "Lien de paiement Paystack", "m1b": "En notant un paiement, choisissez Paystack pour envoyer un lien ou un QR code. Il est marqué payé tout seul.", "m2t": "Dépenses", "m2b": "Notez vos dépenses pour que l’argent en main soit juste.", "m3t": "Toutes les ventes", "m3b": "Toutes les ventes, ce qui a été payé et ce qui reste dû.", "s1t": "Sauvegarder", "s1b": "Réglages → Sauvegarde. Faites une copie souvent, ou connectez-vous.", "s2t": "Verrouiller avec un code", "s2b": "Réglages → Code PIN protège vos données.", "s3t": "Rien ne se fait sans vous", "s3b": "Paychase n’écrit jamais seul à un client et n’annonce jamais un paiement sans votre confirmation."});
 if(T.yo) Object.assign(T.yo, {"gHero": "Paychase ní ìṣẹ́jú méjì", "gHeroB": "Kọ́ àwọn ìgbésẹ̀ yìí lẹ́ẹ̀kan. Lẹ́yìn náà, Paychase máa rántí fún ọ.", "gSecBasics": "Àwọn ìgbésẹ̀ ojoojúmọ́", "gSecFind": "Bí o ṣe lè rí nǹkan", "gSecMore": "Gba owó kíákíá", "gSecSafe": "Dáàbò bo àkọsílẹ̀ rẹ", "gShow": "Fi hàn mí", "gFoot": "O lè tún wo ìrìnàjò náà nínú Ètò → Ìrànlọ́wọ́.", "f1t": "Láti gbà padà", "f1b": "Gbogbo ẹni tó jẹ ọ́. Wá orúkọ, kí o fọwọ́ kàn án láti rí ohun tí wọ́n rà àti ìsanwó.", "f4t": "Pín ìwé owó àti rìsíìtì", "f4b": "Ṣí oníbàárà, kí o tẹ Pín ìwé owó.", "f2t": "Ìfitónilétí", "f2b": "Ọjọ́ ìsanwó àti ohun tó nílò rẹ lónìí.", "f3t": "Iṣẹ́ mi", "f3b": "Owó tó wọlé, tó jáde, àti owó lọ́wọ́.", "m1t": "Ọ̀nà ìsanwó Paystack", "m1b": "Yan Paystack láti fi ọ̀nà tàbí QR ránṣẹ́.", "m2t": "Owó tó jáde", "m2b": "Kọ ohun tí o ná sílẹ̀.", "m3t": "Gbogbo ọjà tí a tà", "m3b": "Wo gbogbo ọjà àti ohun tó kù.", "s1t": "Ṣe ẹ̀dà ìpamọ́", "s1b": "Ètò → Ẹ̀dà ìpamọ́.", "s2t": "Tì pẹ̀lú PIN", "s2b": "Ètò → PIN ń dáàbò bo àkọsílẹ̀ rẹ.", "s3t": "Kò sí ohun tó ń ṣẹlẹ̀ láìsí ọ", "s3b": "Paychase kò ní fi ìránṣẹ́ ránṣẹ́ fúnra rẹ̀."});
 if(T.ig) Object.assign(T.ig, {"gHero": "Paychase n’ime nkeji abụọ", "gHeroB": "Mụta usoro ndị a otu ugboro. Mgbe ahụ, Paychase ga-echeta maka gị.", "gSecBasics": "Usoro kwa ụbọchị", "gSecFind": "Otu esi achọta ihe", "gSecMore": "Nweta ego ngwa ngwa", "gSecSafe": "Chekwaa ndekọ gị", "gShow": "Gosi m", "gFoot": "Ị nwere ike ilegharị njem ahụ na Ntọala → Enyemaka.", "f1t": "Ka anata", "f1b": "Onye ọ bụla ji gị. Chọọ aha, wee pịa ya ịhụ ihe ha zụrụ na ụgwọ ha kwụrụ.", "f4t": "Kesaa akwụkwọ ụgwọ na nnata", "f4b": "Mepee onye ahịa, wee pịa Kesaa akwụkwọ ụgwọ.", "f2t": "Ọkwa", "f2b": "Ụbọchị ịkwụ ụgwọ na ihe chọrọ gị taa.", "f3t": "Azụmahịa m", "f3b": "Ego batara, ego pụrụ, na ego dị n’aka.", "m1t": "Njikọ ịkwụ ụgwọ Paystack", "m1b": "Họrọ Paystack iji zipu njikọ ma ọ bụ QR.", "m2t": "Ego pụrụ", "m2b": "Dee ihe ị mefuru.", "m3t": "Ahịa niile", "m3b": "Hụ ahịa niile na ihe fọdụrụ.", "s1t": "Chekwaa ndekọ gị", "s1b": "Ntọala → Ndabere.", "s2t": "Kpọchie na PIN", "s2b": "Ntọala → PIN na-echekwa ndekọ gị.", "s3t": "Ọ dịghị ihe na-eme na-enweghị gị", "s3b": "Paychase anaghị ezipu ozi n’onwe ya."});
+
+
+/* =====================================================================
+   Part 9: Customers (the owner's contact book) and Broadcast.
+   Every customer the owner sells to is kept with their phone/WhatsApp,
+   email, note and an "offers" consent flag. Broadcast prepares one
+   message for a chosen group; the owner sends each one with a tap
+   (WhatsApp or SMS). Paychase never sends anything by itself.
+   ===================================================================== */
+SF.contacts='<path fill-rule="evenodd" d="M6.5 2.5h11A2.5 2.5 0 0 1 20 5v14a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 19V5a2.5 2.5 0 0 1 2.5-2.5ZM12 12.2a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-5 5.6c0 .5.4.9.9.9h8.2c.5 0 .9-.4.9-.9 0-2.4-2.2-4.1-5-4.1s-5 1.7-5 4.1Z"/>';
+SF.bcast='<path d="M18.5 4.2a1 1 0 0 1 1.5.86v13.88a1 1 0 0 1-1.5.86L13 16.5H8.4l.95 3.8a1 1 0 0 1-.97 1.2H6.9a1 1 0 0 1-.96-.73L4.8 16.4A4.5 4.5 0 0 1 6.5 7.5H13Z"/><path d="M21.5 9.6a1 1 0 0 1 1 1v2.8a1 1 0 1 1-2 0v-2.8a1 1 0 0 1 1-1Z"/>';
+I.bcast='<path d="M4 10v4a1 1 0 0 0 1 1h2l6 4V5L7 9H5a1 1 0 0 0-1 1Z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a7.5 7.5 0 0 1 0 11"/>';
+I.mail2='<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>';
+I.edit='<path d="M4 20h4L19 9l-4-4L4 16Z"/><path d="m13.5 6.5 4 4"/>';
+I.plus2='<path d="M12 5v14M5 12h14"/>';
+
+/* ---------- Data helpers ---------- */
+function customers(){ return Object.values(L.P).filter(p=>!p.walkin); }
+function waNum(p){ const d=digits(p.phone||''); if(!d) return ''; return d.startsWith('0') ? (CC_OF[S.meta.currency]||'234')+d.slice(1) : d; }
+const CC_OF={'₦':'234','GH₵':'233','KSh':'254','CFA':'225','$':'1'};
+function consentOf(p){ return (p.info&&p.info.consent)||'unknown'; }      /* yes | no | unknown */
+async function saveCinfo(pid, patch){
+  const p=L.P[pid]; const cur=(p&&p.info)||{};
+  const r={...cur, ...patch, id:'ci_'+pid, t:'cinfo', personId:pid, upd:Date.now(), at:cur.at||Date.now(), day:cur.day||today()};
+  await commit([r]);
+}
+function custStats(p){
+  const ds=p.debts.filter(d=>!d.rev); const last=ds.reduce((a,d)=>Math.max(a,d.at),0);
+  return {bought:ds.reduce((a,d)=>a+d.amount,0), n:ds.length, last};
+}
+
+/* Visits = number of separate purchases. Top customers = most visits, then most spent (needs 2+ visits). */
+function visits(p){ return p.debts.filter(d=>!d.rev).length; }
+function rankList(){ return customers().map(p=>({p, v:visits(p), s:custStats(p).bought})).filter(x=>x.v>=2).sort((a,b)=>(b.v-a.v)||(b.s-a.s)); }
+function topIds(){ return new Set(rankList().slice(0,5).map(x=>x.p.id)); }
+/* ---------- Customers list: iOS Contacts style, A–Z sections ---------- */
+function custMatch(p,q){ return matches(p,q) || ((p.info&&p.info.email||'').toLowerCase().includes(q.toLowerCase())); }
+function custRowsHtml(){
+  const q=(S.cq||'').trim(); const seg=S.cseg||'all';
+  let list=customers().filter(p=>!q||custMatch(p,q));
+  if(seg==='owe') list=list.filter(p=>p.balance>0);
+  if(seg==='nophone') list=list.filter(p=>!p.phone);
+  if(seg==='top'){ const r=rankList().filter(x=>!q||custMatch(x.p,q)).slice(0,20);
+    if(!r.length) return `<p class="cempty">${esc(t('topNone'))}</p>`;
+    return `<p class="gfoot" style="margin-top:4px">${esc(t('topHow'))}</p>${allowed('bcast')?`<div class="sgroup" style="margin-bottom:14px">${setRow({act:'bcReward', icon:'bcast', sf:1, c:'#FF9F0A', label:t('rewardT'), sub:t('rewardSub')})}</div>`:''}<div class="sgroup">${r.map((x,i)=>`<button class="crow3" data-act="custCard" data-id="${x.p.id}"><span class="rank ${i<3?'r'+(i+1):''}">${i+1}</span><span class="avs">${avatar(x.p)}</span><span class="cl3"><b>${esc(personLabel(x.p))}</b><small>${esc(t('visitsN',x.v))} · ${esc(fmt(x.s))}</small></span>${svg('chev','dchev')}</button>`).join('')}</div>`; }
+  list.sort((a,b)=>personLabel(a).localeCompare(personLabel(b)));
+  if(!list.length) return `<p class="cempty">${esc(q?t('noMatch'):t('custNone'))}</p>`;
+  const groups={}; for(const p of list){ const ch=(personLabel(p)[0]||'#').toUpperCase(); const k=/[A-Z]/.test(ch)?ch:'#'; (groups[k]=groups[k]||[]).push(p); }
+  return Object.keys(groups).sort().map(k=>`<p class="ghead cletter">${esc(k)}</p><div class="sgroup">${groups[k].map(p=>`<button class="crow3" data-act="custCard" data-id="${p.id}">
+      <span class="avs">${avatar(p)}</span><span class="cl3"><b>${esc(personLabel(p))}</b><small>${esc(p.phone||t('noPhone'))}${p.info&&p.info.email?' · '+esc(p.info.email):''}</small></span>
+      ${p.balance>0?`<span class="cowe num">${esc(fmt(p.balance))}</span>`:''}${consentOf(p)==='no'?`<span class="cnooff" title="${esc(t('offNo'))}">${svg('bcast')}</span>`:''}${svg('chev','dchev')}</button>`).join('')}</div>`).join('');
+}
+function viewCustomers(){
+  const all=customers(); const withPhone=all.filter(p=>p.phone).length; const seg=S.cseg||'all';
+  const segBtn=(k,l,n)=>`<button class="${seg===k?'on':''}" data-act="custSeg" data-v="${k}">${esc(l)}${n!=null?` <b>${n}</b>`:''}</button>`;
+  return `<section class="page nodock custs">
+    ${navBar({back:'goBack', backLabel:t('home'), title:t('customersT'), hide:true, right:allowed('sale')?`<button class="nb-icon" data-act="custNew" aria-label="${esc(t('custAdd'))}">${svg('plus2')}</button>`:''})}
+    ${largeTitle(t('customersT'))}
+    <p class="csub">${esc(t('custCount',all.length,withPhone))}</p>
+    <label class="osearch">${svg('search')}<span class="sr">${esc(t('custSearch'))}</span><input id="cq" type="search" autocomplete="off" placeholder="${esc(t('custSearch'))}" value="${esc(S.cq||'')}" data-in="cq"></label>
+    <div class="seg2">${segBtn('all',t('fAll'),all.length)}${segBtn('top',t('topL'))}${segBtn('owe',t('custOwe'),all.filter(p=>p.balance>0).length)}${segBtn('nophone',t('custNoPhone'),all.length-withPhone)}</div>
+    <div class="sgroup ctools">
+      ${allowed('bcast')?`<button class="srow2" data-act="goBcast"><span class="sic" style="background:#34C759">${sfIcon('bcast')}</span><span class="sl2">${esc(t('bcastT'))}<small>${esc(t('bcastSub'))}</small></span>${can('bcast')?'':`<span class="sv">${esc(planName('pro'))}</span>`}${svg('chev','dchev')}</button>`:''}
+      ${allowed('sale')?`<button class="srow2" data-act="custNew"><span class="sic" style="background:#007AFF">${svg('addPerson')}</span><span class="sl2">${esc(t('custAdd'))}</span>${svg('chev','dchev')}</button>`:''}
+      ${allowed('sale')&&('contacts' in navigator && 'select' in (navigator.contacts||{}))?`<button class="srow2" data-act="custImport"><span class="sic" style="background:#FF9500">${sfIcon('contacts')}</span><span class="sl2">${esc(t('custImport'))}<small>${esc(t('custImportSub'))}</small></span>${svg('chev','dchev')}</button>`:''}
+      ${allowed('export')?`<button class="srow2" data-act="custExport"><span class="sic" style="background:#8E8E93">${svg('download')}</span><span class="sl2">${esc(t('custExport'))}<small>${esc(t('custExportSub'))}</small></span>${can('export')?'':`<span class="sv">${esc(planName('pro'))}</span>`}${svg('chev','dchev')}</button>`:''}
+    </div>
+    <div id="clist">${custRowsHtml()}</div>
+  </section>`;
+}
+
+/* ---------- One customer: contact card (view, or edit form) ---------- */
+function viewCust(){
+  const p=L.P[S.view.id]; const st=custStats(p); const c=p.info||{}; const ed=S.cedit&&S.cedit.id===p.id?S.cedit:null;
+  const wa=waNum(p);
+  if(ed) return `<section class="page nodock ccard ssec">
+    ${navBar({back:'custEditCancel', backLabel:t('cancel'), title:t('custEdit'), hide:false, right:`<button class="nb-done" data-act="custSave">${esc(t('done_'))}</button>`})}
+    <div class="ccard-top">${avatar(p,true)}</div>
+    <div class="card">
+      <div class="set"><label for="ce-n">${esc(t('nameL'))}</label><input id="ce-n" class="inp" value="${esc(ed.name)}" data-ce="name" maxlength="60" autocomplete="off"></div>
+      <div class="set"><label for="ce-b">${esc(t('bizL'))}</label><input id="ce-b" class="inp" value="${esc(ed.biz)}" data-ce="biz" maxlength="60" autocomplete="off"></div>
+      <div class="set"><label for="ce-p">${esc(t('phoneL'))}</label><input id="ce-p" class="inp" type="tel" inputmode="tel" value="${esc(ed.phone)}" data-ce="phone" maxlength="20"></div>
+      <div class="set"><label for="ce-e">${esc(t('bizEmail'))}</label><input id="ce-e" class="inp" type="email" inputmode="email" value="${esc(ed.email)}" data-ce="email" maxlength="80"></div>
+      <div class="set col"><label for="ce-o">${esc(t('noteL'))}</label><input id="ce-o" class="inp" value="${esc(ed.note)}" data-ce="note" maxlength="120" placeholder="${esc(t('descPh'))}"></div>
+    </div>
+    <p class="gfoot">${esc(t('custEditNote'))}</p>
+  </section>`;
+  const qa=(act,icon,label,attr,off)=>`<button class="cact" data-act="${act}" ${attr} ${off?'disabled':''}>${svg(icon)}<span>${esc(label)}</span></button>`;
+  const cons=consentOf(p);
+  return `<section class="page nodock ccard">
+    ${navBar({back:'goBack', backLabel:t('customersT'), title:personLabel(p), hide:true, right:allowed('sale')?`<button class="nb-done" data-act="custEdit" data-id="${p.id}">${esc(t('edit_'))}</button>`:''})}
+    <div class="ccard-top">${avatar(p,true)}<h1>${esc(personLabel(p))}</h1>${p.biz&&p.name?`<p>${esc(p.biz)}</p>`:''}${topIds().has(p.id)?`<span class="topbadge">★ ${esc(t('topCust'))}</span>`:''}</div>
+    <div class="cacts cacts4">
+      ${qa('custCall','phone',t('callL'),`data-id="${p.id}"`,!p.phone)}
+      ${qa('custWa','chat','WhatsApp',`data-id="${p.id}"`,!wa)}
+      ${qa('custSms','sms','SMS',`data-id="${p.id}"`,!p.phone)}
+      ${qa('custOpen','ledger',t('custPurch'),`data-pid="${p.id}"`,!st.n)}
+    </div>
+    <div class="sgroup cinfo">
+      <div class="srow2 static"><span class="sl2"><small>${esc(t('phoneL'))}</small>${esc(p.phone||'—')}</span></div>
+      ${c.email?`<div class="srow2 static"><span class="sl2"><small>${esc(t('bizEmail'))}</small>${esc(c.email)}</span></div>`:''}
+      ${c.note||p.desc?`<div class="srow2 static"><span class="sl2"><small>${esc(t('noteL'))}</small>${esc(c.note||p.desc)}</span></div>`:''}
+    </div>
+    ${allowed('bcast')&&waNum(p)?`<div class="sgroup" style="margin-top:14px">${setRow({act:'custMsg', data:`data-id="${p.id}"`, icon:'bcast', sf:1, c:'#34C759', label:t('custQuick'), sub:t('custQuickSub')})}</div>`:''}
+    <p class="ghead">${esc(t('custHistory'))}</p>
+    <div class="sgroup">
+      <div class="srow2 static"><span class="sl2">${esc(t('visitsL'))}</span><span class="sv">${(()=>{ const r=rankList().findIndex(x=>x.p.id===p.id); return esc(String(st.n))+(r>=0&&r<10?` · ${esc(t('rankN',r+1))}`:''); })()}</span></div>
+      <div class="srow2 static"><span class="sl2">${esc(t('cBought'))}</span><span class="sv num">${esc(fmt(st.bought))}</span></div>
+      <div class="srow2 static"><span class="sl2">${esc(t('cBalance'))}</span><span class="sv num ${p.balance?'owe':''}">${esc(fmt(p.balance))}</span></div>
+      <div class="srow2 static"><span class="sl2">${esc(t('custLast'))}</span><span class="sv">${st.last?esc(fmtDate(new Date(st.last).toISOString().slice(0,10),true)):'—'}</span></div>
+      <div class="srow2 static"><span class="sl2">${esc(t('custSince'))}</span><span class="sv">${esc(fmtDate(p.day,true))}</span></div>
+    </div>
+    <p class="ghead">${esc(t('offersH'))}</p>
+    <div class="sgroup"><div class="srow2 static col"><span class="sl2">${esc(t('offersQ'))}<small>${esc(t('offersSub'))}</small></span>
+      <div class="seg">${[['yes','offYes'],['unknown','offAsk'],['no','offNo']].map(([k,l])=>`<button class="${cons===k?'on':''}" data-act="custConsent" data-id="${p.id}" data-val="${k}">${esc(t(l))}</button>`).join('')}</div></div></div>
+  </section>`;
+}
+
+/* ---------- Broadcast ---------- */
+const BC_TPL = ['bcT1','bcT5','bcT2','bcT8','bcT6','bcT3','bcT4'];
+function bcAudience(aud){
+  const d30=addDays(today(),-30);
+  let xs=customers().filter(p=>waNum(p) && consentOf(p)!=='no');
+  if(aud==='yes') xs=xs.filter(p=>consentOf(p)==='yes');
+  if(aud==='owe') xs=xs.filter(p=>p.balance>0);
+  if(aud==='paid') xs=xs.filter(p=>p.balance===0 && p.debts.some(d=>!d.rev));
+  if(aud==='recent') xs=xs.filter(p=>p.debts.some(d=>!d.rev && d.day>=d30));
+  if(aud==='top'){ const ids=new Set(rankList().slice(0,10).map(x=>x.p.id)); xs=xs.filter(p=>ids.has(p.id)); }
+  if(aud==='pick'){ const sel=new Set((S.B&&S.B.pick)||[]); xs=customers().filter(p=>waNum(p) && sel.has(p.id)); }
+  return xs.sort((a,b)=>personLabel(a).localeCompare(personLabel(b)));
+}
+function bcText(msg, p){
+  const first=(p.name||'').split(' ')[0];
+  const body=msg.replace(/\{name\}/g, first||'').replace(/^\s*,\s*/,'').trim();
+  return `${body}\n\n— ${S.meta.shopName||'Paychase'}${S.meta.shopPhone?' · '+S.meta.shopPhone:''}\n${t('bcStop')}`;
+}
+function bcPickRows(){ const sel=new Set(S.B.pick||[]); const q=(S.bq||'').trim();
+  const xs=customers().filter(p=>waNum(p) && consentOf(p)!=='no' && (!q||custMatch(p,q))).sort((a,b)=>personLabel(a).localeCompare(personLabel(b)));
+  return xs.map(p=>`<button class="srow2" data-act="bcPickT" data-id="${p.id}"><span class="avs">${avatar(p)}</span><span class="sl2">${esc(personLabel(p))}<small>${esc(p.phone)}</small></span>${sel.has(p.id)?svg('check','bcchk'):'<span class="bcchk"></span>'}</button>`).join('')||`<p class="cempty">${esc(t('noMatch'))}</p>`; }
+function bcRecs(){ return [...S.recs.values()].filter(r=>r.t==='bcast').sort((a,b)=>b.at-a.at); }
+function viewBcast(){
+  const B=S.B=S.B||{aud:'all', ch:'wa', msg:'', step:'compose'};
+  const run=B.runId && S.recs.get(B.runId);
+  if(B.step==='send' && run){
+    const sent=new Set(run.sent||[]); const ids=run.ids.filter(id=>L.P[id]); const done=ids.filter(id=>sent.has(id)).length;
+    const next=ids.find(id=>!sent.has(id));
+    return `<section class="page nodock bcast">
+      ${navBar({back:'bcBack', backLabel:t('bcastT'), title:t('bcSending'), hide:false})}
+      <div class="bcprog"><b class="num">${done} / ${ids.length}</b><span>${esc(t('bcSentOf'))}</span><div class="bar3 blue"><i style="width:${ids.length?Math.round(done/ids.length*100):0}%"></i></div>
+        ${next?`<button class="btn block bcnext" data-act="bcSend" data-id="${next}">${svg(run.ch==='sms'?'sms':'chat')}${esc(t('bcSendTo',personLabel(L.P[next])))}</button>`:`<p class="bcdone">${svg('check')}${esc(t('bcAllDone'))}</p>`}
+        <p class="gfoot" style="margin:10px 0 0">${esc(t('bcHow'))}</p></div>
+      <p class="ghead">${esc(t('bcList'))}</p>
+      <div class="sgroup">${ids.map(id=>{ const p=L.P[id]; const ok=sent.has(id); return `<button class="srow2" data-act="bcSend" data-id="${id}"><span class="avs">${avatar(p)}</span><span class="sl2">${esc(personLabel(p))}<small>${esc(p.phone)}</small></span><span class="sv ${ok?'okc':''}">${ok?esc(t('bcSent')):esc(t('bcSendBtn'))}</span></button>`; }).join('')}</div>
+    </section>`;
+  }
+  const auds=[['all','bcAll'],['yes','bcYes'],['owe','custOwe'],['paid','fPaidUp'],['recent','bcRecent'],['top','bcTop'],['pick','bcPick']];
+  const items=(typeof activeItems==='function'?activeItems():[]).filter(i=>i.price>0);
+  const list=bcAudience(B.aud); const noPhone=customers().filter(p=>!waNum(p)).length; const optedOut=customers().filter(p=>consentOf(p)==='no').length;
+  const hist=bcRecs().slice(0,5);
+  const sample=list[0]||{name:'Ada'};
+  return `<section class="page nodock bcast ssec">
+    ${navBar({back:'goBack', backLabel:t('customersT'), title:t('bcastT'), hide:true})}${largeTitle(t('bcastT'))}
+    <p class="csub">${esc(t('bcIntro'))}</p>
+    <p class="ghead">${esc(t('bcWho'))}</p>
+    <div class="sgroup">${auds.map(([k,l])=>{ const n=bcAudience(k).length; return `<button class="srow2" data-act="bcAud" data-v="${k}"><span class="sl2">${esc(t(l))}</span><span class="sv">${n}</span>${B.aud===k?svg('check','bcchk'):'<span class="bcchk"></span>'}</button>`; }).join('')}</div>
+    ${B.aud==='pick'?`<label class="osearch" style="margin-top:12px">${svg('search')}<input type="search" placeholder="${esc(t('custSearch'))}" value="${esc(S.bq||'')}" data-in="bq" autocomplete="off"></label><div class="sgroup" id="bcpick">${bcPickRows()}</div>`:''}
+    <p class="gfoot">${esc(t('bcSkip',noPhone,optedOut))}</p>
+    <p class="ghead">${esc(t('bcMsg'))}</p>
+    <div class="card bcmsg">
+      <div class="bctpl">${BC_TPL.map(k=>`<button data-act="bcTpl" data-k="${k}">${esc(t(k+'n'))}</button>`).join('')}</div>
+      <textarea id="bcm" class="inp" rows="5" maxlength="700" placeholder="${esc(t('bcPh'))}" data-in="bcm">${esc(B.msg)}</textarea>
+      <p class="hint" style="margin:6px 0 10px">${esc(t('bcNameTip'))}</p>
+      ${items.length?`<button class="cline cbtn bcadd" data-act="bcItems">${svg('goods')}${esc(t('bcAddItems'))}</button>`:''}
+    </div>
+    ${B.itemsOpen&&items.length?`<p class="ghead">${esc(t('bcPickItems'))}</p><div class="sgroup">${items.map(i=>`<button class="srow2" data-act="bcItem" data-id="${i.id}"><span class="sl2">${esc(i.name)}</span><span class="sv num">${esc(fmt(i.price))}</span>${svg(B.msg.includes(i.name)?'check':'plus2','bcchk')}</button>`).join('')}</div>`:''}
+    <p class="ghead">${esc(t('bcPreview'))}</p>
+    <div class="bcprev"><div class="bubble" id="bcpv">${esc(bcText(B.msg||t('bcPh'), sample)).replace(/\n/g,'<br>')}</div></div>
+    <p class="ghead">${esc(t('bcVia'))}</p>
+    <div class="card"><div class="set col"><div class="seg"><button class="${B.ch==='wa'?'on':''}" data-act="bcCh" data-v="wa">${svg('chat')}WhatsApp</button><button class="${B.ch==='sms'?'on':''}" data-act="bcCh" data-v="sms">${svg('sms')}SMS</button></div></div></div>
+    <div class="bcgo"><button class="btn block" data-act="bcStart" ${list.length&&B.msg.trim()?'':'disabled'}>${sfIcon('bcast')}${esc(t('bcStart',list.length))}</button>
+      <p class="gfoot" style="margin:8px 4px 0">${esc(t('bcRule'))}</p></div>
+    ${hist.length?`<p class="ghead">${esc(t('bcHist'))}</p><div class="sgroup">${hist.map(r=>`<button class="srow2" data-act="bcResume" data-id="${r.id}"><span class="sl2">${esc((r.msg||'').slice(0,48))}${(r.msg||'').length>48?'…':''}<small>${esc(fmtDate(r.day,true))} · ${esc(r.ch==='sms'?'SMS':'WhatsApp')}</small></span><span class="sv">${(r.sent||[]).length}/${r.ids.length}</span>${svg('chev','dchev')}</button>`).join('')}</div>`:''}
+  </section>`;
+}
+
+/* ---------- Actions ---------- */
+Object.assign(A, {
+  custSeg:(d)=>{ S.cseg=d.v; render(); },
+  custCard:(d)=>{ buzz(6); S.cedit=null; go({v:'cust', id:d.id}); },
+  custNew:()=>{ if(!allowed('sale')) return; S.cedit={id:null, name:'', biz:'', phone:'', email:'', note:''}; S.modal={kind:'custNew'}; render(); setTimeout(()=>{ const i=document.getElementById('cn-n'); if(i) i.focus(); },60); },
+  custEdit:(d)=>{ const p=L.P[d.id]; const c=p.info||{}; S.cedit={id:p.id, name:p.name||'', biz:p.biz||'', phone:p.phone||'', email:c.email||'', note:c.note||p.desc||''}; render(); },
+  custEditCancel:()=>{ S.cedit=null; render(); },
+  custSave:async()=>{ const e=S.cedit; if(!e) return; const p=L.P[e.id]; const recs=[];
+    if(digits(e.phone)!==digits(p.phone||'') && digits(e.phone)) recs.push({id:uid('ph'),t:'phone',personId:p.id,number:e.phone.trim(),at:Date.now(),day:today()});
+    if(recs.length) await commit(recs);
+    await saveCinfo(p.id, {name:e.name.trim()||p.name, biz:e.biz.trim(), email:e.email.trim(), note:e.note.trim()});
+    S.cedit=null; toast(t('saved')); render(); },
+  custCreate:async()=>{ const e=S.cedit; if(!e) return; const name=e.name.trim(), ph=e.phone.trim();
+    if(!name && !digits(ph)){ toast(t('custNeed')); return; }
+    const dup=digits(ph) && customers().find(p=>digits(p.phone||'').slice(-10)===digits(ph).slice(-10));
+    if(dup){ toast(t('custDup',personLabel(dup))); S.modal=null; S.cedit=null; go({v:'cust', id:dup.id}); return; }
+    const at=Date.now(), day=today(), pid=uid('per'); const recs=[{id:pid,t:'person',name,biz:e.biz.trim(),desc:'',photoId:null,at,day}];
+    if(digits(ph)) recs.push({id:uid('ph'),t:'phone',personId:pid,number:ph,at:at+1,day});
+    await commit(recs);
+    if(e.email.trim()||e.note.trim()) await saveCinfo(pid,{email:e.email.trim(), note:e.note.trim()});
+    S.modal=null; S.cedit=null; toast(t('custAdded')); go({v:'cust', id:pid}); },
+  custImport:async()=>{ try{
+      const cs=await navigator.contacts.select(['name','tel','email'],{multiple:true}); if(!cs||!cs.length) return;
+      const have=new Set(customers().map(p=>digits(p.phone||'').slice(-10)).filter(Boolean));
+      const recs=[]; let n=0, skip=0; const at=Date.now(), day=today();
+      for(const c of cs){ const ph=(c.tel||[])[0]||''; const k=digits(ph).slice(-10); const name=((c.name||[])[0]||'').trim();
+        if(!k && !name){ skip++; continue; } if(k && have.has(k)){ skip++; continue; } if(k) have.add(k);
+        const pid=uid('per'); recs.push({id:pid,t:'person',name,biz:'',desc:'',photoId:null,at:at+n*3,day});
+        if(k) recs.push({id:uid('ph'),t:'phone',personId:pid,number:ph,at:at+n*3+1,day});
+        const em=((c.email||[])[0]||'').trim(); if(em) recs.push({id:'ci_'+pid,t:'cinfo',personId:pid,email:em,upd:at,at:at+n*3+2,day});
+        n++; }
+      if(recs.length) await commit(recs);
+      toast(t('custImported',n,skip)); render();
+    }catch(e){ console.error(e); } },
+  custExport:()=>{ if(!gate('export')) return;
+    const q=v=>`"${String(v==null?'':v).replace(/"/g,'""')}"`;
+    const rows=[['Name','Business','Phone','WhatsApp','Email','Note','Offers','Bought','Balance','Customer since'].map(q).join(',')];
+    for(const p of customers().sort((a,b)=>personLabel(a).localeCompare(personLabel(b)))){ const st=custStats(p); const c=p.info||{};
+      rows.push([p.name,p.biz,p.phone,waNum(p)?'+'+waNum(p):'',c.email,c.note||p.desc,consentOf(p),(st.bought/100).toFixed(2),(p.balance/100).toFixed(2),p.day].map(q).join(',')); }
+    const blob=new Blob(['﻿'+rows.join('\n')],{type:'text/csv'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`customers-${today()}.csv`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); },
+  custConsent:async(d)=>{ buzz(6); await saveCinfo(d.id,{consent:d.val, consentAt:Date.now()}); render(); },
+  custCall:(d)=>{ const p=L.P[d.id]; if(p&&p.phone) location.href='tel:'+p.phone.replace(/\s/g,''); },
+  custWa:(d)=>{ const p=L.P[d.id]; const n=waNum(p); if(n) window.open('https://wa.me/'+n,'_blank'); },
+  custSms:(d)=>{ const p=L.P[d.id]; if(p&&p.phone) location.href='sms:'+p.phone.replace(/\s/g,''); },
+  goBcast:()=>{ if(!allowed('bcast')) return; if(!gate('bcast')) return; S.B=S.B&&S.B.step==='compose'?S.B:{aud:'all', ch:'wa', msg:(S.B&&S.B.msg)||'', step:'compose'}; go({v:'bcast'}); },
+  bcAud:(d)=>{ S.B.aud=d.v; render(); },
+  bcReward:()=>{ if(!allowed('bcast')) return; if(!gate('bcast')) return; S.B={aud:'top', ch:'wa', msg:t('bcT8'), step:'compose'}; go({v:'bcast'}); },
+  bcPickT:(d)=>{ const a=new Set(S.B.pick||[]); a.has(d.id)?a.delete(d.id):a.add(d.id); S.B.pick=[...a]; const y=window.scrollY; render(); window.scrollTo(0,y); },
+  bcItems:()=>{ S.B.itemsOpen=!S.B.itemsOpen; render(); },
+  bcItem:(d)=>{ const i=L.items[d.id]; if(!i) return; const line=`• ${i.name} — ${fmt(i.price)}`; if(!S.B.msg.includes(line)) S.B.msg=(S.B.msg.trim()?S.B.msg.trimEnd()+'\n':'')+line; const y=window.scrollY; render(); window.scrollTo(0,y); },
+  custMsg:(d)=>{ if(!allowed('bcast')) return; if(!gate('bcast')) return; S.B={aud:'pick', pick:[d.id], ch:'wa', msg:'', step:'compose'}; go({v:'bcast'}); },
+  bcCh:(d)=>{ S.B.ch=d.v; render(); },
+  bcTpl:(d)=>{ S.B.msg=t(d.k); render(); },
+  bcStart:async()=>{ const B=S.B; const ids=bcAudience(B.aud).map(p=>p.id); if(!ids.length||!B.msg.trim()) return;
+    const id=uid('bc'); await commit([{id,t:'bcast',msg:B.msg.trim(),aud:B.aud,ch:B.ch,ids,sent:[],upd:Date.now(),at:Date.now(),day:today()}]);
+    B.runId=id; B.step='send'; render(); window.scrollTo(0,0); },
+  bcResume:(d)=>{ const r=S.recs.get(d.id); if(!r) return; S.B={aud:r.aud, ch:r.ch, msg:r.msg, step:'send', runId:r.id}; render(); window.scrollTo(0,0); },
+  bcBack:()=>{ S.B.step='compose'; S.B.runId=null; render(); },
+  bcSend:async(d)=>{ const r=S.recs.get(S.B.runId); const p=L.P[d.id]; if(!r||!p) return;
+    const text=bcText(r.msg, p); const n=waNum(p);
+    const url = r.ch==='sms' ? `sms:${p.phone.replace(/\s/g,'')}?body=${encodeURIComponent(text)}` : `https://wa.me/${n}?text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank');
+    if(!(r.sent||[]).includes(p.id)) await commit([{...r, sent:[...(r.sent||[]), p.id], upd:Date.now()}]);
+    render(); },
+});
+/* Typing: search, broadcast message, new/edit customer fields (no re-render, so the keyboard stays up) */
+document.addEventListener('input', e=>{ const el=e.target;
+  if(el.dataset.in==='cq'){ S.cq=el.value; const l=document.getElementById('clist'); if(l) l.innerHTML=custRowsHtml(); }
+  else if(el.dataset.in==='bcm'){ S.B.msg=el.value; const pv=document.getElementById('bcpv'); const s=bcAudience(S.B.aud)[0]||{name:'Ada'}; if(pv) pv.innerHTML=esc(bcText(el.value||t('bcPh'), s)).replace(/\n/g,'<br>'); const b=document.querySelector('[data-act="bcStart"]'); if(b) b.disabled=!(el.value.trim() && bcAudience(S.B.aud).length); }
+  else if(el.dataset.in==='bq'){ S.bq=el.value; const l=document.getElementById('bcpick'); if(l) l.innerHTML=bcPickRows(); }
+  else if(el.dataset.ce && S.cedit){ S.cedit[el.dataset.ce]=el.value; }
+});
+/* New customer sheet (rendered through the shared modal layer) */
+function custNewSheet(){ const e=S.cedit||{};
+  return `<div class="custnew"><div class="mhead"><button class="linkbtn" data-act="closeModal">${esc(t('cancel'))}</button><b>${esc(t('custAdd'))}</b><button class="linkbtn strong" data-act="custCreate">${esc(t('save'))}</button></div>
+    <div class="card"><div class="set"><label for="cn-n">${esc(t('nameL'))}</label><input id="cn-n" class="inp" value="${esc(e.name||'')}" data-ce="name" maxlength="60" autocomplete="off"></div>
+    <div class="set"><label for="cn-p">${esc(t('phoneL'))}</label><input id="cn-p" class="inp" type="tel" inputmode="tel" value="${esc(e.phone||'')}" data-ce="phone" maxlength="20"></div>
+    <div class="set"><label for="cn-b">${esc(t('bizL'))}</label><input id="cn-b" class="inp" value="${esc(e.biz||'')}" data-ce="biz" maxlength="60"></div>
+    <div class="set"><label for="cn-e">${esc(t('bizEmail'))}</label><input id="cn-e" class="inp" type="email" inputmode="email" value="${esc(e.email||'')}" data-ce="email" maxlength="80"></div>
+    <div class="set col"><label for="cn-o">${esc(t('noteL'))}</label><input id="cn-o" class="inp" value="${esc(e.note||'')}" data-ce="note" maxlength="120" placeholder="${esc(t('descPh'))}"></div></div>
+    <p class="gfoot">${esc(t('custNewNote'))}</p></div>`;
+}
+
+/* ---------- Strings ---------- */
+const CUST_T = {
+  en:{bcTop:'Top customers (best 10)', bcT8n:'Thank-you reward', bcT8:'Hi {name}, you are one of our best customers and we are grateful. As a thank you, enjoy 10% off your next purchase this month. Just show this message.', rewardT:'Reward your top customers', rewardSub:'Send a thank-you offer to your best 10 customers.', wRet:'Returning customer', wRetSub:n=>n===1?'Pick from your 1 saved customer':`Pick from your ${n} saved customers`, wNew:'New customer', wNewSub:'Save their details as you sell', wRetList:'Returning customers', wNoneYet:'No saved customers yet. Choose New customer.', visitsN:n=>n===1?'1 visit':`${n} visits`, lastOn:d=>`last ${d}`, topCust:'Top customer', topL:'Top', topNone:'Customers who buy from you two or more times appear here.', topHow:'Ranked by number of visits, then by how much they spent.', visitsL:'Visits', rankN:n=>`#${n} customer`, newPerson:'New customer', walkIn:'Quick sale — no customer details', walkInSub:'Paid in full now. Nothing is saved about the buyer.', walkInOnlyFull:'A quick sale must be paid in full. To sell on credit, go back and choose a returning or new customer.', bcPick:'Choose people', bcAddItems:'Add products and prices', bcPickItems:'Tap to add to the message', bcT5n:'Product offer', bcT5:'Hi {name}, here is what we have for you today:', bcT6n:'Announcement', bcT6:'Hi {name}, an update from our shop: ', bcT7n:'Price update', custQuick:'Quick message', custQuickSub:'Send news, an offer or prices to this customer.', customersT:'Customers', customersSub:'Everyone you sell to, with their phone numbers, in one place.', custCount:(n,p)=>`${n} customers · ${p} with a phone number`, custSearch:'Search name, phone or email', custOwe:'Owe you', custNoPhone:'No phone', custNone:'No customers yet. Every sale adds one, or add them here.',
+    custAdd:'Add customer', custImport:'Import from phone contacts', custImportSub:'Pick the people who buy from you.', custExport:'Export customers', custExportSub:'A spreadsheet (CSV) of names, numbers and balances.', custImported:(n,s)=>`${n} added${s?` · ${s} already here or empty`:''}`,
+    custEdit:'Edit customer', nameL:'Name', bizL:'Business', phoneL:'Phone', noteL:'Note', done_:'Done', edit_:'Edit', callL:'Call', custPurch:'Purchases', custHistory:'With you', custLast:'Last purchase', custSince:'Customer since', custEditNote:'Changing the phone number keeps the old one in the history.',
+    offersH:'Offers and news', offersQ:'Agreed to get offers from you?', offersSub:'Ask them once. People who say No are never included in a broadcast.', offYes:'Yes', offAsk:'Not asked', offNo:'No',
+    custNeed:'Add a name or a phone number.', custDup:n=>`${n} already has this number`, custAdded:'Customer added', custNewNote:'Saved in your customer book. You can sell to them or send news any time.',
+    bcastT:'Broadcast', bcastSub:'Send one message to many customers on WhatsApp or SMS.', bcIntro:'Write one message, choose who gets it, then send it to each person with one tap. It goes from your own WhatsApp or SMS.', bcWho:'Who gets it',
+    bcAll:'All customers', bcYes:'Only those who said Yes to offers', bcRecent:'Bought in the last 30 days', bcSkip:(a,b)=>`Left out: ${a} without a phone number${b?`, ${b} who said No to offers`:''}.`,
+    bcMsg:'Message', bcPh:'Hi {name}, new stock just arrived at our shop. Come and see!', bcNameTip:'{name} becomes each customer’s first name. Your shop name and a stop line are added for you.', bcPreview:'Preview', bcVia:'Send with',
+    bcStart:n=>`Get ready to send to ${n}`, bcRule:'Paychase never sends on its own. You press send for every person.', bcHist:'Recent broadcasts', bcSending:'Sending', bcSentOf:'sent', bcSendTo:n=>`Send to ${n}`, bcAllDone:'Done. Everyone on the list got your message.', bcHow:'Each tap opens WhatsApp with the message ready. Press send there, then come back for the next person.', bcList:'People on this list', bcSent:'Sent', bcSendBtn:'Send',
+    bcStop:'Reply STOP if you don’t want these messages.', bcT1n:'New stock', bcT1:'Hi {name}, new stock just arrived. Come and see before it finishes!', bcT2n:'Discount', bcT2:'Hi {name}, this week only: 10% off for our regular customers. We would love to see you.', bcT3n:'Closed / holiday', bcT3:'Hi {name}, please note our shop will be closed on [day]. We open again on [day]. Thank you.', bcT4n:'Thank you', bcT4:'Hi {name}, thank you for buying from us. We appreciate you!',
+    fBcast:'Broadcast offers to your customers'},
+  pcm:{bcTop:'Top customers (di best 10)', bcT8n:'Thank you gift', bcT8:'Hi {name}, you be one of our best customers and we thank you. As thank you, you get 10% off your next buy dis month. Just show dis message.', rewardT:'Reward your top customers', rewardSub:'Send thank you offer to your best 10 customers.', wRet:'Customer wey don buy before', wRetSub:n=>`Pick from your ${n} customers`, wNew:'New customer', wNewSub:'Save dem details as you dey sell', wRetList:'Customers wey don buy before', wNoneYet:'No customer yet. Choose New customer.', visitsN:n=>n===1?'1 time':`${n} times`, lastOn:d=>`last ${d}`, topCust:'Top customer', topL:'Top', topNone:'Customers wey buy pass one time go show here.', topHow:'We rank dem by how many times dem buy, then how much dem spend.', visitsL:'Times dem buy', rankN:n=>`Number ${n} customer`, newPerson:'New customer', walkIn:'Quick sale — no customer details', walkInSub:'Dem pay all now. We no go save anything about dem.', walkInOnlyFull:'Quick sale must pay all. If na credit, go back choose customer.', bcPick:'Choose people', bcAddItems:'Add tins and price', bcPickItems:'Touch to add am', bcT5n:'Offer', bcT5:'Hi {name}, see wetin we get for you today:', bcT6n:'Announcement', bcT6:'Hi {name}, news from our shop: ', custQuick:'Quick message', custQuickSub:'Send news, offer or price to dis customer.', customersT:'Customers', customersSub:'Everybody wey dey buy from you, with dem number, for one place.', custCount:(n,p)=>`${n} customers · ${p} get number`, custSearch:'Find name, number or email', custOwe:'Dey owe you', custNoPhone:'No number', custNone:'No customer yet. Every sale go add one, or add dem here.',
+    custAdd:'Add customer', custImport:'Bring from phone contacts', custImportSub:'Pick di people wey dey buy from you.', custExport:'Export customers', custExportSub:'Spreadsheet (CSV) of names, numbers and balance.', custImported:(n,s)=>`${n} don enter${s?` · ${s} don dey before or empty`:''}`,
+    custEdit:'Edit customer', nameL:'Name', bizL:'Business', phoneL:'Number', noteL:'Note', done_:'Done', edit_:'Edit', callL:'Call', custPurch:'Wetin dem buy', custHistory:'With you', custLast:'Last time dem buy', custSince:'Customer since', custEditNote:'If you change di number, di old one go still dey for history.',
+    offersH:'Offers and news', offersQ:'Dem agree make you dey send dem offers?', offersSub:'Ask dem once. Who talk No no go ever dey for broadcast.', offYes:'Yes', offAsk:'I never ask', offNo:'No',
+    custNeed:'Put name or number.', custDup:n=>`${n} don get dis number`, custAdded:'Customer don enter', custNewNote:'E don save for your customer book.',
+    bcastT:'Broadcast', bcastSub:'Send one message to plenty customers for WhatsApp or SMS.', bcIntro:'Write one message, choose who go get am, then send am to each person with one touch. E go from your own WhatsApp or SMS.', bcWho:'Who go get am',
+    bcAll:'All customers', bcYes:'Only who talk Yes to offers', bcRecent:'Buy for last 30 days', bcSkip:(a,b)=>`Dem no dey: ${a} wey no get number${b?`, ${b} wey talk No`:''}.`,
+    bcMsg:'Message', bcPh:'Hi {name}, new market don land for our shop. Come see am!', bcNameTip:'{name} go turn each customer first name. Shop name and stop line go join by itself.', bcPreview:'How e go look', bcVia:'Send with',
+    bcStart:n=>`Ready to send to ${n}`, bcRule:'Paychase no dey send by itself. You go press send for each person.', bcHist:'Broadcast wey you send before', bcSending:'Dey send', bcSentOf:'don send', bcSendTo:n=>`Send to ${n}`, bcAllDone:'E don finish. Everybody don get your message.', bcHow:'Each touch go open WhatsApp with di message ready. Press send there, then come back for di next person.', bcList:'People for dis list', bcSent:'Don send', bcSendBtn:'Send',
+    bcStop:'Reply STOP if you no want dis kind message.', bcT1n:'New market', bcT1:'Hi {name}, new market don land. Come see am before e finish!', bcT2n:'Discount', bcT2:'Hi {name}, dis week only: 10% off for our regular customers.', bcT3n:'We close', bcT3:'Hi {name}, our shop go close on [day]. We go open again on [day]. Thank you.', bcT4n:'Thank you', bcT4:'Hi {name}, thank you say you buy from us!'},
+  fr:{bcTop:'Meilleurs clients (top 10)', bcT8n:'Merci fidélité', bcT8:'Bonjour {name}, vous faites partie de nos meilleurs clients. Pour vous remercier : 10 % de remise sur votre prochain achat ce mois-ci. Montrez simplement ce message.', rewardT:'Récompenser vos meilleurs clients', rewardSub:'Envoyez une offre de remerciement à vos 10 meilleurs clients.', wRet:'Client habituel', wRetSub:n=>`Choisir parmi vos ${n} clients`, wNew:'Nouveau client', wNewSub:'Ses coordonnées sont enregistrées pendant la vente', wRetList:'Clients habituels', wNoneYet:'Aucun client enregistré. Choisissez Nouveau client.', visitsN:n=>n===1?'1 visite':`${n} visites`, lastOn:d=>`dernière ${d}`, topCust:'Meilleur client', topL:'Top', topNone:'Les clients qui achètent au moins deux fois apparaissent ici.', topHow:'Classés par nombre de visites, puis par montant dépensé.', visitsL:'Visites', rankN:n=>`Client n° ${n}`, newPerson:'Nouveau client', walkIn:'Vente rapide — sans client', walkInSub:'Payé en entier. Rien n’est enregistré sur l’acheteur.', walkInOnlyFull:'Une vente rapide doit être payée en entier.', bcPick:'Choisir des personnes', bcAddItems:'Ajouter produits et prix', bcPickItems:'Touchez pour ajouter', bcT5n:'Offre produit', bcT5:'Bonjour {name}, voici nos produits du jour :', bcT6n:'Annonce', bcT6:'Bonjour {name}, une nouvelle de la boutique : ', custQuick:'Message rapide', custQuickSub:'Envoyer une nouvelle, une offre ou des prix.', customersT:'Clients', customersSub:'Tous vos clients et leurs numéros, au même endroit.', custCount:(n,p)=>`${n} clients · ${p} avec un numéro`, custSearch:'Chercher un nom, un numéro ou un e-mail', custOwe:'Vous doivent', custNoPhone:'Sans numéro', custNone:'Aucun client. Chaque vente en ajoute un, ou ajoutez-les ici.',
+    custAdd:'Ajouter un client', custImport:'Importer des contacts', custImportSub:'Choisissez les personnes qui achètent chez vous.', custExport:'Exporter les clients', custExportSub:'Un tableau (CSV) des noms, numéros et soldes.', custImported:(n,s)=>`${n} ajoutés${s?` · ${s} déjà présents ou vides`:''}`,
+    custEdit:'Modifier le client', nameL:'Nom', bizL:'Entreprise', phoneL:'Téléphone', noteL:'Note', done_:'OK', edit_:'Modifier', callL:'Appeler', custPurch:'Achats', custHistory:'Avec vous', custLast:'Dernier achat', custSince:'Client depuis', custEditNote:'L’ancien numéro reste dans l’historique.',
+    offersH:'Offres et nouvelles', offersQ:'Accepte de recevoir vos offres ?', offersSub:'Demandez une fois. Ceux qui disent Non ne sont jamais inclus.', offYes:'Oui', offAsk:'Pas demandé', offNo:'Non',
+    custNeed:'Ajoutez un nom ou un numéro.', custDup:n=>`${n} a déjà ce numéro`, custAdded:'Client ajouté', custNewNote:'Enregistré dans votre carnet de clients.',
+    bcastT:'Diffusion', bcastSub:'Un message à plusieurs clients, par WhatsApp ou SMS.', bcIntro:'Écrivez un message, choisissez qui le reçoit, puis envoyez-le à chacun d’un geste, depuis votre WhatsApp ou vos SMS.', bcWho:'Destinataires',
+    bcAll:'Tous les clients', bcYes:'Seulement ceux qui ont dit Oui', bcRecent:'Achat ces 30 derniers jours', bcSkip:(a,b)=>`Exclus : ${a} sans numéro${b?`, ${b} qui ont dit Non`:''}.`,
+    bcMsg:'Message', bcPh:'Bonjour {name}, du nouveau stock vient d’arriver. Passez voir !', bcNameTip:'{name} devient le prénom de chaque client. Le nom de la boutique et une ligne STOP sont ajoutés.', bcPreview:'Aperçu', bcVia:'Envoyer par',
+    bcStart:n=>`Préparer l’envoi à ${n}`, bcRule:'Paychase n’envoie jamais seul. Vous appuyez sur envoyer pour chaque personne.', bcHist:'Diffusions récentes', bcSending:'Envoi', bcSentOf:'envoyés', bcSendTo:n=>`Envoyer à ${n}`, bcAllDone:'Terminé. Tout le monde a reçu votre message.', bcHow:'Chaque geste ouvre WhatsApp avec le message prêt. Envoyez-le, puis revenez pour la personne suivante.', bcList:'Personnes de la liste', bcSent:'Envoyé', bcSendBtn:'Envoyer',
+    bcStop:'Répondez STOP pour ne plus recevoir ces messages.', bcT1n:'Nouveau stock', bcT1:'Bonjour {name}, du nouveau stock est arrivé. Venez avant qu’il ne parte !', bcT2n:'Promotion', bcT2:'Bonjour {name}, cette semaine seulement : 10 % de remise pour nos fidèles clients.', bcT3n:'Fermeture', bcT3:'Bonjour {name}, la boutique sera fermée le [jour]. Réouverture le [jour]. Merci.', bcT4n:'Merci', bcT4:'Bonjour {name}, merci pour votre achat !'},
+  ha:{bcTop:'Manyan abokan ciniki (10)', rewardT:'Saka wa manyan abokan ciniki', wRet:'Tsohon abokin ciniki', wNew:'Sabon abokin ciniki', wRetList:'Tsofaffin abokan ciniki', visitsN:n=>`Ziyara ${n}`, topCust:'Babban abokin ciniki', topL:'Mafi', visitsL:'Ziyara', newPerson:'Sabon abokin ciniki', walkIn:'Saurin siyarwa — babu suna', bcPick:'Zaɓi mutane', bcAddItems:'Ƙara kaya da farashi', custQuick:'Saƙo da sauri', customersT:'Abokan ciniki', customersSub:'Duk masu saye da lambobinsu a wuri ɗaya.', custCount:(n,p)=>`${n} abokan ciniki · ${p} da lamba`, custSearch:'Nemi suna, lamba ko imel', custOwe:'Suna binka', custNoPhone:'Babu lamba', custAdd:'Ƙara abokin ciniki', custImport:'Shigo daga lambobin waya', custExport:'Fitar da abokan ciniki',
+    custEdit:'Gyara', nameL:'Suna', bizL:'Kasuwanci', phoneL:'Lamba', noteL:'Bayani', done_:'An gama', edit_:'Gyara', callL:'Kira', custPurch:'Sayayya', offersH:'Tayi da labarai', offersQ:'Ya yarda ya karɓi tayinka?', offYes:'Eh', offAsk:'Ban tambaya ba', offNo:"A'a",
+    bcastT:'Aika wa da yawa', bcastSub:'Aika saƙo ɗaya ga abokan ciniki da yawa.', bcWho:'Wa zai karɓa', bcAll:'Duk abokan ciniki', bcMsg:'Saƙo', bcVia:'Aika ta', bcStart:n=>`Shirya aika wa ${n}`, bcRule:'Paychase ba ya aika da kansa.', bcSendTo:n=>`Aika wa ${n}`, bcSent:'An aika', bcSendBtn:'Aika', bcStop:'Amsa STOP idan ba ka son waɗannan saƙonni.'},
+  yo:{bcTop:'Àwọn oníbàárà tó ga jù (10)', rewardT:'San èrè fún àwọn oníbàárà tó ga jù', wRet:'Oníbàárà tó ti rà rí', wNew:'Oníbàárà tuntun', wRetList:'Àwọn oníbàárà tó ti rà rí', visitsN:n=>`Ìgbà ${n}`, topCust:'Oníbàárà tó ga jù', topL:'Àwọn tó ga jù', visitsL:'Ìgbà tí wọ́n rà', newPerson:'Oníbàárà tuntun', walkIn:'Títà kíákíá — kò sí orúkọ', bcPick:'Yan àwọn ènìyàn', bcAddItems:'Fi ọjà àti iye kún un', custQuick:'Ọ̀rọ̀ kíákíá', customersT:'Àwọn oníbàárà', customersSub:'Gbogbo ẹni tó ń rà lọ́wọ́ rẹ àti nọ́mbà wọn.', custCount:(n,p)=>`Oníbàárà ${n} · ${p} ní nọ́mbà`, custSearch:'Wá orúkọ, nọ́mbà tàbí ímeèlì', custOwe:'Wọ́n jẹ ọ́', custNoPhone:'Kò sí nọ́mbà', custAdd:'Fi oníbàárà kún', custImport:'Mú wá láti inú fóònù', custExport:'Gbé àwọn oníbàárà jáde',
+    custEdit:'Ṣàtúnṣe', nameL:'Orúkọ', bizL:'Iṣẹ́', phoneL:'Nọ́mbà', noteL:'Àkíyèsí', done_:'Ó parí', edit_:'Ṣàtúnṣe', callL:'Pè', custPurch:'Ohun tí wọ́n rà', offersH:'Ìpolówó àti ìròyìn', offersQ:'Ṣé wọ́n gbà láti máa gba ìpolówó?', offYes:'Bẹ́ẹ̀ni', offAsk:'N kò tíì béèrè', offNo:'Rárá',
+    bcastT:'Ìfiránṣẹ́ sí ọ̀pọ̀', bcastSub:'Fi ọ̀rọ̀ kan ránṣẹ́ sí ọ̀pọ̀ oníbàárà.', bcWho:'Ta ni yóò gbà á', bcAll:'Gbogbo oníbàárà', bcMsg:'Ọ̀rọ̀', bcVia:'Fi ránṣẹ́ pẹ̀lú', bcStart:n=>`Múra láti fi ránṣẹ́ sí ${n}`, bcRule:'Paychase kò ní fi ránṣẹ́ fúnra rẹ̀.', bcSendTo:n=>`Fi ránṣẹ́ sí ${n}`, bcSent:'Ó ti lọ', bcSendBtn:'Fi ránṣẹ́', bcStop:'Dáhùn STOP tí o kò bá fẹ́ àwọn ọ̀rọ̀ wọ̀nyí mọ́.'},
+  ig:{bcTop:'Ndị ahịa kacha mma (10)', rewardT:'Kwụọ ndị ahịa kacha mma ụgwọ ọrụ', wRet:'Onye ahịa na-alọghachi', wNew:'Onye ahịa ọhụrụ', wRetList:'Ndị ahịa na-alọghachi', visitsN:n=>`Ugboro ${n}`, topCust:'Onye ahịa kacha mma', topL:'Ndị kacha', visitsL:'Ugboro ha zụrụ', newPerson:'Onye ahịa ọhụrụ', walkIn:'Ahịa ngwa ngwa — enweghị aha', bcPick:'Họrọ ndị mmadụ', bcAddItems:'Tinye ngwaahịa na ọnụahịa', custQuick:'Ozi ngwa ngwa', customersT:'Ndị ahịa', customersSub:'Onye ọ bụla na-azụ n’aka gị na nọmba ha.', custCount:(n,p)=>`Ndị ahịa ${n} · ${p} nwere nọmba`, custSearch:'Chọọ aha, nọmba ma ọ bụ email', custOwe:'Ha ji gị', custNoPhone:'Enweghị nọmba', custAdd:'Tinye onye ahịa', custImport:'Bubata site na kọntaktị', custExport:'Bupụ ndị ahịa',
+    custEdit:'Dezie', nameL:'Aha', bizL:'Azụmahịa', phoneL:'Nọmba', noteL:'Ndetu', done_:'Emechaala', edit_:'Dezie', callL:'Kpọọ', custPurch:'Ihe ha zụrụ', offersH:'Onyinye na ozi', offersQ:'Ha kwere ịnata onyinye gị?', offYes:'Ee', offAsk:'Ajụbeghị m', offNo:'Mba',
+    bcastT:'Zipu ọtụtụ', bcastSub:'Zipu otu ozi nye ọtụtụ ndị ahịa.', bcWho:'Onye ga-anata ya', bcAll:'Ndị ahịa niile', bcMsg:'Ozi', bcVia:'Zipu site na', bcStart:n=>`Kwadebe iziga ${n}`, bcRule:'Paychase anaghị ezipu n’onwe ya.', bcSendTo:n=>`Zipu ${n}`, bcSent:'Ezipụla', bcSendBtn:'Zipu', bcStop:'Zaa STOP ma ọ bụrụ na ịchọghị ozi ndị a.'},
+};
+for(const k in CUST_T) if(T[k]) Object.assign(T[k], CUST_T[k]);
+for(const k of ['pcm','fr','ha','yo','ig']) if(T[k] && !T[k].fBcast) T[k].fBcast=T.en.fBcast;
+
+
+/* =====================================================================
+   Part 10: Legal — Privacy Policy, Terms of Use, Customer data &
+   messaging policy, Subscriptions & refunds, Data deletion & retention.
+   Written for the Nigeria Data Protection Act 2023 and the NDPC General
+   Application and Implementation Directive (GAID) 2025. English only:
+   legal text is not machine-translated (each screen says so).
+   ===================================================================== */
+const LEGAL = {
+  v:'1.0', eff:'16 December 2026',
+  entity:'GTSEEN Technology Solutions and Systems', short:'GTSEEN',
+  email:'ojihsteven@gmail.com', city:'Abuja, Federal Capital Territory, Nigeria',
+  site:'gtseenxsys.com/paychase',
+};
+const L_ = s => s.replace(/\{E\}/g, LEGAL.entity).replace(/\{S\}/g, LEGAL.short).replace(/\{M\}/g, LEGAL.email).replace(/\{C\}/g, LEGAL.city);
+
+const POLICIES = [
+ {id:'privacy', icon:'lock', c:'#007AFF', title:'Privacy Policy',
+  short:['Your records stay on your phone unless you sign in to a Paychase account.','We never sell your data or your customers’ data, and we never message your customers.','You can see, export, correct or delete your data at any time.'],
+  sections:[
+   {h:'Who we are', p:['Paychase is made and run by {E} ("{S}", "we", "us"), {C}. {S} is the data controller for the personal data of people who use Paychase (the "owner"). For the details owners keep about their own customers, the owner is the data controller and {S} only processes those details on the owner’s instructions (see the Customer Data & Messaging Policy).','Contact for any privacy question or request: {M}.']},
+   {h:'What we collect', p:['• Records you type in: sales, payments, money out, pay days, reminders, notes, photos you attach, and your business profile (shop name, phone, email, address, bank details, logo, signature and stamp).','• Customer details you add: names, phone or WhatsApp numbers, email, notes and whether they agreed to receive offers.','• Account details, only if you sign in: your email or phone number, your business name, the role of each team member and your plan.','• Payment details, only when you use Paystack links or pay for a plan: the amount, reference and status that Paystack sends us. Card and bank details are handled by Paystack and never reach Paychase.','• Basic technical data needed to run the service: app version, error messages and the time of each sync. We do not use advertising trackers or sell analytics.']},
+   {h:'Where your data is kept', p:['Without an account, everything is stored only on your device, in the app’s own storage (IndexedDB). Uninstalling the app or clearing site data deletes it, so make backups.','With an account, your records are also copied to our cloud database (Supabase) so they sync between devices and team members. Those servers are in the United Kingdom (London region). The UK is recognised as having adequate data protection; we also rely on the provider’s contractual safeguards, as allowed by sections 41–43 of the Nigeria Data Protection Act 2023 (NDPA).','Voice clips that read the app aloud are stored publicly because they contain no personal data.']},
+   {h:'Why we use it (lawful basis)', p:['• To provide the app you asked for (contract): keeping your records, working out balances, receipts, reminders and sync.','• To take payments and run subscriptions (contract and legal obligation).','• To keep the service safe and fix problems (legitimate interest).','• To tell you about important changes to the app or these policies (legitimate interest). Marketing from us to you only with your consent, and you can stop it at any time.']},
+   {h:'Who we share it with', p:['We share only what each service needs to work:','• Supabase (database, sign-in and storage) — only when you have an account.','• Paystack (payments) — when you send a payment link or buy a plan.','• Email or SMS providers used to send your sign-in code.','• WhatsApp or your phone’s SMS app — only when you press send on a reminder or broadcast; the message goes from your own account.','We do not sell or rent personal data. We disclose data to authorities only when the law requires it.']},
+   {h:'How long we keep it', p:['On your device: until you delete it. In the cloud: while your account is active. After you ask us to delete your account we erase it within 30 days, except records we must keep by law (such as payment and tax records for up to 6 years). Backups are overwritten within 90 days. Full details are in the Data Deletion & Retention policy.']},
+   {h:'Your rights', p:['Under the NDPA you can: know what data we hold about you; get a copy; correct it; ask us to delete it; restrict or object to how we use it; withdraw consent; and move your data to another service (Settings → Backup gives you a full copy you can keep).','Send requests to {M}. We reply within 30 days and may ask you to confirm who you are. If you are not satisfied, you can complain to the Nigeria Data Protection Commission (ndpc.gov.ng).']},
+   {h:'Security', p:['Data in the cloud is encrypted in transit (HTTPS) and at rest, and each business can only read its own records (row-level security). You can lock the app with a PIN. If a breach is likely to put your rights at risk we will notify the Nigeria Data Protection Commission within 72 hours, as section 40 of the NDPA requires, and tell you without undue delay where the risk is high.']},
+   {h:'Children', p:['Paychase is for business owners and is not meant for anyone under 18. We do not knowingly collect data from children.']},
+   {h:'Storage on your device', p:['Paychase does not use advertising cookies. It uses your browser’s storage only to keep your records and settings, to work offline, and to keep you signed in.']},
+   {h:'Changes', p:['When we change this policy we update the date above and show a notice in the app before the change applies to you.']},
+  ]},
+ {id:'terms', icon:'doc', c:'#5856D6', title:'Terms of Use',
+  short:['Paychase is a record-keeping tool for small businesses, not a bank, lender or payment service.','You are responsible for the records you keep and the messages you send.','Free features stay free; paid plans renew monthly until you cancel.'],
+  sections:[
+   {h:'Agreement', p:['These terms are between you and {E}, {C}. By using Paychase you agree to them and to the Privacy Policy. If you use Paychase for a business, you confirm you may accept these terms for it. You must be 18 or older.']},
+   {h:'What Paychase is — and is not', p:['Paychase helps you record sales on credit, payments and spending, see who owes you, issue receipts and send reminders. It is not accounting, tax, legal or financial advice; it is not a loan app, a bank or a payment service. Payments made through Paystack links are processed by Paystack under its own terms.','VAT and other tax figures are aids only. Check them with a qualified adviser.']},
+   {h:'Your records', p:['You own the records you create. You are responsible for their accuracy and for keeping backups. Paychase never marks money as received unless you confirm it or Paystack confirms a payment made through a Paychase link.']},
+   {h:'Your account and team', p:['Keep your sign-in codes and PIN private. You are responsible for what happens under your account, including the actions of team members you invite. You can remove a team member at any time.']},
+   {h:'Acceptable use', p:['You must not use Paychase to: harass, threaten or shame anyone; send spam or messages to people who asked you to stop; record false debts; commit fraud; collect data you have no right to; break any law; or try to break, copy or overload the service. See the Customer Data & Messaging Policy.']},
+   {h:'Plans and payments', p:['Some features need a Pro or Business plan. Prices are shown in the app before you pay. See the Subscriptions, Payments & Refunds policy.']},
+   {h:'Availability', p:['We work hard to keep Paychase running but cannot promise it will always be available or error-free. The app keeps working offline; sync resumes when you are back online. We may change or stop features, and will give notice of important changes.']},
+   {h:'Liability', p:['To the extent the law allows, {S} is not liable for indirect or consequential losses, lost profits, or losses caused by records you entered, messages you sent, or third-party services (such as WhatsApp, SMS networks or Paystack). Our total liability for any claim is limited to the amount you paid us in the 12 months before the claim. Nothing in these terms limits liability that cannot be limited by law.']},
+   {h:'Ending', p:['You can stop using Paychase at any time and ask us to delete your account. We may suspend accounts that break these terms, after notice where reasonable.']},
+   {h:'Intellectual property', p:['Paychase, its name, logo and software belong to {E}. You may not copy or resell the app.']},
+   {h:'Law and disputes', p:['These terms are governed by the laws of the Federal Republic of Nigeria. We will first try to settle any dispute by talking ({M}); if that fails, the courts of the Federal Capital Territory, Abuja have jurisdiction.']},
+   {h:'Changes', p:['We may update these terms. The date above shows the latest version; important changes are announced in the app.']},
+  ]},
+ {id:'messaging', icon:'bcast', c:'#34C759', title:'Customer Data & Messaging Policy',
+  short:['Your customers’ details belong to your business; you must look after them.','Only send offers to customers who have not said No. Stop at once when someone replies STOP.','Paychase never sends a message by itself. Every message goes from your own WhatsApp or SMS.'],
+  sections:[
+   {h:'Your role', p:['When you save customers in Paychase you are the data controller for their details. {S} processes them only to provide the app to you and never uses them for its own purposes, never sells them and never contacts your customers.']},
+   {h:'Collecting customer details', p:['Only save details your customers gave you for your business. Tell them you keep a record of what they owe and their contact number. Keep the details correct and remove customers who ask you to.']},
+   {h:'Reminders about money owed', p:['Reminders must be polite and true. Never threaten, shame, insult or contact a customer’s family, employer or friends about a debt. Do not send reminders at unreasonable hours.']},
+   {h:'Broadcasts and offers', p:['Marketing messages (offers, new stock, price updates) need your customer’s permission under the Nigeria Data Protection Act 2023. Ask them, and record the answer on their card (Offers: Yes / No). Customers marked No are always left out of broadcasts.','Every broadcast ends with “Reply STOP if you don’t want these messages.” When someone replies STOP, mark them No straight away.','Follow WhatsApp’s Business and Commerce policies and your network’s SMS rules. Too many unwanted messages can get your WhatsApp number blocked.']},
+   {h:'Sharing and exporting', p:['If you export your customer list, keep the file safe and do not share or sell it.']},
+   {h:'Breaches', p:['If you lose a phone that holds customer records, change your PIN, sign out of the account from another device if you can, and tell us at {M}.']},
+  ]},
+ {id:'billing', icon:'bank', c:'#FF9500', title:'Subscriptions, Payments & Refunds',
+  short:['The Free plan stays free. Pro and Business are monthly subscriptions paid through Paystack.','A one-time 30-day free trial is available; you are not charged unless you subscribe.','Cancel any time; you keep paid features until the end of the month you paid for.'],
+  sections:[
+   {h:'Plans and prices', p:['Prices are shown in naira in the app (Settings → Your plan) before you pay and include any applicable taxes shown at checkout. We give at least 30 days’ notice before a price change applies to you.']},
+   {h:'Payment', p:['Payments are processed by Paystack. Your card or bank details go directly to Paystack; Paychase never sees or stores them. Subscriptions renew automatically each month until cancelled.']},
+   {h:'Cancelling', p:['You can cancel at any time from Settings → Your plan, or by writing to {M}. Paid features stay on until the end of the period you paid for; then your account returns to the Free plan. Records you made are never deleted when a plan ends.']},
+   {h:'Refunds', p:['If you were charged in error, charged twice, or could not use a paid feature because of a fault on our side, write to {M} within 14 days and we will refund you. Other monthly payments are not refundable once the month has started, except where the law requires.']},
+   {h:'Customer payments through Paystack links', p:['When your customer pays you through a Paychase payment link, the payment is between you and your customer and is processed by Paystack under its terms. Refunds of those payments are your responsibility.']},
+  ]},
+ {id:'deletion', icon:'download', c:'#30B0C7', title:'Data Deletion & Retention',
+  short:['Export a full copy of your data any time from Settings → Backup.','Without an account, deleting the app’s data from your phone removes everything.','With an account, ask us to delete it and we erase it within 30 days.'],
+  sections:[
+   {h:'Get a copy of your data', p:['Settings → Backup → Save a backup gives you one file with all your records and photos. Customers can also be exported as a spreadsheet (Customers → Export).']},
+   {h:'Delete data on this phone', p:['Remove the app, or clear the site data for Paychase in your browser settings. This cannot be undone, so save a backup first.']},
+   {h:'Delete your Paychase account', p:['Write to {M} from the email or phone number you sign in with, saying “Delete my Paychase account”. We confirm it is you, then erase your account and the business records stored in the cloud within 30 days. If you are a team member, the business owner keeps the records you made for their business.']},
+   {h:'What we keep, and for how long', p:['• Payment and subscription records: up to 6 years, for tax and accounting law.','• Security logs: up to 12 months.','• Backups: overwritten within 90 days.','Everything else is deleted when you delete it or close your account.']},
+   {h:'Your customers’ requests', p:['If one of your customers asks you to delete their details, open their card, remove what you do not need to keep, and mark Offers as No. Records of money they still owe you may be kept until the debt is settled.']},
+  ]},
+];
+
+/* ---------- Views ---------- */
+function viewLegal(){
+  const id=S.view.doc; const d=POLICIES.find(x=>x.id===id);
+  if(!d) return `<section class="page nodock legal ssec">
+    ${navBar({back:'goBack', backLabel:t('myShop'), title:t('legalT'), hide:true})}${largeTitle(t('legalT'))}
+    <p class="csub">${esc(t('legalIntro'))}</p>
+    <div class="sgroup">${POLICIES.map(p=>setRow({act:'legalOpen', data:`data-v="${p.id}"`, icon:p.icon, sf:p.icon==='bcast'?1:0, c:p.c, label:p.title})).join('')}</div>
+    <p class="gfoot">${esc(t('legalEnOnly'))}</p>
+    <div class="aboutcard" style="margin-top:22px">${logoSvg(44)}<b>Paychase</b><small>${esc(t('madeBy'))}</small><small>Version ${esc(LEGAL.v)} · ${esc(LEGAL.eff)}</small></div>
+  </section>`;
+  return `<section class="page nodock legal ldoc">
+    ${navBar({back:'goBack', backLabel:t('legalT'), title:d.title, hide:true})}${largeTitle(d.title)}
+    <p class="leff">Effective ${esc(LEGAL.eff)} · Version ${esc(LEGAL.v)}</p>
+    <div class="lshort"><b>In short</b><ul>${d.short.map(s=>`<li>${esc(L_(s))}</li>`).join('')}</ul></div>
+    ${d.sections.map((s,i)=>`<h2>${i+1}. ${esc(s.h)}</h2>${lParas(s.p)}`).join('')}
+    <p class="lsign">${esc(LEGAL.entity)}<br>${esc(LEGAL.city)}<br>${esc(LEGAL.email)}</p>
+  </section>`;
+}
+function lParas(ps){
+  let out='', ul=[];
+  const flush=()=>{ if(ul.length){ out+=`<ul>${ul.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`; ul=[]; } };
+  for(const raw of ps){ const p=L_(raw); if(p.startsWith('• ')) ul.push(p.slice(2)); else { flush(); out+=`<p>${esc(p)}</p>`; } }
+  flush(); return out;
+}
+/* Agreement line for the first screen and the sign-in screen */
+function legalLine(){ return `<p class="lagree">${esc(t('agreePre'))} <button class="linkbtn" data-act="legalOpen" data-v="terms">${esc(t('termsT'))}</button> ${esc(t('and_'))} <button class="linkbtn" data-act="legalOpen" data-v="privacy">${esc(t('privacyT'))}</button>.</p>`; }
+
+Object.assign(A, {
+  legalOpen:(d)=>{ buzz(6); S.modal=null; go({v:'legal', doc:d.v||''}); },
+  legalAccept:async()=>{ S.modal=null; await saveMeta({legalV:LEGAL.v, legalAt:Date.now()}); render(); },
+});
+/* Existing users see one notice when the policies are first published or change */
+function legalAuto(){
+  if(!S.meta.onboarded || S.locked || S.tour || S.modal || S.meta.legalV===LEGAL.v || S.view.v!=='home' || !S.meta.tourDone) return;
+  if(navigator.webdriver) return;
+  S.modal={kind:'legalNew'}; render();
+}
+function legalSheet(){ return `<div class="vres"><span class="tic rem">${svg('lock')}</span><h2>${esc(t('legalNewT'))}</h2><p>${esc(t('legalNewB'))}</p></div>
+  <div class="stack"><button class="btn block" data-act="legalAccept">${esc(t('legalOk'))}</button><button class="btn ghost block" data-act="legalOpen" data-v="">${esc(t('legalRead'))}</button></div>`; }
+
+const LEGAL_T = {
+  en:{legalT:'Privacy & terms', legalIntro:'How Paychase protects your data and your customers’ data, and the rules for using the app.', legalEnOnly:'These policies are in English so that the legal meaning is exact.', madeBy:'Made by GTSEEN Technology Solutions and Systems', agreePre:'By continuing you agree to the', termsT:'Terms of Use', privacyT:'Privacy Policy', and_:'and', legalNewT:'Our privacy policy and terms', legalNewB:'We have published how Paychase protects your data and your customers’ data. Your records stay yours, we never sell data and we never message your customers.', legalOk:'OK, I agree', legalRead:'Read them'},
+  pcm:{legalT:'Privacy and rules', legalIntro:'How Paychase dey protect your data and your customers data, and di rules for di app.', legalEnOnly:'Dis rules dey for English so di legal meaning go correct.', madeBy:'GTSEEN Technology Solutions and Systems make am', agreePre:'If you continue, you agree to di', termsT:'Terms of Use', privacyT:'Privacy Policy', and_:'and', legalNewT:'Our privacy policy and rules', legalNewB:'We don put how Paychase dey protect your data. Your records na your own, we no dey sell data and we no dey message your customers.', legalOk:'OK, I agree', legalRead:'Read dem'},
+  fr:{legalT:'Confidentialité et conditions', legalIntro:'Comment Paychase protège vos données et celles de vos clients, et les règles d’utilisation.', legalEnOnly:'Ces textes sont en anglais pour que le sens juridique soit exact.', madeBy:'Conçu par GTSEEN Technology Solutions and Systems', agreePre:'En continuant, vous acceptez les', termsT:'Conditions d’utilisation', privacyT:'Politique de confidentialité', and_:'et la', legalNewT:'Confidentialité et conditions', legalNewB:'Nous avons publié comment Paychase protège vos données. Vos données restent les vôtres, nous ne les vendons jamais et n’écrivons jamais à vos clients.', legalOk:'OK, j’accepte', legalRead:'Les lire'},
+  ha:{legalT:'Sirri da sharuɗɗa', madeBy:'GTSEEN Technology Solutions and Systems ne suka yi', agreePre:'Idan ka ci gaba, ka yarda da', and_:'da', legalOk:'To, na yarda', legalRead:'Karanta'},
+  yo:{legalT:'Àṣírí àti òfin', madeBy:'GTSEEN Technology Solutions and Systems ló ṣe é', agreePre:'Tí o bá tẹ̀síwájú, o gbà', and_:'àti', legalOk:'Ó dáa, mo gbà', legalRead:'Kà wọ́n'},
+  ig:{legalT:'Nzuzo na usoro', madeBy:'GTSEEN Technology Solutions and Systems mere ya', agreePre:'Ọ bụrụ na ị gaa n’ihu, ị kwenyere na', and_:'na', legalOk:'Ọ dị mma, ekwere m', legalRead:'Gụọ ha'},
+};
+for(const k in LEGAL_T) if(T[k]) Object.assign(T[k], LEGAL_T[k]);
 
 /* Start the app only after every part has loaded */
 boot().then(authFromLink);

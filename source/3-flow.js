@@ -55,11 +55,16 @@ function viewFlow(){
   const who = fp ? `<div class="pc" style="margin-bottom:14px;min-height:72px">${avatar(fp)}<span class="nm"><b>${esc(personLabel(fp))}</b><small>${esc(personSub(fp))}</small></span>${fp.balance?`<span class="num">${esc(fmt(fp.balance))}</span>`:''}</div>` : '';
   switch(F.step){
     case 'who':
-      body=`<label class="gsearch" style="background:var(--band);border-color:var(--hi);color:var(--ink)">${svg('search')}<span class="sr">${esc(t('search'))}</span><input id="fq" type="search" autocomplete="off" placeholder="${esc(t('search'))}" value="${esc(F.q)}" data-in="fq"></label>
-        ${credit?`<button class="newp" data-act="np"><span class="ib">${svg('addPerson')}</span>${esc(t('newPerson'))}</button>
-        <button class="newp walk" data-act="walkIn"><span class="ib">${svg('cashIn')}</span><span class="wl">${esc(t('walkIn'))}<small>${esc(t('walkInSub'))}</small></span></button>`:''}
-        <div class="sect"><span>${esc(credit?t('recent'):t('owingPeople'))}</span></div>
-        <div class="stack" id="flist">${whoCards()}</div>`; break;
+      body= credit ? `<div class="wtiles">
+          <button class="wtile ret" data-act="whoRet"><span class="wic">${sfIcon('contacts')}</span><b>${esc(t('wRet'))}</b><small>${esc(t('wRetSub',customers().length))}</small></button>
+          <button class="wtile new" data-act="np"><span class="wic">${svg('addPerson')}</span><b>${esc(t('wNew'))}</b><small>${esc(t('wNewSub'))}</small></button></div>
+        <p class="ghead">${esc(t('wRetList'))}</p>
+        <label class="osearch">${svg('search')}<span class="sr">${esc(t('custSearch'))}</span><input id="fq" type="search" autocomplete="off" placeholder="${esc(t('custSearch'))}" value="${esc(F.q)}" data-in="fq"></label>
+        <div class="sgroup" id="flist">${whoCards()}</div>
+        <button class="wquick" data-act="walkIn">${svg('cashIn')}<span><b>${esc(t('walkIn'))}</b><small>${esc(t('walkInSub'))}</small></span>${svg('chev','dchev')}</button>`
+      : `<label class="osearch">${svg('search')}<span class="sr">${esc(t('custSearch'))}</span><input id="fq" type="search" autocomplete="off" placeholder="${esc(t('custSearch'))}" value="${esc(F.q)}" data-in="fq"></label>
+        <p class="ghead">${esc(t('owingPeople'))}</p>
+        <div class="sgroup" id="flist">${whoCards()}</div>`; break;
     case 'np_phone':
       body=`<input class="field tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="080..." value="${esc(F.np.phone)}" data-in="np.phone" data-autofocus>
         ${('contacts' in navigator && 'select' in (navigator.contacts||{}))?`<button class="photo-btn" data-act="contacts">${svg('contacts')}${esc(t('fromContacts'))}</button>`:''}`;
@@ -184,11 +189,14 @@ function dayPicker(act){
 function amtHtml(){ const k=curKobo(); const {cur,n}=fmtParts(k); return `<span class="cur">${esc(cur)}</span>${esc(n)}`; }
 function whoCards(){
   const F=S.F; const credit=F.kind==='credit';
-  let list = credit ? [...L.all].sort((a,b)=>b.lastAct-a.lastAct) : [...L.owing].sort((a,b)=>b.balance-a.balance);
+  let list = credit ? customers().slice().sort((a,b)=>b.lastAct-a.lastAct) : [...L.owing].sort((a,b)=>b.balance-a.balance);
   list=list.filter(p=>matches(p,F.q));
-  if(!F.q && credit) list=list.slice(0,30);
-  if(!list.length) return `<p class="hint" style="padding:4px">${esc(F.q?t('noMatch'):'')}</p>`;
-  return list.map(p=>`<button class="pc" data-act="pickP" data-id="${p.id}">${avatar(p)}<span class="nm"><b>${esc(personLabel(p))}</b><small>${esc(personSub(p))}</small></span><span class="num ${p.balance?'':'zero'}">${esc(fmt(p.balance))}</span></button>`).join('');
+  if(!F.q && credit) list=list.slice(0,40);
+  if(!list.length) return `<p class="cempty">${esc(F.q?t('noMatch'):t('wNoneYet'))}</p>`;
+  const top=topIds();
+  return list.map(p=>{ const v=visits(p); const last=p.debts.filter(d=>!d.rev).reduce((a,d)=>Math.max(a,d.at),0);
+    const sub=[p.phone, v?t('visitsN',v):'', last?t('lastOn',fmtDate(new Date(last).toISOString().slice(0,10))):''].filter(Boolean).join(' · ');
+    return `<button class="crow3" data-act="pickP" data-id="${p.id}"><span class="avs">${avatar(p)}</span><span class="cl3"><b>${esc(personLabel(p))}${top.has(p.id)?` <i class="topstar" title="${esc(t('topCust'))}">★</i>`:''}</b><small>${esc(sub||personSub(p))}</small></span>${p.balance?`<span class="cowe num">${esc(fmt(p.balance))}</span>`:''}${svg('chev','dchev')}</button>`; }).join('');
 }
 function goodsChips(pid){
   const cnt=new Map(), mine=new Set();

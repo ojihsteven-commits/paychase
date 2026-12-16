@@ -12,18 +12,18 @@ const isStaff = () => myRole()==='staff', isAcct = () => myRole()==='accountant'
 /* What this role may do on this device (the server enforces the same rules again) */
 function allowed(what){
   const r=myRole();
-  const deny={staff:['money','out','bizEdit','plans','catEdit','stock','team','export','commission','sales'], accountant:['sale','pay','out','catEdit','stock','team','plans','bizEdit','commission'], manager:['plans'], owner:[]}[r]||[];
+  const deny={staff:['bcast','money','out','bizEdit','plans','catEdit','stock','team','export','commission','sales'], accountant:['bcast','sale','pay','out','catEdit','stock','team','plans','bizEdit','commission'], manager:['plans'], owner:[]}[r]||[];
   return !deny.includes(what);
 }
 const SYNC_TYPES = {
   owner:null, manager:null,
-  staff:new Set(['person','phone','debt','pay','pstate','app','rem','promise','fup','quote']),
+  staff:new Set(['person','phone','debt','pay','pstate','app','rem','promise','fup','quote','cinfo']),
   accountant:new Set(['pstate','rem']),
 };
 function canPush(t){ const s=SYNC_TYPES[myRole()]; if(s && !s.has(t)) return false;
   if(['item','quote','qstate'].includes(t) && planRank(plan())<2) return false;
   if(['stk','cset','crule'].includes(t) && planRank(plan())<3) return false; return true; }
-const VERSIONED = new Set(['item','bizprof','crule']);
+const VERSIONED = new Set(['item','bizprof','crule','cinfo','bcast']);
 const BIZ_FIELDS = ['shopName','shopPhone','phoneWa','bizEmail','bizAddress','bizSocials','bizWebsite','bizReg','bankName','acctNo','acctName','receiptNote','vatOn','vatRate','vatIncl','vatTin','currency','bizType','signName'];
 
 /* ---------- Strings ---------- */
@@ -185,7 +185,7 @@ function viewAccount(){
       : `<p class="gsub">${esc(t('acctSub'))}</p><div class="card wform">
           <label class="hint" style="display:block;margin:0 0 6px;font-weight:600" for="acin">${esc(t('contactL'))}</label>
           <input id="acin" class="field" inputmode="email" autocomplete="username" maxlength="80" placeholder="0803… / you@mail.com" value="${esc(AF.contact)}" data-af="contact" data-autofocus>
-          <button class="btn block" style="margin-top:12px" data-act="acctSend">${esc(t('sendCode'))}</button></div>`;
+          <button class="btn block" style="margin-top:12px" data-act="acctSend">${esc(t('sendCode'))}</button>${legalLine()}</div>`;
   } else if(!a.bid){
     const list=S.myBiz||[];
     body=`<p class="gsub">${esc(t('signedInAs',a.contact||''))}</p>
@@ -254,6 +254,8 @@ function cloudModal(m){
         ${m.url&&!paid?`<div class="qrbox">${qrSvg(m.url)}<p>${esc(t('scanToPay'))}</p></div><p class="plinkurl">${esc(m.url)}</p><div class="stack"><button class="btn wa block" data-act="plinkShare">${svg('chat')}${esc(t('linkShare'))}</button><button class="btn ghost block" data-act="plinkCopy">${esc(t('linkCopy'))}</button>`:'<div class="stack">'}
         <button class="${paid?'btn block':'linkbtn'}" data-act="plinkClose">${esc(paid?t('done'):t('close'))}</button></div>`; }
   }
+  if(m.kind==='custNew') return custNewSheet();
+  if(m.kind==='legalNew') return legalSheet();
   return '';
 }
 

@@ -12,11 +12,11 @@ const PLAN_PRICE = {free:0, pro:300000, business:1000000};   // kobo per month â
 const TRIAL_DAYS = 30;
 const FEAT = {catalogue:'pro', multi:'pro', quotes:'pro', sales:'free', export:'pro', desk:'pro',
   stock:'business', staff:'business', commission:'business', branches:'business', audit:'business',
-  qr:'pro', links:'pro', sync:'pro'};
+  qr:'pro', links:'pro', sync:'pro', bcast:'pro'};
 const SOON = new Set(['branches','audit']);   // need Paychase accounts (Supabase + Paystack)
 const PLAN_FEATS = {
   free:['fNotebook','fRemind','fReceipts','fMoneyOut','fVat','fLang'],
-  pro:['fCatalogue','fQuotes','fSales','fExport','fDesk','fLinks','fSync','fQr'],
+  pro:['fCatalogue','fQuotes','fSales','fExport','fDesk','fLinks','fSync','fQr','fBcast'],
   business:['fStock','fStaff','fCommission','fBranches','fAudit'],
 };
 const SOON_FEATS = new Set(['fBranches','fAudit']);
@@ -449,6 +449,7 @@ function viewSide(){
       ${allowed('sale')?it('startCredit','','goods',t('newSale'),S.F&&S.F.kind==='credit')+it('startPay','','cashIn',t('payment'),S.F&&S.F.kind==='pay'):''}
       ${allowed('out')?it('startOut','','wallOut',t('moneyOut'),S.F&&S.F.kind==='out'):''}
       ${it('openRemind','','remind',t('remind'),v==='remind'||v==='compose',badge(L.due.length))}
+      ${it('go','data-v="customers"','contacts',t('customersT'),v==='customers'||v==='cust'||v==='bcast')}
       <h4>${esc(t('workspace'))}</h4>
       ${w('catalogue','catalogue','goods',catLabel())}
       ${w('quotes','quotes','doc',t('quotes'))}
