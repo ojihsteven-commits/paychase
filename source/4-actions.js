@@ -473,7 +473,7 @@ async function exportBackup(){
 }
 function validateBackup(o){
   if(!o || !['remi','paychase'].includes(o.app) || !Array.isArray(o.records) || !Array.isArray(o.media)) return null;
-  const types=new Set(['person','phone','debt','pay','pstate','app','rev','rem','fup','promise','exp','item','stk','quote','qstate','cset','crule','cinfo','bcast']);
+  const types=new Set(['person','phone','debt','pay','pstate','app','rev','rem','fup','promise','exp','item','stk','quote','qstate','cset','crule','cinfo','bcast','ccount']);
   for(const r of o.records){
     if(!r || typeof r.id!=='string' || !types.has(r.t) || typeof r.at!=='number') return null;
     if(['debt','pay','app','exp'].includes(r.t) && (!Number.isInteger(r.amount) || r.amount<=0)) return null;
