@@ -1696,3 +1696,8 @@ button.cshare:active{background:var(--band3)}
 .vchips{display:flex;flex-wrap:wrap;gap:8px}
 .vchips button{height:34px;padding:0 13px;border-radius:999px;background:var(--band3);font:600 14px var(--f-ui);color:var(--tint)}
 .vchips button.more{color:var(--ink2)}
+.vstop{width:28px;height:28px;border-radius:6px;background:#fff}
+.vhint.err{color:#D70015;font-weight:500}
+:root[data-theme="dark"] .vhint.err{color:#FF6961}
+.vcloud{padding:3px 10px;border-radius:999px;background:rgba(52,199,89,.14);color:#248A3D;font:600 12px var(--f-ui)}
+.vclean{margin:0 32px 8px;font:italic 400 14px/1.4 var(--f-ui);color:var(--lbl2)}
