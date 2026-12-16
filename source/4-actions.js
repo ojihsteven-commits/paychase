@@ -570,7 +570,7 @@ async function boot(){
   });
   document.addEventListener('input', e=>{
     const el=e.target, k=el.dataset.in;
-    if(k==='q'){ S.q=el.value; const l=$('#plist'); if(l) l.innerHTML=homeRows(); }
+    if(k==='q'){ S.q=el.value; const l=$('#plist'); if(l) l.innerHTML=homeRows(); const h=$('#h3rh'); if(h) h.textContent=S.q?t('hResults'):t('hRecent'); }
     else if(k==='oq'){ S.oq=el.value; const l=$('#olist'); if(l) l.innerHTML=custListHtml(); const c=$('#ocount'); if(c) c.textContent=S.oq.trim()?t('cResults'):t({all:'fAll',late:'fLate',soon:'fSoon',later:'fLater',nodate:'fNoDate',paid:'fPaidUp'}[S.owingFilter||'all']); document.querySelectorAll('.ofilt2 button').forEach(b=>b.classList.toggle('on', !S.oq.trim() && b.dataset.v===(S.owingFilter||'all'))); }
     else if(k==='fq'){ S.F.q=el.value; const l=$('#flist'); if(l) l.innerHTML=whoCards(); }
     else if(k && k.startsWith('np.')) S.F.np[k.slice(3)]=el.value;
@@ -612,7 +612,7 @@ function goBack(fromHistory){
   if(S.view.v!=='home'){ stopSpeak(); S.F=null; S.compose=null; S.view={v:'home'}; S.enterList=true; render(); window.scrollTo(0,0); }
 }
 function toggleDrawer(force){
-  const d=document.querySelector('.drawer'), sc=document.querySelector('.dscrim'), hb=document.querySelector('.hhero .hamb'); if(!d) return;
+  const d=document.querySelector('.drawer'), sc=document.querySelector('.dscrim'), hb=document.querySelector('.home2 .hamb'); if(!d) return;
   const open = force===undefined ? !d.classList.contains('open') : force;
   buzz(8); d.classList.toggle('open',open); sc&&sc.classList.toggle('open',open); hb&&hb.classList.toggle('x',open);
   hb&&hb.setAttribute('aria-expanded',open);

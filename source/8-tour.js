@@ -3,7 +3,7 @@
    it lives in its own layer (#tour) so re-renders underneath do not break it. */
 function tourSteps(){
   const st=[
-    {sel:'.hbal', k:'tr1'},
+    {sel:'.h3sum', k:'tr1'},
     {sel:'#hqa', k:'trQA'},
     {sel:'.hamb', k:'tr2', alt:'.side'},
     {sel:'.tabbar [data-v="owing"]', k:'tr3', alt:'.side [data-v="owing"]'},

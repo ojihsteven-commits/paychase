@@ -292,47 +292,64 @@ function tools(sayHtml){
 
 /* ---------- Home: colour-block rail + list ---------- */
 function viewHome(){
-  const T0=L.totals, owing=L.owing, late=owing.filter(p=>p.late).length;
-  const shopAv = S.meta.shopPhoto ? `<span class="av xl"><img src="${S.meta.shopPhoto}" alt=""></span>` : `<span class="av xl shopico">${svg('shop')}</span>`;
-  return `<section class="home2">
-    <header class="hhero">${backdrop(S.meta.shopPhoto)}
-      <div class="hbar">
-        <button class="hamb" data-act="drawer" aria-label="${esc(t('menu'))}" aria-expanded="false" data-tip="${esc(t('menu'))}"><i></i><i></i><i></i></button>
-        <b class="htitle">${esc(S.meta.shopName||'Paychase')}</b>
-        <button class="hhelp" data-act="tourStart" aria-label="${esc(t('tourRow'))}" data-tip="${esc(t('tourRow'))}">?</button>
+  const owing=L.owing, late=owing.filter(p=>p.late).length;
+  const cur=S.meta.currency||'₦', cfa=cur==='CFA';
+  const showSearch = owing.length>=5 || !!S.q;
+  return `<section class="home2 h3">
+    <header class="hhero h3top">
+      <div class="h3bar">
+        <button class="hamb" data-act="drawer" aria-label="${esc(t('menu'))}" aria-expanded="false"><i></i><i></i><i></i></button>
+        <div class="h3id"><b>${esc(S.meta.shopName||'Paychase')}</b><small><span id="hdate">${esc(dateLine())}</span> · <span id="hclock">${esc(nowHM())}</span></small></div>
       </div>
-      <p class="hgreet"><b>${esc(greet())}</b> · <span id="hdate">${esc(dateLine())}</span> · <span id="hclock">${esc(nowHM())}</span></p>
-      ${owing.length?`<label class="gsearch">${svg('search')}<span class="sr">${esc(t('search'))}</span><input id="q" type="search" autocomplete="off" placeholder="${esc(t('search'))}" value="${esc(S.q)}" data-in="q"></label>`:''}
-      <button class="hbal" data-act="go" data-v="owing" data-tip="${esc(t('tipOwing'))}">
-        <span class="hb-av">${shopAv}</span>
-        <span class="hb-t"><small>${esc(t('moneyToRecover'))}</small>
-          <b>${S.meta.currency==='CFA'?'':`<i class="hcur">${esc(S.meta.currency||'₦')}</i>`}<span id="totn">${esc(fmtParts(S.shownTotal==null?0:S.shownTotal).n)}</span>${S.meta.currency==='CFA'?' <i>CFA</i>':''}</b>
-          <span class="hb-sub">${esc(t('owingSum',owing.length,late))} · <u>${esc(t('seeAll'))} ›</u></span></span>
-      </button>
-      ${homeActions()}
+      ${showSearch?`<label class="h3search">${svg('search')}<span class="sr">${esc(t('search'))}</span><input id="q" type="search" autocomplete="off" placeholder="${esc(t('hSearchPh'))}" value="${esc(S.q)}" data-in="q"></label>`:''}
     </header>
-    ${briefCard()}
-    <div class="tline ${owing.length?'':'noline'}">
-    ${viewWaiting()}
-    ${L.due.length && S.meta.fupShown!==today() && nowHM()>=S.meta.dailyTime ? `
-      <div class="strip remind"><span class="tlnode rem">${svg('remind')}</span><h2>${esc(t('remindDue',L.due.length))}</h2>
-      <button class="btn rem block sm" data-act="openRemind">${esc(t('openRemind'))}${svg('chev')}</button></div>`:''}
-    ${owing.length ? `<ul class="hlist ${S.enterList?'enter':''}" id="plist">${homeRows()}</ul>` : `
-      ${introCard()}`}
-    </div>
+    <button class="h3sum" data-act="go" data-v="owing">
+      <small>${esc(t('moneyToRecover'))}</small>
+      <b class="num">${cfa?'':`<i>${esc(cur)}</i>`}<span id="totn">${esc(fmtParts(S.shownTotal==null?0:S.shownTotal).n)}</span>${cfa?' <i>CFA</i>':''}</b>
+      <span class="h3meta">${owing.length?`${esc(t('hCust',owing.length))}${late?` · <em>${esc(t('lateN',late))}</em>`:''}`:esc(t('hNone'))}${svg('chev','dchev')}</span>
+    </button>
+    ${homeActions()}
+    ${homeNeeds()}
+    ${owing.length ? homeRecent() : introCard()}
   </section>
   ${viewDrawer()}`;
 }
+/* "Needs you": one row for the prepared work, then any transfer the owner must confirm */
+function homeNeeds(){
+  const b=(typeof briefData==='function')?briefData():{n:0};
+  const wait=allowed('money')?L.waiting:[];
+  const nRem=(b.rem||[]).length+(b.broken||[]).length+(b.cash?1:0);
+  if(!nRem && !wait.length) return '';
+  const bits=[b.rem&&b.rem.length?t('bRemN',b.rem.length):'', b.broken&&b.broken.length?t('bBrokeN',b.broken.length):'', b.cash?t('bCash'):''].filter(Boolean).join(' · ');
+  const ready = nRem ? `<button class="h3row" data-act="goBrief"><span class="h3ic rem">${sfIcon('spark')}</span><span class="h3t"><b>${esc(t('readyT'))}</b><small>${esc(bits)}</small></span>${b.amt?`<span class="h3amt num">${esc(fmt(b.amt))}</span>`:''}${svg('chev','dchev')}</button>` : '';
+  const rows = wait.map(y=>{ const p=L.P[y.personId]; return `<div class="h3row h3wait"><span class="h3ic bank">${sfIcon('cashIn')}</span>
+    <span class="h3t"><b>${esc(personLabel(p))}</b><small><span class="num">${esc(fmt(y.amount))}</span> · ${esc(y.method==='Transfer'?t('transfer'):t('other'))}</small></span>
+    <span class="h3btns"><button class="h3yes" data-act="arrived" data-id="${y.id}">${esc(t('itArrived'))}</button><button class="h3no" data-act="notcome" data-id="${y.id}" aria-label="${esc(t('itDidNot'))}">${svg('x')}</button></span></div>`; }).join('');
+  return `<h2 class="h3head">${esc(t('hNeeds'))}</h2><div class="h3grp" aria-live="polite">${ready}${rows}</div>`;
+}
+function shortDay(ds){ try{ return new Date(ds+'T12:00:00Z').toLocaleDateString(dateLoc(),{day:'numeric',month:'short',timeZone:'UTC'}); }catch(e){ return ds; } }
+function homeRecent(){
+  return `<div class="h3headrow"><h2 class="h3head" id="h3rh">${esc(S.q?t('hResults'):t('hRecent'))}</h2><button class="h3link" data-act="go" data-v="owing">${esc(t('seeAll'))}</button></div>
+  <ul class="h3grp h3list" id="plist">${homeRows()}</ul>`;
+}
+const HOME_T = {
+  en:{hSearchPh:'Search customers', hCust:n=>n===1?'1 customer':`${n} customers`, hNone:'Nobody owes you right now', hNeeds:'Needs you', hSaysSent:'Says they sent', hRecent:'Recent', hResults:'Results'},
+  pcm:{hSearchPh:'Find customer', hCust:n=>n===1?'1 customer':`${n} customers`, hNone:'Nobody dey owe you now', hNeeds:'E need you', hSaysSent:'Talk say dem don send', hRecent:'Latest', hResults:'Wetin we see'},
+  fr:{hSearchPh:'Chercher un client', hCust:n=>n===1?'1 client':`${n} clients`, hNone:'Personne ne vous doit pour l’instant', hNeeds:'À faire', hSaysSent:'Dit avoir envoyé', hRecent:'Récents', hResults:'Résultats'},
+  ha:{hNeeds:'Yana bukatar ka', hRecent:'Na baya-bayan nan'},
+  yo:{hNeeds:'Ó nílò rẹ', hRecent:'Àìpẹ́'},
+  ig:{hNeeds:'Ọ chọrọ gị', hRecent:'Nke ọhụrụ'},
+};
+for(const k in HOME_T) if(T[k]) Object.assign(T[k], HOME_T[k]);
 /* Quick actions on Home (Apple Wallet style): the everyday jobs without opening the menu.
    A compact copy floats above the tab bar once they scroll out of view. */
 function qaList(){ return [
   allowed('sale')?{act:'startCredit', cls:'qsale', icon:'goods', label:t('newSale')}:null,
   allowed('sale')?{act:'goSay', cls:'qsay', icon:'mic', label:t('vT')}:null,
   allowed('pay')&&L.owing.length?{act:'startPay', cls:'qpay', icon:'cashIn', label:t('payment')}:null,
-  L.due.length?{act:'goBrief', cls:'qrem', icon:'remind', label:t('remind'), badge:L.due.length}:null,
 ].filter(Boolean); }
 function homeActions(){ const q=qaList(); if(!q.length) return '';
-  return `<div class="hqa" id="hqa">${q.map(b=>`<button class="qa ${b.cls}" data-act="${b.act}"><span class="qic">${sfIcon(b.icon)}${b.badge?`<i>${b.badge>9?'9+':b.badge}</i>`:''}</span><span class="ql">${esc(b.label)}</span></button>`).join('')}</div>`; }
+  return `<div class="h3qa n${q.length}" id="hqa">${q.map(b=>`<button class="h3a ${b.cls}" data-act="${b.act}"><span class="qic">${sfIcon(b.icon)}</span><span class="ql">${esc(b.label)}</span></button>`).join('')}</div>`; }
 function quickDock(){ if(!allowed('sale') || !S.meta.onboarded || S.locked || S.view.v!=='home') return '';
   return `<div class="qdock" id="qdock" aria-hidden="true"><button class="qd-sale" data-act="startCredit">${sfIcon('goods')}<span>${esc(t('newSale'))}</span></button><button class="qd-say" data-act="goSay" aria-label="${esc(t('vT'))}">${sfIcon('mic')}</button></div>`; }
 /* Greeting + live clock under the shop name; intro card that explains the app to a new user */
@@ -341,13 +358,11 @@ function greet(){ const h=+nowHM().slice(0,2); return t(h<12?'gMorning':h<17?'gA
 function dateLine(){ const td=today(); try{ return new Date(td+'T12:00:00Z').toLocaleDateString(dateLoc(),{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}); }catch(e){ return td; } }
 setInterval(()=>{ const c=document.getElementById('hclock'); if(c) c.textContent=nowHM(); const d=document.getElementById('hdate'); if(d) d.textContent=dateLine(); }, 20000);
 function introCard(){
-  const steps=[['goods','owe','i1t','i1b'],['cashIn','in','i2t','i2b'],['remind','rem','i3t','i3b']];
-  return `<div class="intro">
-    <div class="ihead">${logoSvg(44)}<div><b>${esc(t('introT'))}</b><small>${esc(t('introB'))}</small></div>${sayBtn(`${t('introT')}. ${t('introB')} ${steps.map(s=>t(s[2])+'. '+t(s[3])).join(' ')}`,'intro')}</div>
-    <ol class="isteps">${steps.map(([ic,c,a,b],i)=>`<li><span class="isic ${c}">${sfIcon(ic)}</span><span><b>${esc(t(a))}</b><small>${esc(t(b))}</small></span></li>`).join('')}</ol>
-    <div class="iacts">${allowed('sale')?`<button class="btn block" data-act="startCredit">${sfIcon('goods')}${esc(t('introGo'))}</button>`:''}<button class="btn ghost block" data-act="tourStart">${esc(t('tourRow'))}</button></div>
-    ${S.recs.size===0?`<button class="linkbtn" data-act="demo">${esc(t('demo'))}</button>`:''}
-  </div>`;
+  const steps=[['goods','sale','i1t','i1b'],['cashIn','pay','i2t','i2b'],['remind','rem','i3t','i3b']];
+  return `<div class="h3headrow"><h2 class="h3head">${esc(t('introT'))}</h2>${sayBtn(`${t('introT')}. ${t('introB')} ${steps.map(s=>t(s[2])+'. '+t(s[3])).join(' ')}`,'intro')}</div>
+  <div class="h3grp h3intro">${steps.map(([ic,c,a,b])=>`<div class="h3row"><span class="h3ic ${c}">${sfIcon(ic)}</span><span class="h3t wrap"><b>${esc(t(a))}</b><small>${esc(t(b))}</small></span></div>`).join('')}
+    <button class="h3row h3go" data-act="tourStart"><span class="h3t"><b>${esc(t('tourRow'))}</b></span>${svg('chev','dchev')}</button>
+    ${S.recs.size===0?`<button class="h3row h3go" data-act="demo"><span class="h3t"><b>${esc(t('demo'))}</b></span>${svg('chev','dchev')}</button>`:''}</div>`;
 }
 /* ---------- Quick guide: Apple "Tips" style — a short intro, then grouped lists of steps ---------- */
 function guideSections(){
@@ -437,23 +452,20 @@ function spotlight(){
 }
 function lastDebt(p){ return p.debts.filter(d=>!d.rev&&d.bal>0).sort((a,b)=>b.at-a.at)[0]; }
 function homeRows(){
-  const sp=spotlight(); const td=today();
-  const rows=L.owing.filter(p=>matches(p,S.q)).map(p=>({p, d:lastDebt(p)})).sort((a,b)=>(b.d?b.d.at:0)-(a.d?a.d.at:0));
-  if(!rows.length) return `<li><p class="row" style="color:var(--mute)">${esc(t('noMatch'))}</p></li>`;
-  let out='', lastDay='', i=0;
-  for(const {p,d} of rows){
-    const day=d?d.day:td;
-    if(day!==lastDay){ lastDay=day; const yd=addDays(td,-1); out+=`<li class="dayrow"><span>${esc(day===td?t('today_')+' · '+fmtDate(day,true).replace(/^\S+\s/,''):day===yd?t('yesterday')+' · '+fmtDate(day,true).replace(/^\S+\s/,''):fmtDate(day,true))}</span></li>`; }
-    const on=sp&&sp.id===p.id; const n=p.debts.filter(x=>!x.rev&&x.bal>0).length;
-    const time = d ? fmtTime(d.at) : '';
-    const spot = on ? `<span class="spotnote ${sp.why}">${svg(sp.why==='due'?'remind':'clock')}${esc(sp.why==='due'?t('spotDue'):t('spotNew'))}</span>` : '';
-    out+=`<li style="--i:${Math.min(i++,12)}" class="hrow ${on?`spot ${sp.why} ${sp.urgent?'urgent':''}`:''}"><button class="row" data-act="custOpen" data-pid="${p.id}">
-      <span class="tav">${avatar(p)}</span><span class="tnode ${p.late?'late':'owe'}">${svg(p.late?'clock':'goods')}</span>
-      <span class="nm">${spot}<b>${esc(personLabel(p))}</b><small>${esc(d?(d.desc||t('newSale'))+(n>1?` · ${t('moreItems',n-1)}`:''):personSub(p))}</small></span>
-      <span class="amt"><span class="num">${esc(fmt(p.balance))}</span>${p.late?`<span class="tag-late">${esc(t('late'))}</span>`:`<small>${esc(time)}</small>`}</span></button>
-      ${on&&sp.why==='due'&&p.phone?`<div class="spotact"><button class="btn rem sm" data-act="composeFor" data-pid="${p.id}">${svg('remind')}${esc(t('remindNow'))}</button></div>`:''}</li>`;
-  }
-  return out;
+  const td=today(), yd=addDays(td,-1);
+  let rows=L.owing.filter(p=>matches(p,S.q)).map(p=>({p, d:lastDebt(p)})).sort((a,b)=>(b.d?b.d.at:0)-(a.d?a.d.at:0));
+  if(!rows.length) return `<li class="h3empty">${esc(t('noMatch'))}</li>`;
+  if(!S.q) rows=rows.slice(0,6);
+  return rows.map(({p,d},i)=>{
+    const n=p.debts.filter(x=>!x.rev&&x.bal>0).length;
+    const what = d ? (d.desc||t('newSale'))+(n>1?` · ${t('moreItems',n-1)}`:'') : personSub(p);
+    const when = !d ? '' : d.day===td ? fmtTime(d.at) : d.day===yd ? t('yesterday') : shortDay(d.day);
+    const lateD = p.late ? remFacts(p).lateDays : 0;
+    return `<li style="--i:${Math.min(i,8)}"><button class="h3p" data-act="custOpen" data-pid="${p.id}">
+      <span class="tav">${avatar(p)}</span>
+      <span class="h3t"><b>${esc(personLabel(p))}</b><small>${esc(what)}</small></span>
+      <span class="h3r"><span class="num">${esc(fmt(p.balance))}</span><small class="${p.late?'lt':''}">${esc(p.late?(lateD?t('daysLate',lateD):t('late')):when)}</small></span></button></li>`;
+  }).join('');
 }
 function viewWaiting(){
   if(!L.waiting.length) return '';
@@ -776,7 +788,6 @@ function shopSecBody(k){
       <p class="hint" style="margin:4px 0 0">${esc(t('swipeHint'))}</p>
     </div><div class="card"><h2>${esc(t('theme'))}</h2>
       <div class="set col"><div class="seg">${[['system','auto','phone'],['light','light','sun'],['dark','dark','moon']].map(([k,l,ic])=>`<button class="${(m.theme||'system')===k?'on':''}" data-act="setTheme" data-val="${k}">${svg(ic)}${esc(t(l))}</button>`).join('')}</div></div>
-      <div class="set col"><span class="l">${esc(t('homeBg'))}<small>${esc(t('homeBgSub'))}</small></span><div class="seg"><button class="${m.plainBg?'':'on'}" data-act="setPlainBg" data-val="0">${esc(t('bgColour'))}</button><button class="${m.plainBg?'on':''}" data-act="setPlainBg" data-val="1">${esc(t('bgPlain'))}</button></div></div>
     </div>`;
     case 'rem': return `<div class="card">
       <div class="set"><span class="l">${esc(t('notif'))}<small>${esc(notifState()==='on'?t('notifSub'):notifState()==='blocked'?t('notifBlocked'):notifState()==='na'?t('notifNA'):t('notifSub'))}</small></span>

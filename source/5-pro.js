@@ -471,17 +471,14 @@ function homePanel(){
   for(const e of Object.values(L.exps||{})) if(!e.rev && e.day===td) out+=e.amount;
   const latest=Object.values(L.debts).filter(d=>!d.rev).sort((a,b)=>b.at-a.at).slice(0,6);
   const low=can('stock')?Object.values(L.items||{}).filter(i=>i.low):[]; const oq=Object.values(L.quotes||{}).filter(q=>q.status==='open').length;
-  const qa=(act,icon,label,cls)=>`<button class="qa ${cls}" data-act="${act}">${svg(icon)}<span>${esc(label)}</span></button>`;
-  return `<aside class="hpanel">
-    <h2 class="hp-h">${esc(t('todayL'))} · ${esc(fmtDate(td,true))}</h2>
-    <div class="statgrid hp"><div class="stat"><small>${esc(t('salesToday'))}</small><b class="num">${esc(fmt(sales))}</b></div>
-      <div class="stat in"><small>${esc(t('collectedToday'))}</small><b class="num">${esc(fmt(inn))}</b></div>
-      <div class="stat out"><small>${esc(t('spentToday'))}</small><b class="num">${esc(fmt(out))}</b></div></div>
-    <div class="qas">${qa('startCredit','goods',t('newSale'),'owe')}${qa('startPay','cashIn',t('payment'),'in')}${qa('startOut','wallOut',t('moneyOut'),'outq')}${qa('openRemind','remind',t('remind'),'rem')}</div>
-    ${low.length||oq?`<div class="card hpc">${low.length?`<button class="hpl" data-act="wgo" data-v="stock" data-f="stock">${svg('warn')}<span>${esc(t('noteLow',low.length))}: ${esc(low.slice(0,3).map(i=>i.name).join(', '))}</span>${svg('chev')}</button>`:''}
-      ${oq?`<button class="hpl" data-act="wgo" data-v="quotes" data-f="quotes">${svg('doc')}<span>${esc(t('openQuotes',oq))}</span>${svg('chev')}</button>`:''}</div>`:''}
-    ${latest.length?`<div class="card hpc"><h2>${esc(t('latestSales'))}</h2><table class="ptable slim"><tbody>${latest.map(d=>{ const p=L.P[d.personId]; return `<tr data-act="${p&&!p.walkin?'person':'noop'}" data-id="${p?p.id:''}"><td>${esc(p?personLabel(p):'')}<small class="hps">${esc(fmtDate(d.day))} · ${esc(d.ref||'')}</small></td><td class="num">${esc(fmt(d.amount))}${d.bal>0?`<small class="hps owe">${esc(fmt(d.bal))}</small>`:''}</td></tr>`; }).join('')}</tbody></table>
-      ${can('sales')?`<button class="linkbtn" data-act="wgo" data-v="sales" data-f="sales">${esc(t('salesT'))} ›</button>`:''}</div>`:''}
+  const stat=(k,v,c)=>`<div class="h3stat"><small>${esc(t(k))}</small><b class="num ${c}">${esc(fmt(v))}</b></div>`;
+  return `<aside class="hpanel h3panel">
+    <h2 class="h3head">${esc(t('todayL'))}<small>${esc(fmtDate(td,true))}</small></h2>
+    <div class="h3stats">${stat('salesToday',sales,'')}${stat('collectedToday',inn,'in')}${stat('spentToday',out,'out')}</div>
+    ${low.length||oq?`<div class="h3grp" style="margin-top:12px">${low.length?`<button class="h3row" data-act="wgo" data-v="stock" data-f="stock"><span class="h3ic warn">${svg('warn')}</span><span class="h3t"><b>${esc(t('noteLow',low.length))}</b><small>${esc(low.slice(0,3).map(i=>i.name).join(', '))}</small></span>${svg('chev','dchev')}</button>`:''}
+      ${oq?`<button class="h3row" data-act="wgo" data-v="quotes" data-f="quotes"><span class="h3ic doc">${sfIcon('doc')}</span><span class="h3t"><b>${esc(t('openQuotes',oq))}</b></span>${svg('chev','dchev')}</button>`:''}</div>`:''}
+    ${latest.length?`<div class="h3headrow"><h2 class="h3head">${esc(t('latestSales'))}</h2>${can('sales')?`<button class="h3link" data-act="wgo" data-v="sales" data-f="sales">${esc(t('seeAll'))}</button>`:''}</div>
+    <div class="h3grp">${latest.map(d=>{ const p=L.P[d.personId]; return `<button class="h3row" data-act="${p&&!p.walkin?'person':'noop'}" data-id="${p?p.id:''}"><span class="h3t"><b>${esc(p?personLabel(p):'')}</b><small>${esc(shortDay(d.day))} · ${esc(d.ref||'')}</small></span><span class="h3r"><span class="num">${esc(fmt(d.amount))}</span>${d.bal>0?`<small class="ow">${esc(t('stillOwing'))} ${esc(fmt(d.bal))}</small>`:`<small>${esc(t('paid'))}</small>`}</span></button>`; }).join('')}</div>`:''}
   </aside>`;
 }
 
