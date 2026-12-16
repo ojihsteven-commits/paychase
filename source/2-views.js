@@ -30,6 +30,7 @@ function render(){
     case 'guide': h=viewGuide(); break;
     case 'plans': h=viewPlans(); break; case 'hub': h=viewHub(); break; case 'catalogue': h=viewCatalogue(); break; case 'item': h=viewItem(); break;
     case 'quotes': h=viewQuotes(); break; case 'quoteNew': h=viewQuoteNew(); break; case 'quote': h=viewQuote(); break; case 'sales': h=viewSales(); break; case 'stock': h=viewStock(); break;
+    case 'say': h=viewSay(); break; case 'reply': h=viewReply(); break;
     case 'brief': h=viewBrief(); break; case 'alertr': h=viewAlert(); break;
     case 'legal': h=viewLegal(); break; case 'customers': h=viewCustomers(); break; case 'cust': h=L.P[S.view.id]?viewCust():viewCustomers(); break; case 'bcast': h=viewBcast(); break;
     case 'account': h=viewAccount(); break; case 'team': h=viewTeam(); break; case 'staff': h=viewStaff(); break; case 'studio': h=viewStudio(); break;
@@ -384,6 +385,7 @@ function viewDrawer(){
     [ ...(allowed('sales')?[{cls:'c-sales',act:'go',data:'data-v="sales"',icon:'chart',label:t('salesT'),tip:t('salesSub')}]:[]),
       ...(allowed('out')?[{cls:'c-out',act:'startOut',icon:'wallOut',label:t('moneyOut'),tip:t('tipOut')}]:[]),
       {cls:'c-rem',act:'openRemind',icon:'remind',label:t('remind'),tip:t('tipRemind'),badge:L.due.length||''},
+      ...(allowed('sale')?[{cls:'c-say',act:'goSay',icon:'mic',label:t('vT'),tip:t('vSub')}]:[]),
       {cls:'c-brief',act:'goBrief',icon:'spark',label:t('readyT'),tip:t('readySub'),badge:(typeof briefData==='function'&&S.meta.onboarded&&L)?(briefData().n||''):''},
       {cls:'c-cust',act:'go',data:'data-v="customers"',icon:'contacts',label:t('customersT'),tip:t('customersSub')},
       ...(allowed('bcast')?[{cls:'c-bcast',act:'goBcast',icon:'bcast',label:t('bcastT'),tip:t('bcastSub')}]:[]) ],
@@ -451,7 +453,7 @@ function viewWaiting(){
 /* ---------- Apple-style navigation ----------
    Tab bar at the bottom (Home always one tap away), navigation bar at the top with "‹ Back" on the left,
    large titles on tab pages, edge swipe to go back. */
-const TAB_OF = {brief:'home', alertr:'home', legal:'shop', customers:'home', cust:'home', bcast:'home', guide:'home', home:'home', person:'home', remind:'home', owing:'owing', inbox:'inbox', money:'money', shop:'shop', hub:'home', catalogue:'home', item:'home', quotes:'home', quoteNew:'home', quote:'home', sales:'home', stock:'home', plans:'shop', account:'shop', team:'home', staff:'home', studio:'shop'};
+const TAB_OF = {say:'home', reply:'home', brief:'home', alertr:'home', legal:'shop', customers:'home', cust:'home', bcast:'home', guide:'home', home:'home', person:'home', remind:'home', owing:'owing', inbox:'inbox', money:'money', shop:'shop', hub:'home', catalogue:'home', item:'home', quotes:'home', quoteNew:'home', quote:'home', sales:'home', stock:'home', plans:'shop', account:'shop', team:'home', staff:'home', studio:'shop'};
 function viewTabBar(){
   if(!S.meta.onboarded || !(S.view.v in TAB_OF)) return '';
   const cur=TAB_OF[S.view.v]; const n=notes().items.length;

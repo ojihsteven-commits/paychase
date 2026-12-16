@@ -58,6 +58,7 @@ function viewFlow(){
       body= credit ? `<div class="wtiles">
           <button class="wtile ret" data-act="whoRet"><span class="wic">${sfIcon('contacts')}</span><b>${esc(t('wRet'))}</b><small>${esc(t('wRetSub',customers().length))}</small></button>
           <button class="wtile new" data-act="np"><span class="wic">${svg('addPerson')}</span><b>${esc(t('wNew'))}</b><small>${esc(t('wNewSub'))}</small></button></div>
+        <button class="wquick wsay" data-act="goSay">${sfIcon('mic')}<span><b>${esc(t('vSayRow'))}</b><small>${esc(t('vSaySub'))}</small></span>${svg('chev','dchev')}</button>
         <p class="ghead">${esc(t('wRetList'))}</p>
         <label class="osearch">${svg('search')}<span class="sr">${esc(t('custSearch'))}</span><input id="fq" type="search" autocomplete="off" placeholder="${esc(t('custSearch'))}" value="${esc(F.q)}" data-in="fq"></label>
         <div class="sgroup" id="flist">${whoCards()}</div>

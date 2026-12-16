@@ -25,15 +25,17 @@ function briefData(){
   const rem=L.due.filter(p=>waNum(p)||digits(p.phone||''));
   const waiting=allowed('money')?L.waiting:[];
   const cash=allowed('money') && evening() && !countedToday() && (cashToday().inC||cashToday().outC) ? cashToday() : null;
+  const remIds=new Set(rem.map(p=>p.id));
+  const broken=(typeof brokenPromises==='function'?brokenPromises():[]).filter(x=>!remIds.has(x.p.id)&&!(x.p.lastRem&&x.p.lastRem.day===today()));
   const amt=rem.reduce((a,p)=>a+p.balance,0);
-  return {rem, waiting, cash, amt, n:rem.length+waiting.length+(cash?1:0)};
+  return {rem, waiting, cash, broken, amt, n:rem.length+waiting.length+broken.length+(cash?1:0)};
 }
 
 /* Home: one quiet card at the top of the timeline */
 function briefCard(){
   if(!S.meta.onboarded) return '';
   const b=briefData(); if(!b.n) return '';
-  const bits=[b.rem.length?t('bRemN',b.rem.length):'', b.waiting.length?t('bWaitN',b.waiting.length):'', b.cash?t('bCash'):''].filter(Boolean).join(' · ');
+  const bits=[b.rem.length?t('bRemN',b.rem.length):'', b.broken.length?t('bBrokeN',b.broken.length):'', b.waiting.length?t('bWaitN',b.waiting.length):'', b.cash?t('bCash'):''].filter(Boolean).join(' · ');
   return `<button class="bcard" data-act="goBrief"><span class="bic">${sfIcon('spark')}</span><span class="bct"><b>${esc(t('readyT'))}</b><small>${esc(bits)}</small></span>${b.amt?`<span class="bamt num">${esc(fmt(b.amt))}</span>`:''}${svg('chev','dchev')}</button>`;
 }
 
@@ -56,8 +58,12 @@ function viewBrief(){
       : `<div class="bdone">${svg('check')}<b>${esc(t('bNoRem'))}</b><small>${esc(t('bNoRemSub'))}</small></div>`}
     ${b.waiting.length?`<p class="ghead">${esc(t('bWaitH'))}</p><div class="sgroup">${b.waiting.map(y=>{ const p=L.P[y.personId]; return `<div class="brow wrap"><span class="avs">${avatar(p)}</span><span class="cl3"><b>${esc(personLabel(p))} · ${esc(fmt(y.amount))}</b><small>${esc(y.method==='Transfer'?t('transfer'):t('other'))} · ${esc(fmtDate(y.day))}</small></span>
         <span class="bacts"><button class="bmini in" data-act="arrived" data-id="${y.id}">${esc(t('itArrived'))}</button><button class="bmini grey" data-act="notcome" data-id="${y.id}">${esc(t('itDidNot'))}</button></span></div>`; }).join('')}</div><p class="gfoot">${esc(t('bWaitNote'))}</p>`:''}
+    ${b.broken.length?`<p class="ghead">${esc(t('bPromH'))}</p><div class="sgroup">${b.broken.map(({p,pr})=>`<div class="brow"><span class="avs">${avatar(p)}</span><span class="cl3"><b>${esc(personLabel(p))}</b><small>${esc(fmt(p.balance))} · ${esc(t('bPromRow',fmtDate(pr.due),pr.amt?fmt(Math.round(pr.amt)*100):''))}</small></span>
+        <button class="bmini" data-act="composeFirm" data-pid="${p.id}">${esc(t('remind'))}</button></div>`).join('')}</div>`:''}
     <p class="ghead">${esc(t('bToolsH'))}</p>
     <div class="sgroup">
+      ${allowed('sale')||allowed('pay')?setRow({act:'goSay', icon:'mic', sf:1, c:'#FF3B30', label:t('vSayRow'), sub:t('vSaySub')}):''}
+      ${setRow({act:'goReply', icon:'reply', c:'#5856D6', label:t('pkRow'), sub:t('pkRowSub')})}
       ${allowed('pay')?setRow({act:'goAlert', icon:'bank', c:'#007AFF', label:t('arT'), sub:t('arSub')}):''}
       ${allowed('money')?setRow({act:'cashOpen', icon:'cash', c:'#34C759', label:t('ccT'), sub:cc?t('ccDone',fmt(cc.counted)):t('ccSub'), value:cc?'':fmt(cash.expected)}):''}
     </div>
@@ -167,6 +173,7 @@ function viewAlert(){
 
 /* ---------- Actions ---------- */
 Object.assign(A, {
+  composeFirm:(d)=>{ A.composeFor({pid:d.pid}); if(S.compose){ S.compose.tone='firm'; S.compose.msg=reminderText(L.P[d.pid],S.compose.lang,'firm'); render(); } },
   goBrief:()=>{ buzz(6); S.RQ=null; go({v:'brief'}); },
   briefSkip:async(d)=>{ await A.fupSkip({pid:d.pid}); },
   briefApprove:()=>{ const ids=briefData().rem.map(p=>p.id); if(!ids.length) return; S.RQ={ids, sent:[], skip:[]}; render(); window.scrollTo(0,0); },
@@ -199,11 +206,11 @@ document.addEventListener('input', e=>{ const k=e.target.dataset.in;
 /* Shared from the SMS app or WhatsApp (Android share sheet → Paychase) */
 function shareIn(){ try{ const q=new URLSearchParams(location.search); const x=[q.get('text'),q.get('title')].filter(Boolean).join('\n'); if(!x) return;
     history.replaceState(null,'',location.pathname); const go2=()=>{ if(S.meta&&S.meta.onboarded&&L){ A.goAlert({text:x}); } else setTimeout(go2,400); }; setTimeout(go2,600); }catch(e){} }
-shareIn();
+setTimeout(()=>shareIn(),0);
 
 /* ---------- Strings ---------- */
 const AGENT_T = {
-  en:{readyT:'Ready for you', readySub:'Paychase prepared today’s work. You approve it.', bRemN:n=>n===1?'1 reminder':`${n} reminders`, bWaitN:n=>n===1?'1 payment to check':`${n} payments to check`, bCash:'count your cash',
+  en:{bBrokeN:n=>n===1?'1 broken promise':`${n} broken promises`, readyT:'Ready for you', readySub:'Paychase prepared today’s work. You approve it.', bRemN:n=>n===1?'1 reminder':`${n} reminders`, bWaitN:n=>n===1?'1 payment to check':`${n} payments to check`, bCash:'count your cash',
     bHeroL:'To recover today', bHeroSub:n=>n===1?'1 customer to remind. The message is written for you.':`${n} customers to remind. Each message is written for you.`, bApprove:n=>n===1?'Approve and send 1 reminder':`Approve and send ${n} reminders`, bApproveNote:'You send each one with a tap from your own WhatsApp or SMS. Nothing goes out by itself.',
     bRemH:'Reminders ready', dueTodayL:'pay day today', toneFirm:'firm', toneGentle:'gentle', bNoRem:'No reminders today', bNoRemSub:'Nobody is due or late right now.',
     bWaitH:'Payments to check', bWaitNote:'Open your bank app before you say a transfer arrived.', bToolsH:'Tools', bRule:'Paychase prepares. You decide. Nothing is sent or recorded without you.',
