@@ -92,6 +92,7 @@ function viewCust(){
       ${qa('custCall','phone',t('callL'),`data-id="${p.id}"`,!p.phone)}
       ${qa('custWa','chat','WhatsApp',`data-id="${p.id}"`,!wa)}
       ${qa('custSms','sms','SMS',`data-id="${p.id}"`,!p.phone)}
+      ${emailOf(p)?qa('custMail','mail',t('emailL'),`data-id="${p.id}"`):''}
       ${qa('custOpen','ledger',t('custPurch'),`data-pid="${p.id}"`,!st.n)}
     </div>
     <div class="sgroup cinfo">
@@ -116,71 +117,7 @@ function viewCust(){
 
 /* ---------- Broadcast ---------- */
 const BC_TPL = ['bcT1','bcT5','bcT2','bcT8','bcT6','bcT3','bcT4'];
-function bcAudience(aud){
-  const d30=addDays(today(),-30);
-  let xs=customers().filter(p=>waNum(p) && consentOf(p)!=='no');
-  if(aud==='yes') xs=xs.filter(p=>consentOf(p)==='yes');
-  if(aud==='owe') xs=xs.filter(p=>p.balance>0);
-  if(aud==='paid') xs=xs.filter(p=>p.balance===0 && p.debts.some(d=>!d.rev));
-  if(aud==='recent') xs=xs.filter(p=>p.debts.some(d=>!d.rev && d.day>=d30));
-  if(aud==='top'){ const ids=new Set(rankList().slice(0,10).map(x=>x.p.id)); xs=xs.filter(p=>ids.has(p.id)); }
-  if(aud==='pick'){ const sel=new Set((S.B&&S.B.pick)||[]); xs=customers().filter(p=>waNum(p) && sel.has(p.id)); }
-  return xs.sort((a,b)=>personLabel(a).localeCompare(personLabel(b)));
-}
-function bcText(msg, p){
-  const first=(p.name||'').split(' ')[0];
-  const body=msg.replace(/\{name\}/g, first||'').replace(/^\s*,\s*/,'').trim();
-  return `${body}\n\n— ${S.meta.shopName||'Paychase'}${S.meta.shopPhone?' · '+S.meta.shopPhone:''}\n${t('bcStop')}`;
-}
-function bcPickRows(){ const sel=new Set(S.B.pick||[]); const q=(S.bq||'').trim();
-  const xs=customers().filter(p=>waNum(p) && consentOf(p)!=='no' && (!q||custMatch(p,q))).sort((a,b)=>personLabel(a).localeCompare(personLabel(b)));
-  return xs.map(p=>`<button class="srow2" data-act="bcPickT" data-id="${p.id}"><span class="avs">${avatar(p)}</span><span class="sl2">${esc(personLabel(p))}<small>${esc(p.phone)}</small></span>${sel.has(p.id)?svg('check','bcchk'):'<span class="bcchk"></span>'}</button>`).join('')||`<p class="cempty">${esc(t('noMatch'))}</p>`; }
 function bcRecs(){ return [...S.recs.values()].filter(r=>r.t==='bcast').sort((a,b)=>b.at-a.at); }
-function viewBcast(){
-  const B=S.B=S.B||{aud:'all', ch:'wa', msg:'', step:'compose'};
-  const run=B.runId && S.recs.get(B.runId);
-  if(B.step==='send' && run){
-    const sent=new Set(run.sent||[]); const ids=run.ids.filter(id=>L.P[id]); const done=ids.filter(id=>sent.has(id)).length;
-    const next=ids.find(id=>!sent.has(id));
-    return `<section class="page nodock bcast">
-      ${navBar({back:'bcBack', backLabel:t('bcastT'), title:t('bcSending'), hide:false})}
-      <div class="bcprog"><b class="num">${done} / ${ids.length}</b><span>${esc(t('bcSentOf'))}</span><div class="bar3 blue"><i style="width:${ids.length?Math.round(done/ids.length*100):0}%"></i></div>
-        ${next?`<button class="btn block bcnext" data-act="bcSend" data-id="${next}">${svg(run.ch==='sms'?'sms':'chat')}${esc(t('bcSendTo',personLabel(L.P[next])))}</button>`:`<p class="bcdone">${svg('check')}${esc(t('bcAllDone'))}</p>`}
-        <p class="gfoot" style="margin:10px 0 0">${esc(t('bcHow'))}</p></div>
-      <p class="ghead">${esc(t('bcList'))}</p>
-      <div class="sgroup">${ids.map(id=>{ const p=L.P[id]; const ok=sent.has(id); return `<button class="srow2" data-act="bcSend" data-id="${id}"><span class="avs">${avatar(p)}</span><span class="sl2">${esc(personLabel(p))}<small>${esc(p.phone)}</small></span><span class="sv ${ok?'okc':''}">${ok?esc(t('bcSent')):esc(t('bcSendBtn'))}</span></button>`; }).join('')}</div>
-    </section>`;
-  }
-  const auds=[['all','bcAll'],['yes','bcYes'],['owe','custOwe'],['paid','fPaidUp'],['recent','bcRecent'],['top','bcTop'],['pick','bcPick']];
-  const items=(typeof activeItems==='function'?activeItems():[]).filter(i=>i.price>0);
-  const list=bcAudience(B.aud); const noPhone=customers().filter(p=>!waNum(p)).length; const optedOut=customers().filter(p=>consentOf(p)==='no').length;
-  const hist=bcRecs().slice(0,5);
-  const sample=list[0]||{name:'Ada'};
-  return `<section class="page nodock bcast ssec">
-    ${navBar({back:'goBack', backLabel:t('customersT'), title:t('bcastT'), hide:true})}${largeTitle(t('bcastT'))}
-    <p class="csub">${esc(t('bcIntro'))}</p>
-    <p class="ghead">${esc(t('bcWho'))}</p>
-    <div class="sgroup">${auds.map(([k,l])=>{ const n=bcAudience(k).length; return `<button class="srow2" data-act="bcAud" data-v="${k}"><span class="sl2">${esc(t(l))}</span><span class="sv">${n}</span>${B.aud===k?svg('check','bcchk'):'<span class="bcchk"></span>'}</button>`; }).join('')}</div>
-    ${B.aud==='pick'?`<label class="osearch" style="margin-top:12px">${svg('search')}<input type="search" placeholder="${esc(t('custSearch'))}" value="${esc(S.bq||'')}" data-in="bq" autocomplete="off"></label><div class="sgroup" id="bcpick">${bcPickRows()}</div>`:''}
-    <p class="gfoot">${esc(t('bcSkip',noPhone,optedOut))}</p>
-    <p class="ghead">${esc(t('bcMsg'))}</p>
-    <div class="card bcmsg">
-      <div class="bctpl">${BC_TPL.map(k=>`<button data-act="bcTpl" data-k="${k}">${esc(t(k+'n'))}</button>`).join('')}</div>
-      <textarea id="bcm" class="inp" rows="5" maxlength="700" placeholder="${esc(t('bcPh'))}" data-in="bcm">${esc(B.msg)}</textarea>
-      <p class="hint" style="margin:6px 0 10px">${esc(t('bcNameTip'))}</p>
-      ${items.length?`<button class="cline cbtn bcadd" data-act="bcItems">${svg('goods')}${esc(t('bcAddItems'))}</button>`:''}
-    </div>
-    ${B.itemsOpen&&items.length?`<p class="ghead">${esc(t('bcPickItems'))}</p><div class="sgroup">${items.map(i=>`<button class="srow2" data-act="bcItem" data-id="${i.id}"><span class="sl2">${esc(i.name)}</span><span class="sv num">${esc(fmt(i.price))}</span>${svg(B.msg.includes(i.name)?'check':'plus2','bcchk')}</button>`).join('')}</div>`:''}
-    <p class="ghead">${esc(t('bcPreview'))}</p>
-    <div class="bcprev"><div class="bubble" id="bcpv">${esc(bcText(B.msg||t('bcPh'), sample)).replace(/\n/g,'<br>')}</div></div>
-    <p class="ghead">${esc(t('bcVia'))}</p>
-    <div class="card"><div class="set col"><div class="seg"><button class="${B.ch==='wa'?'on':''}" data-act="bcCh" data-v="wa">${svg('chat')}WhatsApp</button><button class="${B.ch==='sms'?'on':''}" data-act="bcCh" data-v="sms">${svg('sms')}SMS</button></div></div></div>
-    <div class="bcgo"><button class="btn block" data-act="bcStart" ${list.length&&B.msg.trim()?'':'disabled'}>${sfIcon('bcast')}${esc(t('bcStart',list.length))}</button>
-      <p class="gfoot" style="margin:8px 4px 0">${esc(t('bcRule'))}</p></div>
-    ${hist.length?`<p class="ghead">${esc(t('bcHist'))}</p><div class="sgroup">${hist.map(r=>`<button class="srow2" data-act="bcResume" data-id="${r.id}"><span class="sl2">${esc((r.msg||'').slice(0,48))}${(r.msg||'').length>48?'…':''}<small>${esc(fmtDate(r.day,true))} · ${esc(r.ch==='sms'?'SMS':'WhatsApp')}</small></span><span class="sv">${(r.sent||[]).length}/${r.ids.length}</span>${svg('chev','dchev')}</button>`).join('')}</div>`:''}
-  </section>`;
-}
-
 /* ---------- Actions ---------- */
 Object.assign(A, {
   custSeg:(d)=>{ S.cseg=d.v; render(); },
@@ -232,19 +169,8 @@ Object.assign(A, {
   bcItems:()=>{ S.B.itemsOpen=!S.B.itemsOpen; render(); },
   bcItem:(d)=>{ const i=L.items[d.id]; if(!i) return; const line=`• ${i.name} — ${fmt(i.price)}`; if(!S.B.msg.includes(line)) S.B.msg=(S.B.msg.trim()?S.B.msg.trimEnd()+'\n':'')+line; const y=window.scrollY; render(); window.scrollTo(0,y); },
   custMsg:(d)=>{ if(!allowed('bcast')) return; if(!gate('bcast')) return; S.B={aud:'pick', pick:[d.id], ch:'wa', msg:'', step:'compose'}; go({v:'bcast'}); },
-  bcCh:(d)=>{ S.B.ch=d.v; render(); },
-  bcTpl:(d)=>{ S.B.msg=t(d.k); render(); },
-  bcStart:async()=>{ const B=S.B; const ids=bcAudience(B.aud).map(p=>p.id); if(!ids.length||!B.msg.trim()) return;
-    const id=uid('bc'); await commit([{id,t:'bcast',msg:B.msg.trim(),aud:B.aud,ch:B.ch,ids,sent:[],upd:Date.now(),at:Date.now(),day:today()}]);
-    B.runId=id; B.step='send'; render(); window.scrollTo(0,0); },
   bcResume:(d)=>{ const r=S.recs.get(d.id); if(!r) return; S.B={aud:r.aud, ch:r.ch, msg:r.msg, step:'send', runId:r.id}; render(); window.scrollTo(0,0); },
   bcBack:()=>{ S.B.step='compose'; S.B.runId=null; render(); },
-  bcSend:async(d)=>{ const r=S.recs.get(S.B.runId); const p=L.P[d.id]; if(!r||!p) return;
-    const text=bcText(r.msg, p); const n=waNum(p);
-    const url = r.ch==='sms' ? `sms:${p.phone.replace(/\s/g,'')}?body=${encodeURIComponent(text)}` : `https://wa.me/${n}?text=${encodeURIComponent(text)}`;
-    window.open(url, '_blank');
-    if(!(r.sent||[]).includes(p.id)) await commit([{...r, sent:[...(r.sent||[]), p.id], upd:Date.now()}]);
-    render(); },
 });
 /* Typing: search, broadcast message, new/edit customer fields (no re-render, so the keyboard stays up) */
 document.addEventListener('input', e=>{ const el=e.target;

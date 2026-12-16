@@ -212,6 +212,7 @@ function custList(){
   if(q) list=people.filter(p=>matches(p,q) && (p.debts.length||p.pays.length));
   else if(f==='paid') list=people.filter(p=>p.balance===0 && p.debts.some(d=>!d.rev));
   else { list=L.owing.slice(); if(f!=='all') list=list.filter(p=>owingInfo(p).group===f); }
+  const pf=periodFrom(S.owingPer||'all'); if(pf && !q) list=list.filter(p=>p.debts.some(d=>!d.rev && d.day>=pf && (f==='paid' || d.bal>0)));
   const inf=new Map(list.map(p=>[p.id,owingInfo(p)]));
   list.sort(sort==='big'?(a,b)=>b.balance-a.balance : sort==='late'?(a,b)=>(inf.get(b.id).days-inf.get(a.id).days)||(b.balance-a.balance) : sort==='old'?(a,b)=>inf.get(a.id).oldest<inf.get(b.id).oldest?-1:1 : sort==='az'?(a,b)=>personLabel(a).localeCompare(personLabel(b)) : (a,b)=>b.lastAct-a.lastAct);
   return list;
@@ -228,7 +229,6 @@ function viewOwing(){
   const tot=cnt('all'), lateN=cnt('late');
   const label={all:'fAll',late:'fLate',soon:'fSoon',later:'fLater',nodate:'fNoDate',paid:'fPaidUp'};
   const fp=fmtParts(tot.amt);
-  const pills=['all','late','soon','later','nodate','paid'].map(g=>{ const n=g==='paid'?paidN:cnt(g).n; return (g==='all'||n)?`<button class="g-${g} ${f===g&&!S.oq?'on':''}" data-act="owingFilter" data-v="${g}" role="tab" aria-selected="${f===g}">${esc(t(label[g]))}<b>${n}</b></button>`:''; }).join('');
   return `<section class="page owing2">
     ${navBar({title:t('toRecover'), large:true, hide:true})}${largeTitle(t('toRecover'), sayBtn(`${t('moneyToRecover')}: ${sayAmount(tot.amt)}. ${t('owingSum',tot.n,lateN.n)}.`,'owing'))}
     <div class="osum2">
@@ -239,9 +239,12 @@ function viewOwing(){
       <div class="olegend">${['late','soon','later','nodate'].map(g=>{ const c=cnt(g); return c.n?`<span class="g-${g}"><i></i>${esc(t(label[g]))} <b class="num">${esc(fmt(c.amt))}</b></span>`:''; }).join('')}</div>`:''}
     </div>
     <label class="osearch">${svg('search')}<span class="sr">${esc(t('cSearch'))}</span><input id="oq" type="search" autocomplete="off" placeholder="${esc(t('cSearch'))}" value="${esc(S.oq||'')}" data-in="oq">${S.oq?`<button class="oqx" data-act="oqClear" aria-label="${esc(t('removeL'))}">${svg('x')}</button>`:''}</label>
-    <div class="ofilt2" role="tablist">${pills}</div>
-    <div class="ghead2"><span id="ocount">${esc(S.oq?t('cResults'):t(label[f]))}</span>
-      <label class="osel">${esc(t('sortBy'))}: <select data-sel="owingSort" aria-label="${esc(t('sortBy'))}">${[['recent','sRecent'],['big','sBig'],['late','sLate'],['old','sOld'],['az','sAZ']].map(([k,l])=>`<option value="${k}" ${sort===k?'selected':''}>${esc(t(l))}</option>`).join('')}</select>${svg('chev')}</label></div>
+    <div class="pfilter ofbtns">
+      ${filterBtn('owingFilterV', S.oq?'all':f, ['all','late','soon','later','nodate','paid'].map(g=>{ const n=g==='paid'?paidN:cnt(g).n; return [g, `${t(label[g])} (${n})`, `${t(label[g])} · ${n}`]; }), 'filter', t('filterL'))}
+      ${filterBtn('owingPerV', S.owingPer||'all', PERIODS.map(([k,l])=>[k, t(l), k==='all'?t('allTime'):t(l)]), 'calendar', t('periodSold'))}
+      ${filterBtn('owingSortV', sort, [['recent','sRecent'],['big','sBig'],['late','sLate'],['old','sOld'],['az','sAZ']].map(([k,l])=>[k,t(l)]), 'sort', t('sortL'))}
+    </div>
+    <div class="ghead2"><span id="ocount">${esc(S.oq?t('cResults'):t(label[f]))}${S.owingPer&&S.owingPer!=='all'?' · '+esc(t((PERIODS.find(x=>x[0]===S.owingPer)||[])[1]||'allTime')):''}</span></div>
     <ul class="olist2 ${S.enterList?'enter':''}" id="olist">${custListHtml()}</ul>
   </section>`;
 }
@@ -665,7 +668,7 @@ function viewCompose(){
       <div class="seg" style="margin-top:12px">${LANGS.map(([k,n])=>`<button class="${c.lang===k?'on':''}" data-act="remLang" data-l="${k}">${esc(n)}</button>`).join('')}</div>
     </div>
     <div class="cta row"><button class="btn rem grow" data-act="send" data-ch="WhatsApp" ${c.phone?'':'disabled'}>${svg('chat')}${esc(t('whatsapp'))}</button>
-      <button class="btn rem grow" data-act="send" data-ch="SMS" ${c.phone?'':'disabled'}>${svg('sms')}${esc(t('sms'))}</button></div>
+      <button class="btn rem grow" data-act="send" data-ch="SMS" ${c.phone?'':'disabled'}>${svg('sms')}${esc(t('sms'))}</button>${L.P[c.personId]&&emailOf(L.P[c.personId])?`<button class="btn rem grow" data-act="sendMail">${svg('mail')}${esc(t('emailL'))}</button>`:''}</div>
   </section>`;
 }
 

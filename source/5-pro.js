@@ -274,7 +274,7 @@ function viewQuotes(){
   const row=q=>{ const p=L.P[q.personId]; return `<button class="crow" data-act="quoteOpen" data-id="${q.id}">
     <span class="cic q-${q.status}">${svg('doc')}</span><span class="cn"><b>${esc(p?personLabel(p):'—')}</b><small>${esc(q.ref)} · ${esc(fmtDate(q.day))}${q.valid?' · '+esc(t('validUntil',fmtDate(q.valid))):''}</small></span>
     <span class="qst ${q.status}">${esc(t('qs_'+q.status))}</span><span class="num">${esc(fmt(q.total))}</span></button>`; };
-  const body = qs.length ? `<div class="wtools"><div class="seg">${['all','open','converted','declined','expired'].map(k=>`<button class="${f===k?'on':''}" data-act="qF" data-v="${k}">${esc(k==='all'?t('allL'):t('qs_'+k))}</button>`).join('')}</div></div>
+  const body = qs.length ? `<div class="wtools"><div class="pfilter" style="margin:0">${filterBtn('qF', f, ['all','open','converted','declined','expired'].map(k=>[k, k==='all'?t('allL'):t('qs_'+k)]), 'filter', t('filterL'))}</div></div>
     <div>${list.map(row).join('')||`<p class="hint" style="padding:0 16px">${esc(t('noMatch'))}</p>`}</div>`
     : `<div class="empty"><div class="eic">${svg('doc')}</div><h2>${esc(t('noQuotes'))}</h2><p>${esc(t('noQuotesSub'))}</p></div>`;
   return proPage(t('quotes'), `${body}<div class="wfoot"><button class="btn block" data-act="quoteNew">${svg('doc')}${esc(t('newQuote'))}${lockTag('quotes')}</button></div>`, {back:'wback', backLabel:t('workspace')});
@@ -368,7 +368,7 @@ function viewSales(){
   const P=S.salesP||'month', st=S.salesS||'all';
   const stLbl={paid:t('stPaid'),part:t('stPart'),owing:t('stOwing'),cancelled:t('stCancelled')};
   return proPage(t('salesT'), `<p class="gsub">${esc(t('salesSub'))}</p>
-    <div class="wtools"><div class="seg">${['today','week','month','year','all'].map(k=>`<button class="${P===k?'on':''}" data-act="salesP" data-v="${k}">${esc({today:t('today_p'),week:t('thisWeek'),month:t('thisMonth'),year:t('thisYear'),all:t('allTime')}[k])}</button>`).join('')}</div>
+    <div class="wtools"><div class="pfilter" style="margin:0">${filterBtn('salesP', P, [['today',t('today_p')],['week',t('thisWeek')],['month',t('thisMonth')],['year',t('thisYear')],['all',t('allTime')]], 'calendar', t('periodL'))}</div>
       <label class="gsearch wsearch">${svg('search')}<input type="search" placeholder="${esc(t('searchL'))}" value="${esc(S.salesQ||'')}" data-in="salesQ"></label>
       <div class="seg">${['all','owing','part','paid','cancelled'].map(k=>`<button class="${st===k?'on':''}" data-act="salesS" data-v="${k}">${esc(k==='all'?t('allL'):stLbl[k])}</button>`).join('')}</div></div>
     <div class="statgrid"><div class="stat"><small>${esc(t('salesTot'))} · ${live.length}</small><b class="num">${esc(fmt(sum))}</b></div>
