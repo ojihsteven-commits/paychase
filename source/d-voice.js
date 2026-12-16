@@ -331,38 +331,75 @@ function viewReply(){
    When cloud listening is switched on (Pro + keys), the audio itself is recorded and sent for
    transcription that knows Nigerian accents and the customers' names. */
 let REC=null, MREC=null;
+/* v62 engine. What went wrong before on Android: each tap (and each restart) made a new recogniser
+   while the phone's speech service was still closing the last one, 120 ms later. The service
+   then hears less and less, and in the end never starts. Now:
+   • one engine at a time: a new session never starts until the last one has fully ended
+     (onend), with a 450 ms gap so the phone can release the microphone;
+   • the spoken reply ("I heard a new sale") is silenced and finished before listening starts;
+   • a stuck engine is reset once on its own before any error is shown;
+   • every tap starts a fresh recording (the old text no longer piles up);
+   • leaving the page or the app always releases the microphone. */
 function micUI(){ const b=document.querySelector('.vmic'); const h=document.querySelector('.vhint'); const V=S.V; if(!V) return;
   if(b){ b.classList.toggle('on', !!V.listening); b.dataset.act=V.listening||V.wantListen?'micStop':'micStart'; }
   if(h) h.textContent = V.err ? t('vErr_'+(['not-allowed','service-not-allowed','network','no-speech','nostart','audio-capture'].includes(V.err)?V.err.replace(/-/g,''):'other')) : V.busy ? t('vReading') : V.listening ? t('vListening') : V.wantListen ? t('vStarting') : (hasSR()||cloudListen()?t('vTap'):t('vNoSR'));
-  const el=$('#vtext'); if(el && V.listening) el.value=V.text; const r=document.querySelector('[data-act="vRead"]'); if(r) r.disabled=!V.text.trim(); }
-function micStart(){
-  const V=S.V; if(!V) return; V.err=''; V.draft=null; V.alts=[];
+  const el=$('#vtext'); if(el && (V.listening||V.wantListen)) el.value=V.text; const r=document.querySelector('[data-act="vRead"]'); if(r) r.disabled=!V.text.trim(); }
+const ENG={busy:false, endedAt:0, next:null, noPhrases:false, guard:null};
+function engFree(fn){ /* run fn once the previous session has fully ended */
+  const go=()=>{ const wait=Math.max(0, 450-(Date.now()-ENG.endedAt)); setTimeout(fn, wait); };
+  if(!ENG.busy) return go();
+  ENG.next=go; clearTimeout(ENG.guard);
+  ENG.guard=setTimeout(()=>{ if(ENG.busy){ ENG.busy=false; ENG.endedAt=Date.now(); REC=null; const n=ENG.next; ENG.next=null; n&&n(); } }, 2500);
+}
+function engEnded(){ ENG.busy=false; ENG.endedAt=Date.now(); clearTimeout(ENG.guard); const n=ENG.next; ENG.next=null; if(n) n(); }
+function ttsQuiet(fn){ stopSpeak(); let k=0; const tick=()=>{ const busy='speechSynthesis' in window && (speechSynthesis.speaking||speechSynthesis.pending); if(busy && k++<10){ try{ speechSynthesis.cancel(); }catch(e){} return setTimeout(tick,100); } setTimeout(fn, busy||k?250:0); }; tick(); }
+function micStart(auto){
+  const V=S.V; if(!V) return; V.err=''; V.draft=null; V.alts=[]; V.text=''; V.auto=!!auto;
   if(cloudListen()) return recStart();
   const SRc=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SRc){ const x=$('#vtext'); if(x) x.focus(); return; }
-  if(REC){ try{ REC.onend=null; REC.abort(); }catch(e){} REC=null; }
-  stopSpeak(); V.wantListen=true; V.silent=0; V.finals=V.text?[V.text.trim()]:[]; V.started=Date.now(); buzz(12);
-  micUI(); srSession(SRc);
+  V.wantListen=true; V.silent=0; V.finals=[]; V.started=Date.now(); V.retried=false; V.run=(V.run||0)+1; buzz(12); micUI();
+  if(REC){ const old=REC; old.__dead=true; try{ old.abort(); }catch(e){} }
+  const run=V.run; ttsQuiet(()=>engFree(()=>{ if(S.V===V && V.wantListen && V.run===run) srSession(SRc); }));
 }
 function srSession(SRc){
-  const V=S.V; if(!V||!V.wantListen) return;
-  const r=new SRc(); REC=r; let got=false, sess='', inter='';
+  const V=S.V; if(!V||!V.wantListen) return; const run=V.run;
+  let r; try{ r=new SRc(); }catch(e){ V.err='nostart'; V.wantListen=false; render(); return; }
+  REC=r; let got=false, sess='', inter='', started=false;
   r.lang=SR_LANG[S.meta.lang]||'en-NG'; r.interimResults=true; r.continuous=false; r.maxAlternatives=5;
-  try{ if(window.SpeechRecognitionPhrase && 'phrases' in r) r.phrases=customers().map(p=>p.name).filter(Boolean).slice(0,80).map(n=>new SpeechRecognitionPhrase(n,5)); }catch(e){}
-  r.onstart=()=>{ if(REC!==r) return; V.listening=true; micUI(); };
-  r.onresult=e=>{ if(REC!==r) return; sess=''; inter=''; for(let i=0;i<e.results.length;i++){ const x=e.results[i][0].transcript; if(e.results[i].isFinal){ sess+=x+' '; for(let k=1;k<e.results[i].length;k++) V.alts.push(e.results[i][k].transcript); } else inter+=x; }
+  if(!ENG.noPhrases){ try{ if(window.SpeechRecognitionPhrase && 'phrases' in r) r.phrases=customers().map(p=>p.name).filter(Boolean).slice(0,80).map(n=>new SpeechRecognitionPhrase(n,5)); }catch(e){ ENG.noPhrases=true; } }
+  const live=()=>REC===r && !r.__dead && S.V===V && V.run===run;
+  r.onstart=()=>{ started=true; if(!live()) return; V.listening=true; micUI(); };
+  r.onresult=e=>{ if(!live()) return; sess=''; inter=''; for(let i=0;i<e.results.length;i++){ const x=e.results[i][0].transcript; if(e.results[i].isFinal){ sess+=x+' '; for(let k=1;k<e.results[i].length;k++) V.alts.push(e.results[i][k].transcript); } else inter+=x; }
     got=true; V.text=[...V.finals, sess.trim(), inter.trim()].filter(Boolean).join(' '); micUI(); };
-  r.onerror=e=>{ if(REC!==r) return; if(['not-allowed','service-not-allowed','audio-capture'].includes(e.error)){ V.wantListen=false; V.err=e.error; } else if(e.error==='network'){ V.err='network'; } };
-  r.onend=()=>{ if(REC!==r) return; REC=null; V.listening=false;
+  r.onerror=e=>{ const er=e&&e.error; if(er==='phrases-not-supported'){ ENG.noPhrases=true; r.__retry=true; return; } if(!live()) return;
+    if(['not-allowed','service-not-allowed','audio-capture'].includes(er)){ V.wantListen=false; V.err=er; }
+    else if(er==='network'){ V.err='network'; } /* no-speech and aborted are normal between sentences */ };
+  r.onend=()=>{ clearTimeout(r.__wd); const was=live(); if(REC===r) REC=null; if(!r.__ended){ r.__ended=true; engEnded(); }
+    if(!was) return; V.listening=false;
+    if(r.__retry){ return engFree(()=>{ if(S.V===V && V.wantListen && V.run===run) srSession(SRc); }); }
     const add=(sess||inter).trim(); if(add) V.finals.push(add); V.text=V.finals.join(' ');
-    if(got) V.silent=0; else V.silent++;
-    const keep=V.wantListen && V.silent<2 && Date.now()-V.started<90000 && V.err!=='network';
-    if(keep){ micUI(); setTimeout(()=>{ if(S.V===V && V.wantListen) srSession(SRc); },120); return; }
-    V.wantListen=false; if(!V.text.trim() && !V.err) V.err='no-speech'; render(); if(V.text.trim() && !V.draft) A.vRead(); };
-  try{ r.start(); }catch(e){ V.err='nostart'; V.wantListen=false; render(); return; }
-  setTimeout(()=>{ if(REC===r && !V.listening && V.wantListen){ try{ r.abort(); }catch(e){} V.err='nostart'; V.wantListen=false; REC=null; render(); } }, 3000);
+    if(got) V.silent=0; else if(started) V.silent++;
+    const keep=V.wantListen && V.silent<(V.finals.length?1:2) && Date.now()-V.started<90000 && V.err!=='network' && !V.err;
+    if(keep){ micUI(); engFree(()=>{ if(S.V===V && V.wantListen && V.run===run) srSession(SRc); }); return; }
+    V.wantListen=false; if(!V.text.trim() && !V.err && !V.auto) V.err='no-speech'; render(); if(V.text.trim() && !V.draft) A.vRead(); };
+  ENG.busy=true;
+  try{ r.start(); }catch(e){ ENG.busy=false; REC=null; return stuck(SRc, V, run); }
+  /* Watchdog: the phone never said it started → reset once by itself, then say so */
+  r.__wd=setTimeout(()=>{ if(REC===r && !started){ r.__dead=true; try{ r.abort(); }catch(e){} REC=null; r.__ended=true; engEnded(); stuck(SRc, V, run); } }, 5000);
 }
-function micStop(){ const V=S.V; if(V) V.wantListen=false; if(MREC){ try{ MREC.stop(); }catch(e){} return; } if(REC){ try{ REC.stop(); }catch(e){} } }
+function stuck(SRc, V, run){
+  if(S.V!==V || V.run!==run || !V.wantListen) return;
+  if(!V.retried && !V.text){ V.retried=true; ENG.endedAt=Date.now()+400; return engFree(()=>{ if(S.V===V && V.wantListen && V.run===run) srSession(SRc); }); }
+  V.wantListen=false; V.listening=false; if(!V.text.trim()) V.err=V.auto?'':'nostart'; render(); if(V.text.trim()) A.vRead();
+}
+function micStop(){ const V=S.V; const was=!!(V&&(V.wantListen||V.listening)); if(V) V.wantListen=false; if(!was && !MREC && !REC) return; if(MREC){ try{ MREC.stop(); }catch(e){} return; }
+  if(REC && V && V.listening){ try{ REC.stop(); }catch(e){} return; }
+  /* tapped Stop before the phone started listening: cancel the start and free the button */
+  if(V){ V.run=(V.run||0)+1; V.listening=false; } if(REC){ const r=REC; r.__dead=true; try{ r.abort(); }catch(e){} }
+  if(V && V.text.trim() && !V.draft && !V.busy) A.vRead(); else micUI(); }
+function micRelease(){ const V=S.V; if(V){ V.wantListen=false; V.listening=false; V.run=(V.run||0)+1; } if(MREC){ try{ MREC.stop(); }catch(e){} } if(REC){ const r=REC; r.__dead=true; try{ r.abort(); }catch(e){} } }
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') micRelease(); });
 
 /* Cloud listening: record the audio, transcribe with names as hints, then understand it */
 function cloudListen(){ return canSmart() && navigator.onLine && S.cloudSTT===true && !!(navigator.mediaDevices&&window.MediaRecorder); }
@@ -391,8 +428,8 @@ async function recStart(){
 /* ---------- Actions ---------- */
 Object.assign(A, {
   goSay:()=>{ buzz(6); if(document.querySelector('.drawer.open')) toggleDrawer(false); S.V={text:'', draft:null, listening:false, alts:[]}; go({v:'say'}); cloudProbe(); },
-  sayBack:()=>{ A.micStop(); goBack(); },
-  micStart:()=>micStart(),
+  sayBack:()=>{ micRelease(); goBack(); },
+  micStart:()=>micStart(false),
   micStop:()=>micStop(),
   vExample:(d)=>{ S.V.text=t(d.k); A.vRead(); },
   vRead:async()=>{ const V=S.V; if(!V.text.trim()) return; A.micStop(); V.busy=true; render(); V.draft=await readText(V.text,'any'); V.busy=false; render();
@@ -430,7 +467,7 @@ shareIn = function(){ try{ const q=new URLSearchParams(location.search); const x
 
 /* ---------- Strings ---------- */
 const VOICE_T = {
-  en:{vStarting:'Starting the microphone…', vErr_notallowed:'Microphone blocked. Allow the microphone for Paychase in your phone settings, then tap again.', vErr_servicenotallowed:'Speech is not allowed on this phone. Type it below instead.', vErr_audiocapture:'No microphone found.', vErr_network:'Speech needs internet. Check your data and tap again, or type it below.', vErr_nospeech:'I did not hear anything. Tap and speak a little closer to the phone.', vErr_nostart:'The microphone did not start. Tap the button again.', vErr_other:'Something went wrong. Tap again, or type it below.', vCloudOn:'Cloud listening on — tuned for Nigerian voices and your customers’ names', vHeardAs:w=>`Heard as “${w}”`, vNotRight:'Not the right customer?', vIsIt:'Is it one of your customers?', vChoose:'Choose…', vNewNamed:n=>`New: ${n}`, vLearned:n=>`Got it. Paychase will remember this is ${n}.`, vT:'Say it', vSub:'Tell Paychase what happened, in your own words. It fills in the sale or payment for you to check.', vTap:'Tap the microphone and speak', vListening:'Listening… tap again when you finish', vNoSR:'Type it below, or tap the microphone on your keyboard', vStart:'Start speaking', vStop:'Stop',
+  en:{vStarting:'Starting the microphone…', vErr_notallowed:'Microphone blocked. Allow the microphone for Paychase in your phone settings, then tap again.', vErr_servicenotallowed:'Speech is not allowed on this phone. Type it below instead.', vErr_audiocapture:'No microphone found.', vErr_network:'Speech needs internet. Check your data and tap again, or type it below.', vErr_nospeech:'I did not hear anything. Tap and speak a little closer to the phone.', vErr_nostart:'The microphone did not start. Tap it again, or tap the box below and use the mic on your keyboard.', vErr_other:'Something went wrong. Tap again, or type it below.', vCloudOn:'Cloud listening on — tuned for Nigerian voices and your customers’ names', vHeardAs:w=>`Heard as “${w}”`, vNotRight:'Not the right customer?', vIsIt:'Is it one of your customers?', vChoose:'Choose…', vNewNamed:n=>`New: ${n}`, vLearned:n=>`Got it. Paychase will remember this is ${n}.`, vT:'Say it', vSub:'Tell Paychase what happened, in your own words. It fills in the sale or payment for you to check.', vTap:'Tap the microphone and speak', vListening:'Listening… tap again when you finish', vNoSR:'Type it below, or tap the microphone on your keyboard', vStart:'Start speaking', vStop:'Stop',
     vPh:'e.g. Chioma took two bags of rice for 50k, paid 20k, balance Friday', vRead:'Understand it', vReading:'Reading…', vUnderstood:'What Paychase understood', vBasic:'basic reading', vSmart:'smart reading', vSaved:'saved customer', vNew:'new customer', vMissing:'not heard',
     vType:'Type', vWho:'Customer', vWhat:'What', vHow:'Paid by', vPaidNow:'Paid now', vUnknown:'Not clear — try again', vUnclear:'Some parts were not clear. You can fix them on the next screen.',
     vApply:'Looks right — check and save', vApplyNote:'You will see the usual check screen. Nothing is saved until you tap Save.', vExamples:'Try saying', vEx1:'Chioma took two bags of rice for 50k, paid 20k, balance Friday', vEx2:'Musa paid 10k cash', vEx3:'Ada bought bridal makeup for 45000, paid nothing, she will pay next week',
@@ -438,8 +475,8 @@ const VOICE_T = {
     vSmartSign:'Sign in to a Paychase account on Pro to get smart reading in Pidgin, Hausa, Yoruba and Igbo.', vSmartPro:'Smart reading in Pidgin, Hausa, Yoruba and Igbo comes with Pro.', vSmartSoon:'Smart reading is being switched on. Basic reading is used for now.',
     pkT:'Customer replied', pkSub:'Paste or share what the customer said about paying. Paychase finds the date and sets their pay day.', pkPh:'e.g. Please I will pay on Friday', pkWho:'Who sent it?', pkDate:'Promised date', pkAll:a=>`All (${a})`, pkSave:'Set this pay day', pkNote:'Paychase reminds you that morning and tells you if the promise is broken.',
     bPromH:'Promises broken', bPromRow:(d,a)=>`promised ${d}${a?` · ${a}`:''}`, vSayRow:'Say a sale or payment', vSaySub:'Speak in your own words; Paychase fills it in.', pkRow:'A customer replied', pkRowSub:'Paste their “I will pay on…” message.'},
-  pcm:{vStarting:'Mic dey start…', vErr_notallowed:'Mic don block. Allow mic for Paychase for your phone settings.', vErr_network:'Talk need data. Check your data, or type am for down.', vErr_nospeech:'I no hear anything. Touch am and talk near di phone.', vErr_nostart:'Mic no start. Touch am again.', vHeardAs:w=>`I hear “${w}”`, vNotRight:'No be dis customer?', vIsIt:'Na one of your customers?', vChoose:'Choose…', vLearned:n=>`I don hear. Next time I go know say na ${n}.`, vT:'Talk am', vSub:'Tell Paychase wetin happen, as you dey talk am. E go fill di sale or payment make you check.', vTap:'Touch di mic make you talk', vListening:'I dey hear… touch am again when you finish', vNoSR:'Type am for down, or touch di mic for your keyboard', vPh:'e.g. Chioma carry two bag of rice for 50k, she pay 20k, balance na Friday', vRead:'Understand am', vUnderstood:'Wetin Paychase understand', vApply:'E correct — check and save', vApplyNote:'You go see di check page. Nothing go save until you press Save.', vExamples:'Try talk', vEx1:'Chioma carry two bag of rice for 50k, she pay 20k, balance na Friday', vEx2:'Musa pay 10k cash', vEx3:'Ada buy makeup for 45000, she never pay, she go pay next week', pkT:'Customer reply', pkSub:'Paste wetin customer talk about payment. Paychase go find di date.', pkPh:'e.g. I go pay you Friday', pkWho:'Who send am?', pkSave:'Set dis pay day', bPromH:'Dem break promise', vSayRow:'Talk sale or payment', pkRow:'Customer don reply'},
-  fr:{vStarting:'Démarrage du micro…', vErr_notallowed:'Micro bloqué. Autorisez-le dans les réglages du téléphone.', vErr_network:'Il faut Internet. Vérifiez vos données, ou écrivez ci-dessous.', vErr_nospeech:'Je n’ai rien entendu. Parlez plus près du téléphone.', vErr_nostart:'Le micro n’a pas démarré. Touchez encore.', vHeardAs:w=>`Entendu « ${w} »`, vNotRight:'Pas le bon client ?', vIsIt:'Est-ce un de vos clients ?', vChoose:'Choisir…', vLearned:n=>`Compris. Paychase s’en souviendra pour ${n}.`, vT:'Dites-le', vSub:'Dites à Paychase ce qui s’est passé, avec vos mots. La vente ou le paiement est rempli pour que vous vérifiiez.', vTap:'Touchez le micro et parlez', vListening:'J’écoute… touchez encore à la fin', vNoSR:'Écrivez ci-dessous, ou utilisez le micro du clavier', vPh:'ex. Chioma a pris deux sacs de riz pour 50000, payé 20000, le reste vendredi', vRead:'Comprendre', vUnderstood:'Ce que Paychase a compris', vApply:'C’est juste — vérifier et enregistrer', vApplyNote:'Rien n’est enregistré avant Enregistrer.', vExamples:'Essayez', vEx1:'Chioma a pris deux sacs de riz pour 50000, payé 20000, le reste vendredi', vEx2:'Musa a payé 10000 en espèces', vEx3:'Ada a acheté un maquillage pour 45000, rien payé, paiera la semaine prochaine', pkT:'Réponse du client', pkSub:'Collez ce que le client a dit sur le paiement.', pkPh:'ex. Je paierai vendredi', pkWho:'Qui l’a envoyé ?', pkSave:'Fixer ce jour de paiement', bPromH:'Promesses non tenues', vSayRow:'Dire une vente ou un paiement', pkRow:'Un client a répondu'},
+  pcm:{vStarting:'Mic dey start…', vErr_notallowed:'Mic don block. Allow mic for Paychase for your phone settings.', vErr_network:'Talk need data. Check your data, or type am for down.', vErr_nospeech:'I no hear anything. Touch am and talk near di phone.', vErr_nostart:'Mic no start. Touch am again, or touch di box for down and use di mic for your keyboard.', vHeardAs:w=>`I hear “${w}”`, vNotRight:'No be dis customer?', vIsIt:'Na one of your customers?', vChoose:'Choose…', vLearned:n=>`I don hear. Next time I go know say na ${n}.`, vT:'Talk am', vSub:'Tell Paychase wetin happen, as you dey talk am. E go fill di sale or payment make you check.', vTap:'Touch di mic make you talk', vListening:'I dey hear… touch am again when you finish', vNoSR:'Type am for down, or touch di mic for your keyboard', vPh:'e.g. Chioma carry two bag of rice for 50k, she pay 20k, balance na Friday', vRead:'Understand am', vUnderstood:'Wetin Paychase understand', vApply:'E correct — check and save', vApplyNote:'You go see di check page. Nothing go save until you press Save.', vExamples:'Try talk', vEx1:'Chioma carry two bag of rice for 50k, she pay 20k, balance na Friday', vEx2:'Musa pay 10k cash', vEx3:'Ada buy makeup for 45000, she never pay, she go pay next week', pkT:'Customer reply', pkSub:'Paste wetin customer talk about payment. Paychase go find di date.', pkPh:'e.g. I go pay you Friday', pkWho:'Who send am?', pkSave:'Set dis pay day', bPromH:'Dem break promise', vSayRow:'Talk sale or payment', pkRow:'Customer don reply'},
+  fr:{vStarting:'Démarrage du micro…', vErr_notallowed:'Micro bloqué. Autorisez-le dans les réglages du téléphone.', vErr_network:'Il faut Internet. Vérifiez vos données, ou écrivez ci-dessous.', vErr_nospeech:'Je n’ai rien entendu. Parlez plus près du téléphone.', vErr_nostart:'Le micro n’a pas démarré. Touchez encore, ou touchez la case ci-dessous et utilisez le micro du clavier.', vHeardAs:w=>`Entendu « ${w} »`, vNotRight:'Pas le bon client ?', vIsIt:'Est-ce un de vos clients ?', vChoose:'Choisir…', vLearned:n=>`Compris. Paychase s’en souviendra pour ${n}.`, vT:'Dites-le', vSub:'Dites à Paychase ce qui s’est passé, avec vos mots. La vente ou le paiement est rempli pour que vous vérifiiez.', vTap:'Touchez le micro et parlez', vListening:'J’écoute… touchez encore à la fin', vNoSR:'Écrivez ci-dessous, ou utilisez le micro du clavier', vPh:'ex. Chioma a pris deux sacs de riz pour 50000, payé 20000, le reste vendredi', vRead:'Comprendre', vUnderstood:'Ce que Paychase a compris', vApply:'C’est juste — vérifier et enregistrer', vApplyNote:'Rien n’est enregistré avant Enregistrer.', vExamples:'Essayez', vEx1:'Chioma a pris deux sacs de riz pour 50000, payé 20000, le reste vendredi', vEx2:'Musa a payé 10000 en espèces', vEx3:'Ada a acheté un maquillage pour 45000, rien payé, paiera la semaine prochaine', pkT:'Réponse du client', pkSub:'Collez ce que le client a dit sur le paiement.', pkPh:'ex. Je paierai vendredi', pkWho:'Qui l’a envoyé ?', pkSave:'Fixer ce jour de paiement', bPromH:'Promesses non tenues', vSayRow:'Dire une vente ou un paiement', pkRow:'Un client a répondu'},
   ha:{vT:'Faɗa', vRead:'Fahimta', vApply:'Daidai ne — duba ka ajiye', pkT:'Abokin ciniki ya amsa', bPromH:'An karya alkawari', vSayRow:'Faɗi siyarwa ko biya'},
   yo:{vT:'Sọ ọ́', vRead:'Ní òye rẹ̀', vApply:'Ó tọ̀nà — ṣàyẹ̀wò kí o fi pamọ́', pkT:'Oníbàárà fèsì', bPromH:'Wọ́n já ìlérí', vSayRow:'Sọ ọjà tàbí ìsanwó'},
   ig:{vT:'Kwuo ya', vRead:'Ghọta ya', vApply:'Ọ dị mma — lelee ma chekwaa', pkT:'Onye ahịa zara', bPromH:'Ha mebiri nkwa', vSayRow:'Kwuo ahịa ma ọ bụ ịkwụ ụgwọ'},

@@ -1,6 +1,6 @@
 /* Paychase service worker — offline app shell + pay-day notifications */
-const CACHE = 'remi-v61';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
+const CACHE = 'remi-v62';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './say-192.png', './sale-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== 'remi-state' && k !== 'paychase-voice').map(k => caches.delete(k)))).then(() => self.clients.claim()));

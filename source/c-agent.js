@@ -207,6 +207,10 @@ document.addEventListener('input', e=>{ const k=e.target.dataset.in;
 function shareIn(){ try{ const q=new URLSearchParams(location.search); const x=[q.get('text'),q.get('title')].filter(Boolean).join('\n'); if(!x) return;
     history.replaceState(null,'',location.pathname); const go2=()=>{ if(S.meta&&S.meta.onboarded&&L){ A.goAlert({text:x}); } else setTimeout(go2,400); }; setTimeout(go2,600); }catch(e){} }
 setTimeout(()=>shareIn(),0);
+/* Home-screen shortcuts (long-press the Paychase icon): Say it / New sale open straight there */
+function launchShortcut(){ try{ const q=new URLSearchParams(location.search); const k=q.has('say')?'say':q.has('sale')?'sale':''; if(!k) return;
+    history.replaceState(null,'',location.pathname); const go2=(n)=>{ if(S.meta&&S.meta.onboarded&&L&&!S.locked){ if(k==='say'){ A.goSay(); setTimeout(()=>{ if(S.view.v==='say') micStart(true); },500); } else if(allowed('sale')) A.startCredit({}); } else if(n<150) setTimeout(()=>go2(n+1),400); }; setTimeout(()=>go2(0),600); }catch(e){} }
+setTimeout(()=>launchShortcut(),0);
 
 /* ---------- Strings ---------- */
 const AGENT_T = {

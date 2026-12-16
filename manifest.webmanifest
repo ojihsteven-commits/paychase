@@ -34,5 +34,32 @@
       "title": "title",
       "text": "text"
     }
-  }
+  },
+  "shortcuts": [
+    {
+      "name": "Say it — record by voice",
+      "short_name": "Say it",
+      "description": "Open Paychase ready to listen",
+      "url": "./?say=1",
+      "icons": [
+        {
+          "src": "say-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "New sale",
+      "short_name": "New sale",
+      "url": "./?sale=1",
+      "icons": [
+        {
+          "src": "sale-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
 }

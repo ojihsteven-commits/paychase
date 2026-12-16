@@ -15,6 +15,7 @@ function sayBtn(text, key, cls='say', sid){
 }
 
 function render(){
+  try{ if(S.view && S.view.v!=='say' && (REC||MREC||(S.V&&(S.V.wantListen||S.V.listening)))) micRelease(); }catch(e){}
   let h='';
   if(S.locked) h=viewLock();
   else if(!S.meta.onboarded) h=viewOnb();
