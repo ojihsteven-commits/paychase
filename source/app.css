@@ -1830,3 +1830,109 @@ button.cshare:active{background:var(--band3)}
 .h3intro .h3go::before{left:16px!important}
 .h3headrow .say{flex:none}
 .h3headrow .say{transform:scale(.82);transform-origin:right center}
+
+/* Menu follows the finger: show its contents while dragging */
+.drawer.dragging .dcard,.drawer.dragging .drow,.drawer.dragging .blk{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+
+/* =====================================================================
+   Part 15: Home v64 — warm fintech look (after Steve's reference).
+   Soft peach wash at the top, a glowing balance card with grain,
+   white pill actions, one banner at a time, a clean white list.
+   ===================================================================== */
+.home2.h4{--h4o1:#E8622F;--h4o2:#F2994A;--h4o3:#F4CF76;--h4ink:#C2541E;--h4red:#E5372E;--h4card:#FFFFFF;--h4line:rgba(30,20,10,.07);
+  background:linear-gradient(180deg,#F7E4D6 0,#F6ECE6 220px,#F3F1F2 420px,#F3F1F2 100%);min-height:100dvh}
+:root[data-theme="dark"] .home2.h4{--h4ink:#FFB27A;--h4red:#FF6B5E;--h4card:#2A2F38;--h4line:rgba(255,255,255,.08);
+  background:linear-gradient(180deg,#3A2A22 0,#2B2524 220px,#1E2229 420px,#1E2229 100%)}
+.hgrid:has(.home2.h4){background:#F3F1F2}
+:root[data-theme="dark"] .hgrid:has(.home2.h4){background:#1E2229}
+.h4 .h4top{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 18px 6px;overflow:visible}
+.h4av,.h4bell{flex:none;width:46px;height:46px;border-radius:50%;background:var(--h4card);display:grid;place-items:center;color:var(--ink);overflow:hidden;position:relative}
+.h4av{font:600 17px var(--f-ui);letter-spacing:.02em;color:var(--lbl2)}
+.h4av img{width:100%;height:100%;object-fit:cover}
+.h4bell .sf{width:22px;height:22px;color:var(--ink)}
+.h4bell i{position:absolute;top:10px;right:11px;width:9px;height:9px;border-radius:50%;background:var(--h4red);box-shadow:0 0 0 2px var(--h4card)}
+.h4hi{flex:1;min-width:0;text-align:center;display:flex;flex-direction:column;gap:2px}
+.h4hi b{font:500 16.5px/1.2 var(--f-ui);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h4hi small{font:400 13.5px var(--f-ui);color:var(--lbl2)}
+.h4hi #hclock{color:var(--h4ink);font-weight:600}
+
+/* Balance cards: swipe sideways between them */
+.h4cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 18px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.h4cards::-webkit-scrollbar{display:none}
+.h4card{position:relative;flex:0 0 calc(100% - 26px);scroll-snap-align:center;border-radius:22px;padding:18px 16px 16px;color:#fff;text-align:center;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:center}
+.h4cards:not(:has(.c2)) .h4card{flex-basis:100%}
+.h4card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.32;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.h4card.c1{background:radial-gradient(120% 90% at 100% 100%,var(--h4o3) 0,transparent 55%),radial-gradient(90% 80% at 0 0,#E0552A 0,transparent 60%),linear-gradient(135deg,var(--h4o1),var(--h4o2) 60%,var(--h4o3))}
+.h4card.c2{background:radial-gradient(120% 90% at 100% 100%,#A7E3D0 0,transparent 55%),linear-gradient(135deg,#1E9AA8,#36B7B4 55%,#8FD9C2)}
+.h4pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;border-radius:999px;background:rgba(255,255,255,.22);font:600 14px var(--f-ui);color:#fff}
+.h4pill .sf{width:18px;height:18px}
+.h4amt{display:block;margin:10px 0 2px;color:#fff;background:none}
+.h4amt b{display:inline-flex;align-items:baseline;gap:2px;font:700 42px/1.05 var(--f-ui);letter-spacing:-.025em;font-variant-numeric:tabular-nums;text-shadow:0 1px 0 rgba(0,0,0,.05)}
+.h4amt b i{font-style:normal;font-size:26px;font-weight:600;opacity:.85}
+.h4dots{letter-spacing:.08em}
+.h4eye{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.18)}
+.h4eye svg{width:20px;height:20px}
+.h4sub{margin:2px 0 14px;font:500 14.5px var(--f-ui);color:rgba(255,255,255,.92)}
+.h4more{display:inline-block;margin-top:auto;padding:10px 18px;border-radius:999px;background:#fff;color:#178894;font:600 15.5px var(--f-ui)}
+.h4acts{display:flex;justify-content:center;gap:8px;width:100%}
+.h4btn{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:46px;padding:0 10px;border-radius:999px;background:#fff;color:var(--h4ink);font:600 15.5px var(--f-ui);white-space:nowrap}
+.h4acts.n1 .h4btn,.h4acts.n2 .h4btn{flex:0 1 auto;padding:0 20px}
+.h4btn svg{width:18px;height:18px;flex:none}
+:root[data-theme="dark"] .h4btn,:root[data-theme="dark"] .h4more{background:#fff;color:#C2541E}
+.h4btn:active,.h4more:active{transform:scale(.97)}
+.h4dotsnav{display:flex;justify-content:center;gap:6px;margin:8px 0 0}
+.h4dotsnav i{width:6px;height:6px;border-radius:3px;background:rgba(120,90,70,.25);transition:width .25s,background .25s}
+.h4dotsnav i.on{width:16px;background:var(--h4o1)}
+
+/* One banner */
+.h4ban{position:relative;display:flex;align-items:center;gap:10px;width:calc(100% - 36px);margin:16px 18px 0;padding:16px 14px 16px 18px;border-radius:20px;overflow:hidden;isolation:isolate;text-align:left;color:#fff;
+  background:radial-gradient(100% 120% at 100% 100%,#F4CF76 0,transparent 55%),linear-gradient(120deg,#DE5A33,#EE8B45 60%,#F1B865)}
+.h4ban::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.3;mix-blend-mode:overlay;background-image:inherit}
+.h4ban.bw{background:radial-gradient(100% 120% at 100% 100%,#9BE3B5 0,transparent 55%),linear-gradient(120deg,#1E8E5A,#2FB36F 60%,#7AD69A)}
+.h4ban.bb{background:radial-gradient(100% 120% at 100% 100%,#B9C8FF 0,transparent 55%),linear-gradient(120deg,#4B4FD6,#6E6CF0 60%,#9DA7FF)}
+.h4bt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.h4bt b{font:700 17px/1.25 var(--f-ui)}
+.h4bt small{font:400 14px/1.35 var(--f-ui);opacity:.93}
+.h4go{margin-top:8px;padding:8px 16px;border-radius:999px;background:#fff;color:#C2541E;font:600 15px var(--f-ui)}
+.h4ban.bw .h4go{color:#1E7A4D}.h4ban.bb .h4go{color:#4B4FD6}
+.h4art{flex:none;width:84px;height:84px;display:grid;place-items:center}
+.h4art span{width:70px;height:70px;border-radius:22px;display:grid;place-items:center;transform:rotate(-10deg);
+  background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(255,255,255,.55));box-shadow:inset 0 -6px 12px rgba(0,0,0,.08),inset 0 4px 8px rgba(255,255,255,.9)}
+.h4art .sf{width:38px;height:38px;color:#E0662F}
+.h4ban.bw .h4art .sf{color:#22995F}.h4ban.bb .h4art .sf{color:#5A5BE0}
+
+/* Who owes you: white card list */
+.h4list{margin:18px 18px 0;border-radius:20px;background:var(--h4card);overflow:hidden}
+.h4lh{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 12px;border-bottom:1px solid var(--h4line)}
+.h4lh h2{margin:0;font:500 16.5px var(--f-ui);color:var(--lbl2)}
+.h4lh button{font:600 15px var(--f-ui);color:var(--h4ink);padding:4px 0 4px 12px}
+.h4list ul{list-style:none;margin:0;padding:4px 0}
+.h4row{display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;text-align:left;color:var(--ink);background:none}
+.h4row:active{background:var(--h4line)}
+.h4row .tav .av{width:44px;height:44px;font-size:15px;box-shadow:0 0 0 1px var(--h4line)}
+.h4t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.h4t b{font:500 16.5px/1.25 var(--f-ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h4t small{font:400 14px var(--f-ui);color:var(--lbl2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h4r{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.h4r b{font:600 16.5px var(--f-ui);font-variant-numeric:tabular-nums}
+.h4r small{font:400 13.5px var(--f-ui);color:var(--lbl2)}
+.h4r small.lt{color:var(--h4red);font-weight:600}
+.h4empty{padding:18px 16px;color:var(--lbl2)}
+.h4 .h3headrow{padding-right:18px}.h4 .h3head{margin-left:22px}
+.h4 .h3grp{margin:0 18px;border-radius:20px;background:var(--h4card)}
+.h4list li{animation:h3in .35s var(--ease) both;animation-delay:calc(var(--i,0) * 25ms)}
+
+/* Tab bar: brand orange for the page you are on, with a line above it */
+.tab.on{color:#E8622F}
+:root[data-theme="dark"] .tab.on{color:#FF9B5E}
+.tab.on::before{content:"";position:absolute;top:0;left:22%;right:22%;height:2.5px;border-radius:0 0 3px 3px;background:currentColor}
+.h4amt b,.h4amt b *,.h4amt .num{color:#fff!important}
+.h4card{padding:18px 12px 14px}
+.h4acts{gap:6px}
+.h4btn{gap:4px;padding:0 6px;font-size:14.5px;height:44px}
+.h4btn svg{width:16px;height:16px}
+.home2.h4{--h3red:#FF3B30;--h3green:#34C759;--h3orange:#FF9500;--h3indigo:#5856D6;--h3blue:#007AFF}
+.h4amt{width:100%;text-align:center}
+.h4 .intro,.h4 .h3headrow{margin-top:10px}
+@media (min-width:1100px){ .h4 .h4card.c2,.h4 .h4dotsnav{display:none} .h4 .h4card{flex-basis:100%} .h4cards{overflow:visible} }

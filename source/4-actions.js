@@ -7,6 +7,7 @@ function pushNav(){ try{ if(!history.state||!history.state.r) history.pushState(
 function go(view){ stopSpeak(); if(view.v==='owing' && S.meta.owingSeenDay!==today()) saveMeta({owingSeenDay:today()}); S.view=view; if(view.v==='home') S.enterList=true; if(view.v!=='home') pushNav(); render(); window.scrollTo(0,0); }
 
 const A = {
+  hideBal:async()=>{ buzz(6); await saveMeta({hideBal:!S.meta.hideBal}); render(); },
   /* navigation */
   go:(d)=>go({v:d.v}), home:()=>go({v:'home'}), person:(d)=>go({v:'person',id:d.id}),
   scrim:(d,e)=>{ if(e.target.classList.contains('scrim') && S.modal && !['didSend','restore'].includes(S.modal.kind)){ S.modal=null; render(); } },
@@ -612,7 +613,7 @@ function goBack(fromHistory){
   if(S.view.v!=='home'){ stopSpeak(); S.F=null; S.compose=null; S.view={v:'home'}; S.enterList=true; render(); window.scrollTo(0,0); }
 }
 function toggleDrawer(force){
-  const d=document.querySelector('.drawer'), sc=document.querySelector('.dscrim'), hb=document.querySelector('.home2 .hamb'); if(!d) return;
+  const d=document.querySelector('.drawer'), sc=document.querySelector('.dscrim'), hb=document.querySelector('.home2 [data-act="drawer"]'); if(!d) return;
   const open = force===undefined ? !d.classList.contains('open') : force;
   buzz(8); d.classList.toggle('open',open); sc&&sc.classList.toggle('open',open); hb&&hb.classList.toggle('x',open);
   hb&&hb.setAttribute('aria-expanded',open);
@@ -627,14 +628,50 @@ function goHome(){
   if(S.view.v==='flow' && F && (F.hist.length || F.amt || F.desc || F.dep || F.np.phone || F.np.name)){ S.modal={kind:'leave'}; render(); return; }
   S.F=null; S.compose=null; S.modal=null; stopSpeak(); go({v:'home'});
 }
+/* Gestures.
+   Home: swipe right anywhere opens the menu, swipe left anywhere closes it. The menu follows the finger
+   and decides on release (past a third of its width, or a quick flick). Vertical scrolling is untouched:
+   the gesture only takes over once the finger is clearly moving sideways.
+   Other pages: swipe right from the left edge goes back, as before. */
 function initSwipeBack(){
-  let sx=0, sy=0, on=false, hint=null, dOpen=false;
-  document.addEventListener('touchstart',e=>{ const p=e.touches[0]; dOpen=!!document.querySelector('.drawer.open'); on = (p.clientX<28 && !dOpen) || dOpen; sx=p.clientX; sy=p.clientY;
-    if(on && !dOpen){ hint=document.createElement('div'); hint.className='swipehint'; hint.innerHTML=svg('back'); document.body.appendChild(hint); } },{passive:true});
-  document.addEventListener('touchmove',e=>{ if(!on||!hint) return; const dx=e.touches[0].clientX-sx; hint.style.transform=`translate(${Math.min(dx,90)-48}px,-50%) scale(${Math.min(1,.5+dx/160)})`; hint.style.top=sy+'px'; hint.classList.toggle('ready',dx>70); },{passive:true});
-  document.addEventListener('touchend',e=>{ if(hint){ hint.remove(); hint=null; } if(!on) return; on=false; const p=e.changedTouches[0]; const dx=p.clientX-sx, dy=Math.abs(p.clientY-sy);
-    if(dOpen){ if(dx<-60 && dy<60) toggleDrawer(false); return; }
-    if(dx>70 && dy<60){ if(S.view.v==='home') toggleDrawer(true); else goBack(false); } });
+  let st=null, hint=null;
+  const skip=el=>!!(el && el.closest && el.closest('input,textarea,select,[contenteditable],[data-noswipe],#tour,.sheet,.modal,.scrim,.toast'));
+  const drawerOk=()=>S.view.v==='home' && S.meta.onboarded && !S.locked && !S.modal && !document.getElementById('tour')?.children.length && (()=>{ const d=document.querySelector('.drawer'); return d && getComputedStyle(d).display!=='none'; })();
+  const parts=()=>({d:document.querySelector('.drawer'), sc:document.querySelector('.dscrim')});
+  document.addEventListener('touchstart',e=>{
+    if(e.touches.length!==1){ st=null; return; } const p=e.touches[0];
+    const open=!!document.querySelector('.drawer.open');
+    if(drawerOk() && (open || !skip(e.target))){ st={mode:'drawer', open, sx:p.clientX, sy:p.clientY, t:Date.now(), dx:0, lock:null}; return; }
+    if(!open && p.clientX<28 && S.view.v!=='home'){ st={mode:'back', sx:p.clientX, sy:p.clientY, lock:null};
+      hint=document.createElement('div'); hint.className='swipehint'; hint.innerHTML=svg('back'); document.body.appendChild(hint); return; }
+    st=null;
+  },{passive:true});
+  document.addEventListener('touchmove',e=>{
+    if(!st) return; const p=e.touches[0]; const dx=p.clientX-st.sx, dy=p.clientY-st.sy;
+    if(st.lock===null){ if(Math.abs(dx)<10 && Math.abs(dy)<10) return; st.lock = Math.abs(dx)>Math.abs(dy)*1.2 ? 'x' : 'y';
+      if(st.lock==='y'){ if(hint){ hint.remove(); hint=null; } st=null; return; }
+      if(st.mode==='drawer' && ((st.open && dx>0) || (!st.open && dx<0))){ st=null; return; } }
+    if(st.mode==='back'){ if(hint){ hint.style.transform=`translate(${Math.min(dx,90)-48}px,-50%) scale(${Math.min(1,.5+dx/160)})`; hint.style.top=st.sy+'px'; hint.classList.toggle('ready',dx>70); } return; }
+    e.preventDefault(); st.dx=dx; st.lt=Date.now(); st.lx=p.clientX;
+    const {d,sc}=parts(); if(!d) return; const w=d.offsetWidth||300;
+    const off = st.open ? Math.min(0,Math.max(-w,dx)) : Math.min(0,Math.max(-w,dx-w));
+    const k=1+off/w; /* 0 closed → 1 open */
+    d.classList.add('dragging'); d.style.transition='none'; d.style.visibility='visible'; d.style.opacity='1'; d.style.transform=`translateX(${off}px)`;
+    if(sc){ sc.style.transition='none'; sc.style.opacity=String(k); sc.style.pointerEvents='none'; }
+    st.k=k; st.w=w;
+  },{passive:false});
+  const end=e=>{
+    if(hint){ hint.remove(); hint=null; } if(!st) return; const g=st; st=null;
+    if(g.mode==='back'){ const p=e.changedTouches[0]; const dx=p.clientX-g.sx, dy=Math.abs(p.clientY-g.sy); if(dx>70 && dy<60) goBack(false); return; }
+    if(g.lock!=='x' || g.k==null) return;
+    const v=g.dx/Math.max(1,(g.lt||Date.now())-g.t); /* px per ms, average */
+    const open = g.open ? !(g.k<0.67 || v<-0.35) : (g.k>0.33 || v>0.35);
+    const {d,sc}=parts(); if(!d) return;
+    requestAnimationFrame(()=>{ d.classList.remove('dragging'); d.style.transition=''; d.style.transform=''; d.style.opacity=''; d.style.visibility='';
+      if(sc){ sc.style.transition=''; sc.style.opacity=''; sc.style.pointerEvents=''; }
+      const isOpen=d.classList.contains('open'); if(open!==isOpen) toggleDrawer(open); });
+  };
+  document.addEventListener('touchend',end,{passive:true}); document.addEventListener('touchcancel',end,{passive:true});
 }
 
 /* ---------- Pay day: promises, pop-up list, phone notifications ---------- */

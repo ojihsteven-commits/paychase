@@ -1844,6 +1844,112 @@ button.cshare:active{background:var(--band3)}
 .h3intro .h3go::before{left:16px!important}
 .h3headrow .say{flex:none}
 .h3headrow .say{transform:scale(.82);transform-origin:right center}
+
+/* Menu follows the finger: show its contents while dragging */
+.drawer.dragging .dcard,.drawer.dragging .drow,.drawer.dragging .blk{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+
+/* =====================================================================
+   Part 15: Home v64 — warm fintech look (after Steve's reference).
+   Soft peach wash at the top, a glowing balance card with grain,
+   white pill actions, one banner at a time, a clean white list.
+   ===================================================================== */
+.home2.h4{--h4o1:#E8622F;--h4o2:#F2994A;--h4o3:#F4CF76;--h4ink:#C2541E;--h4red:#E5372E;--h4card:#FFFFFF;--h4line:rgba(30,20,10,.07);
+  background:linear-gradient(180deg,#F7E4D6 0,#F6ECE6 220px,#F3F1F2 420px,#F3F1F2 100%);min-height:100dvh}
+:root[data-theme="dark"] .home2.h4{--h4ink:#FFB27A;--h4red:#FF6B5E;--h4card:#2A2F38;--h4line:rgba(255,255,255,.08);
+  background:linear-gradient(180deg,#3A2A22 0,#2B2524 220px,#1E2229 420px,#1E2229 100%)}
+.hgrid:has(.home2.h4){background:#F3F1F2}
+:root[data-theme="dark"] .hgrid:has(.home2.h4){background:#1E2229}
+.h4 .h4top{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 18px 6px;overflow:visible}
+.h4av,.h4bell{flex:none;width:46px;height:46px;border-radius:50%;background:var(--h4card);display:grid;place-items:center;color:var(--ink);overflow:hidden;position:relative}
+.h4av{font:600 17px var(--f-ui);letter-spacing:.02em;color:var(--lbl2)}
+.h4av img{width:100%;height:100%;object-fit:cover}
+.h4bell .sf{width:22px;height:22px;color:var(--ink)}
+.h4bell i{position:absolute;top:10px;right:11px;width:9px;height:9px;border-radius:50%;background:var(--h4red);box-shadow:0 0 0 2px var(--h4card)}
+.h4hi{flex:1;min-width:0;text-align:center;display:flex;flex-direction:column;gap:2px}
+.h4hi b{font:500 16.5px/1.2 var(--f-ui);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h4hi small{font:400 13.5px var(--f-ui);color:var(--lbl2)}
+.h4hi #hclock{color:var(--h4ink);font-weight:600}
+
+/* Balance cards: swipe sideways between them */
+.h4cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 18px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.h4cards::-webkit-scrollbar{display:none}
+.h4card{position:relative;flex:0 0 calc(100% - 26px);scroll-snap-align:center;border-radius:22px;padding:18px 16px 16px;color:#fff;text-align:center;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:center}
+.h4cards:not(:has(.c2)) .h4card{flex-basis:100%}
+.h4card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.32;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.h4card.c1{background:radial-gradient(120% 90% at 100% 100%,var(--h4o3) 0,transparent 55%),radial-gradient(90% 80% at 0 0,#E0552A 0,transparent 60%),linear-gradient(135deg,var(--h4o1),var(--h4o2) 60%,var(--h4o3))}
+.h4card.c2{background:radial-gradient(120% 90% at 100% 100%,#A7E3D0 0,transparent 55%),linear-gradient(135deg,#1E9AA8,#36B7B4 55%,#8FD9C2)}
+.h4pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;border-radius:999px;background:rgba(255,255,255,.22);font:600 14px var(--f-ui);color:#fff}
+.h4pill .sf{width:18px;height:18px}
+.h4amt{display:block;margin:10px 0 2px;color:#fff;background:none}
+.h4amt b{display:inline-flex;align-items:baseline;gap:2px;font:700 42px/1.05 var(--f-ui);letter-spacing:-.025em;font-variant-numeric:tabular-nums;text-shadow:0 1px 0 rgba(0,0,0,.05)}
+.h4amt b i{font-style:normal;font-size:26px;font-weight:600;opacity:.85}
+.h4dots{letter-spacing:.08em}
+.h4eye{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.18)}
+.h4eye svg{width:20px;height:20px}
+.h4sub{margin:2px 0 14px;font:500 14.5px var(--f-ui);color:rgba(255,255,255,.92)}
+.h4more{display:inline-block;margin-top:auto;padding:10px 18px;border-radius:999px;background:#fff;color:#178894;font:600 15.5px var(--f-ui)}
+.h4acts{display:flex;justify-content:center;gap:8px;width:100%}
+.h4btn{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:46px;padding:0 10px;border-radius:999px;background:#fff;color:var(--h4ink);font:600 15.5px var(--f-ui);white-space:nowrap}
+.h4acts.n1 .h4btn,.h4acts.n2 .h4btn{flex:0 1 auto;padding:0 20px}
+.h4btn svg{width:18px;height:18px;flex:none}
+:root[data-theme="dark"] .h4btn,:root[data-theme="dark"] .h4more{background:#fff;color:#C2541E}
+.h4btn:active,.h4more:active{transform:scale(.97)}
+.h4dotsnav{display:flex;justify-content:center;gap:6px;margin:8px 0 0}
+.h4dotsnav i{width:6px;height:6px;border-radius:3px;background:rgba(120,90,70,.25);transition:width .25s,background .25s}
+.h4dotsnav i.on{width:16px;background:var(--h4o1)}
+
+/* One banner */
+.h4ban{position:relative;display:flex;align-items:center;gap:10px;width:calc(100% - 36px);margin:16px 18px 0;padding:16px 14px 16px 18px;border-radius:20px;overflow:hidden;isolation:isolate;text-align:left;color:#fff;
+  background:radial-gradient(100% 120% at 100% 100%,#F4CF76 0,transparent 55%),linear-gradient(120deg,#DE5A33,#EE8B45 60%,#F1B865)}
+.h4ban::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.3;mix-blend-mode:overlay;background-image:inherit}
+.h4ban.bw{background:radial-gradient(100% 120% at 100% 100%,#9BE3B5 0,transparent 55%),linear-gradient(120deg,#1E8E5A,#2FB36F 60%,#7AD69A)}
+.h4ban.bb{background:radial-gradient(100% 120% at 100% 100%,#B9C8FF 0,transparent 55%),linear-gradient(120deg,#4B4FD6,#6E6CF0 60%,#9DA7FF)}
+.h4bt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.h4bt b{font:700 17px/1.25 var(--f-ui)}
+.h4bt small{font:400 14px/1.35 var(--f-ui);opacity:.93}
+.h4go{margin-top:8px;padding:8px 16px;border-radius:999px;background:#fff;color:#C2541E;font:600 15px var(--f-ui)}
+.h4ban.bw .h4go{color:#1E7A4D}.h4ban.bb .h4go{color:#4B4FD6}
+.h4art{flex:none;width:84px;height:84px;display:grid;place-items:center}
+.h4art span{width:70px;height:70px;border-radius:22px;display:grid;place-items:center;transform:rotate(-10deg);
+  background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(255,255,255,.55));box-shadow:inset 0 -6px 12px rgba(0,0,0,.08),inset 0 4px 8px rgba(255,255,255,.9)}
+.h4art .sf{width:38px;height:38px;color:#E0662F}
+.h4ban.bw .h4art .sf{color:#22995F}.h4ban.bb .h4art .sf{color:#5A5BE0}
+
+/* Who owes you: white card list */
+.h4list{margin:18px 18px 0;border-radius:20px;background:var(--h4card);overflow:hidden}
+.h4lh{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 12px;border-bottom:1px solid var(--h4line)}
+.h4lh h2{margin:0;font:500 16.5px var(--f-ui);color:var(--lbl2)}
+.h4lh button{font:600 15px var(--f-ui);color:var(--h4ink);padding:4px 0 4px 12px}
+.h4list ul{list-style:none;margin:0;padding:4px 0}
+.h4row{display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;text-align:left;color:var(--ink);background:none}
+.h4row:active{background:var(--h4line)}
+.h4row .tav .av{width:44px;height:44px;font-size:15px;box-shadow:0 0 0 1px var(--h4line)}
+.h4t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.h4t b{font:500 16.5px/1.25 var(--f-ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h4t small{font:400 14px var(--f-ui);color:var(--lbl2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h4r{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.h4r b{font:600 16.5px var(--f-ui);font-variant-numeric:tabular-nums}
+.h4r small{font:400 13.5px var(--f-ui);color:var(--lbl2)}
+.h4r small.lt{color:var(--h4red);font-weight:600}
+.h4empty{padding:18px 16px;color:var(--lbl2)}
+.h4 .h3headrow{padding-right:18px}.h4 .h3head{margin-left:22px}
+.h4 .h3grp{margin:0 18px;border-radius:20px;background:var(--h4card)}
+.h4list li{animation:h3in .35s var(--ease) both;animation-delay:calc(var(--i,0) * 25ms)}
+
+/* Tab bar: brand orange for the page you are on, with a line above it */
+.tab.on{color:#E8622F}
+:root[data-theme="dark"] .tab.on{color:#FF9B5E}
+.tab.on::before{content:"";position:absolute;top:0;left:22%;right:22%;height:2.5px;border-radius:0 0 3px 3px;background:currentColor}
+.h4amt b,.h4amt b *,.h4amt .num{color:#fff!important}
+.h4card{padding:18px 12px 14px}
+.h4acts{gap:6px}
+.h4btn{gap:4px;padding:0 6px;font-size:14.5px;height:44px}
+.h4btn svg{width:16px;height:16px}
+.home2.h4{--h3red:#FF3B30;--h3green:#34C759;--h3orange:#FF9500;--h3indigo:#5856D6;--h3blue:#007AFF}
+.h4amt{width:100%;text-align:center}
+.h4 .intro,.h4 .h3headrow{margin-top:10px}
+@media (min-width:1100px){ .h4 .h4card.c2,.h4 .h4dotsnav{display:none} .h4 .h4card{flex-basis:100%} .h4cards{overflow:visible} }
 </style>
 </head><body><div id="app"></div><div id="toast" aria-live="polite"></div><div id="print"></div>
 <script>//---------------------------------------------------------------------
@@ -5626,6 +5732,7 @@ function postRender(){
   if(window.qaObs){ qaObs.disconnect(); window.qaObs=null; }
   const qa=$('#hqa'), qd=$('#qdock');
   if(qa && qd && 'IntersectionObserver' in window){ window.qaObs=new IntersectionObserver(([e])=>{ qd.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top<0); qd.setAttribute('aria-hidden', e.isIntersecting?'true':'false'); },{threshold:0}); qaObs.observe(qa); }
+  const hc=$('#h4cards'); if(hc){ const dots=document.querySelectorAll('.h4dotsnav i'); hc.addEventListener('scroll',()=>{ const i=Math.round(hc.scrollLeft/Math.max(1,hc.scrollWidth-hc.clientWidth)); dots.forEach((d,k)=>d.classList.toggle('on',k===i)); },{passive:true}); }
   tourAuto(); legalAuto();
 }
 function backdrop(img){ if(S.meta.plainBg && S.meta.onboarded) return `<div class="backdrop plain" aria-hidden="true"></div>`; return `<div class="backdrop" aria-hidden="true">${img?`<img src="${img}" alt="">`:''}</div>`; }
@@ -5845,49 +5952,65 @@ function tools(sayHtml){
 /* ---------- Home: colour-block rail + list ---------- */
 function viewHome(){
   const owing=L.owing, late=owing.filter(p=>p.late).length;
-  const cur=S.meta.currency||'₦', cfa=cur==='CFA';
-  const showSearch = owing.length>=5 || !!S.q;
-  return `<section class="home2 h3">
-    <header class="hhero h3top">
-      <div class="h3bar">
-        <button class="hamb" data-act="drawer" aria-label="${esc(t('menu'))}" aria-expanded="false"><i></i><i></i><i></i></button>
-        <div class="h3id"><b>${esc(S.meta.shopName||'Paychase')}</b><small><span id="hdate">${esc(dateLine())}</span> · <span id="hclock">${esc(nowHM())}</span></small></div>
-      </div>
-      ${showSearch?`<label class="h3search">${svg('search')}<span class="sr">${esc(t('search'))}</span><input id="q" type="search" autocomplete="off" placeholder="${esc(t('hSearchPh'))}" value="${esc(S.q)}" data-in="q"></label>`:''}
+  const hide=!!S.meta.hideBal, cur=S.meta.currency||'₦', cfa=cur==='CFA';
+  const money=(n, id)=> hide ? `<span class="h4dots">••••••</span>` : `${cfa?'':`<i>${esc(cur)}</i>`}<span ${id?`id="${id}"`:''}>${esc(fmtParts(n).n)}</span>${cfa?' <i>CFA</i>':''}`;
+  const nm=(S.meta.signName||'').trim().split(/\s+/)[0];
+  const shopInit=(S.meta.shopName||'P').replace(/[^A-Za-z0-9 ]/g,' ').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'P';
+  const nN=notes().items.length;
+  const tdy=homeToday();
+  const eye=`<button class="h4eye" data-act="hideBal" aria-label="${esc(hide?t('hShow'):t('hHide'))}">${hide?I4.eye:I4.eyeOff}</button>`;
+  return `<section class="home2 h4">
+    <header class="hhero h4top">
+      <button class="h4av" data-act="drawer" aria-label="${esc(t('menu'))}" aria-expanded="false">${S.meta.shopPhoto?`<img src="${S.meta.shopPhoto}" alt="">`:esc(shopInit)}</button>
+      <div class="h4hi"><b>${esc(greet())}${nm?`, ${esc(nm)}`:''}</b><small><span id="hdate">${esc(dateLine())}</span> · <span id="hclock">${esc(nowHM())}</span></small></div>
+      <button class="h4bell" data-act="tab" data-v="inbox" aria-label="${esc(t('notes'))}">${sfIcon('bell')}${nN?'<i></i>':''}</button>
     </header>
-    <button class="h3sum" data-act="go" data-v="owing">
-      <small>${esc(t('moneyToRecover'))}</small>
-      <b class="num">${cfa?'':`<i>${esc(cur)}</i>`}<span id="totn">${esc(fmtParts(S.shownTotal==null?0:S.shownTotal).n)}</span>${cfa?' <i>CFA</i>':''}</b>
-      <span class="h3meta">${owing.length?`${esc(t('hCust',owing.length))}${late?` · <em>${esc(t('lateN',late))}</em>`:''}`:esc(t('hNone'))}${svg('chev','dchev')}</span>
-    </button>
-    ${homeActions()}
-    ${homeNeeds()}
-    ${owing.length ? homeRecent() : introCard()}
+    <div class="h4cards" data-noswipe id="h4cards">
+      <div class="h4card c1">
+        <span class="h4pill">${sfIcon('cashIn')}${esc(t('moneyToRecover'))}</span>
+        <button class="h4amt" data-act="go" data-v="owing"><b class="num">${money(S.shownTotal==null?0:S.shownTotal,'totn')}</b></button>${eye}
+        <p class="h4sub">${owing.length?`${esc(t('hCust',owing.length))}${late?` · ${esc(t('lateN',late))}`:''}`:esc(t('hNone'))}</p>
+        ${homeActions()}
+      </div>
+      ${allowed('money')?`<button class="h4card c2" data-act="tab" data-v="money">
+        <span class="h4pill">${sfIcon('chart')}${esc(t('hInToday'))}</span>
+        <span class="h4amt"><b class="num">${money(tdy.inn)}</b></span>
+        <p class="h4sub">${esc(t('hSalesOut',hide?'••••':fmt(tdy.sales),hide?'••••':fmt(tdy.out)))}</p>
+        <span class="h4more">${esc(t('myMoney'))} ›</span>
+      </button>`:''}
+    </div>
+    ${allowed('money')?`<div class="h4dotsnav" aria-hidden="true"><i class="on"></i><i></i></div>`:''}
+    ${homeBanner()}
+    ${owing.length?`<section class="h4list">
+      <div class="h4lh"><h2>${esc(t('hWhoOwes'))}</h2><button data-act="go" data-v="owing">${esc(t('seeAll'))} ›</button></div>
+      <ul id="plist">${homeRows()}</ul></section>`:introCard()}
   </section>
   ${viewDrawer()}`;
 }
-/* "Needs you": one row for the prepared work, then any transfer the owner must confirm */
-function homeNeeds(){
-  const b=(typeof briefData==='function')?briefData():{n:0};
-  const wait=allowed('money')?L.waiting:[];
-  const nRem=(b.rem||[]).length+(b.broken||[]).length+(b.cash?1:0);
-  if(!nRem && !wait.length) return '';
-  const bits=[b.rem&&b.rem.length?t('bRemN',b.rem.length):'', b.broken&&b.broken.length?t('bBrokeN',b.broken.length):'', b.cash?t('bCash'):''].filter(Boolean).join(' · ');
-  const ready = nRem ? `<button class="h3row" data-act="goBrief"><span class="h3ic rem">${sfIcon('spark')}</span><span class="h3t"><b>${esc(t('readyT'))}</b><small>${esc(bits)}</small></span>${b.amt?`<span class="h3amt num">${esc(fmt(b.amt))}</span>`:''}${svg('chev','dchev')}</button>` : '';
-  const rows = wait.map(y=>{ const p=L.P[y.personId]; return `<div class="h3row h3wait"><span class="h3ic bank">${sfIcon('cashIn')}</span>
-    <span class="h3t"><b>${esc(personLabel(p))}</b><small><span class="num">${esc(fmt(y.amount))}</span> · ${esc(y.method==='Transfer'?t('transfer'):t('other'))}</small></span>
-    <span class="h3btns"><button class="h3yes" data-act="arrived" data-id="${y.id}">${esc(t('itArrived'))}</button><button class="h3no" data-act="notcome" data-id="${y.id}" aria-label="${esc(t('itDidNot'))}">${svg('x')}</button></span></div>`; }).join('');
-  return `<h2 class="h3head">${esc(t('hNeeds'))}</h2><div class="h3grp" aria-live="polite">${ready}${rows}</div>`;
+const I4={eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>',
+  eyeOff:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3 3.8M6.6 6.6C3.7 8.5 2 12 2 12s3.6 7 10 7c1.9 0 3.6-.6 5-1.5M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18"/></svg>'};
+function homeToday(){ const td=today(); let sales=0, inn=0, out=0;
+  for(const d of Object.values(L.debts)) if(!d.rev && d.day===td) sales+=d.amount;
+  for(const y of Object.values(L.pays)) if(!y.rev && y.state==='Confirmed' && (y.stateAt?dayOf(y.stateAt):y.day)===td) inn+=y.amount;
+  for(const e of Object.values(L.exps||{})) if(!e.rev && e.day===td) out+=e.amount;
+  return {sales, inn, out}; }
+/* One banner at a time, most urgent first: payments to confirm → reminders ready → keep records safe */
+function homeBanner(){
+  const b=(typeof briefData==='function')?briefData():{n:0}; const w=(b.waiting||[]).length, r=(b.rem||[]).length+(b.broken||[]).length;
+  let k=null;
+  if(w) k={cls:'bw', t:t('hBwT',w), s:t('hBwS'), go:t('hCheck'), act:'goBrief', art:'cashIn'};
+  else if(r) k={cls:'br', t:t('hBrT',r), s:t('hBrS',hideAmt(b.amt)), go:t('hReview'), act:'goBrief', art:'remind'};
+  else if(b.cash) k={cls:'bc', t:t('bCash'), s:t('hBcS'), go:t('hCheck'), act:'goBrief', art:'cashIn'};
+  else if(S.recs.size>5 && (!S.meta.lastBackup || String(S.meta.lastBackup).slice(0,10)<addDays(today(),-14))) k={cls:'bb', t:t('hBbT'), s:t('hBbS'), go:t('hBbGo'), act:'shopSec', data:'data-v="bak"', art:'doc'};
+  if(!k) return '';
+  return `<button class="h4ban ${k.cls}" data-act="${k.act}" ${k.data||''}><span class="h4bt"><b>${esc(k.t)}</b><small>${esc(k.s)}</small><span class="h4go">${esc(k.go)}</span></span><span class="h4art" aria-hidden="true"><span>${sfIcon(k.art)}</span></span></button>`;
 }
 function shortDay(ds){ try{ return new Date(ds+'T12:00:00Z').toLocaleDateString(dateLoc(),{day:'numeric',month:'short',timeZone:'UTC'}); }catch(e){ return ds; } }
-function homeRecent(){
-  return `<div class="h3headrow"><h2 class="h3head" id="h3rh">${esc(S.q?t('hResults'):t('hRecent'))}</h2><button class="h3link" data-act="go" data-v="owing">${esc(t('seeAll'))}</button></div>
-  <ul class="h3grp h3list" id="plist">${homeRows()}</ul>`;
-}
+function hideAmt(n){ return S.meta.hideBal?'••••':fmt(n); }
 const HOME_T = {
-  en:{hSearchPh:'Search customers', hCust:n=>n===1?'1 customer':`${n} customers`, hNone:'Nobody owes you right now', hNeeds:'Needs you', hSaysSent:'Says they sent', hRecent:'Recent', hResults:'Results'},
-  pcm:{hSearchPh:'Find customer', hCust:n=>n===1?'1 customer':`${n} customers`, hNone:'Nobody dey owe you now', hNeeds:'E need you', hSaysSent:'Talk say dem don send', hRecent:'Latest', hResults:'Wetin we see'},
-  fr:{hSearchPh:'Chercher un client', hCust:n=>n===1?'1 client':`${n} clients`, hNone:'Personne ne vous doit pour l’instant', hNeeds:'À faire', hSaysSent:'Dit avoir envoyé', hRecent:'Récents', hResults:'Résultats'},
+  en:{hShow:'Show amounts', hHide:'Hide amounts', hInToday:'Money in today', hSalesOut:(a,b)=>`Sales ${a} · Money out ${b}`, hWhoOwes:'Who owes you', hBwT:n=>n===1?'1 payment to confirm':`${n} payments to confirm`, hBwS:'A customer says they sent money. Check your bank alert before you count it.', hCheck:'Check now', hBrT:n=>n===1?'1 reminder is ready':`${n} reminders are ready`, hBrS:a=>`Paychase wrote them for you. ${a} to recover. You approve before anything is sent.`, hReview:'Review and send', hBcS:'Count the cash in your drawer and compare it with your records.', hBbT:'Keep your records safe', hBbS:'Save a backup file so you never lose who owes you.', hBbGo:'Back up now', hSearchPh:'Search customers', hCust:n=>n===1?'1 customer':`${n} customers`, hNone:'Nobody owes you right now', hNeeds:'Needs you', hSaysSent:'Says they sent', hRecent:'Recent', hResults:'Results'},
+  pcm:{hShow:'Show money', hHide:'Hide money', hInToday:'Money wey enter today', hSalesOut:(a,b)=>`Sales ${a} · Money wey comot ${b}`, hWhoOwes:'Who dey owe you', hBwT:n=>`${n} payment to check`, hBwS:'Customer talk say dem don send money. Check your bank alert first.', hCheck:'Check am now', hBrT:n=>`${n} reminder don ready`, hBrS:a=>`Paychase don write dem. ${a} to collect. Nothing go send unless you agree.`, hReview:'Check am, send am', hBbT:'Keep your records safe', hBbS:'Save backup so you no go lose who dey owe you.', hBbGo:'Backup now', hSearchPh:'Find customer', hCust:n=>n===1?'1 customer':`${n} customers`, hNone:'Nobody dey owe you now', hNeeds:'E need you', hSaysSent:'Talk say dem don send', hRecent:'Latest', hResults:'Wetin we see'},
+  fr:{hShow:'Afficher les montants', hHide:'Masquer les montants', hInToday:'Encaissé aujourd’hui', hSalesOut:(a,b)=>`Ventes ${a} · Dépenses ${b}`, hWhoOwes:'Qui vous doit', hBwT:n=>n===1?'1 paiement à confirmer':`${n} paiements à confirmer`, hBwS:'Un client dit avoir envoyé de l’argent. Vérifiez l’alerte bancaire.', hCheck:'Vérifier', hBrT:n=>n===1?'1 rappel est prêt':`${n} rappels sont prêts`, hBrS:a=>`Paychase les a rédigés. ${a} à récupérer. Rien n’est envoyé sans vous.`, hReview:'Voir et envoyer', hBbT:'Protégez vos données', hBbS:'Faites une sauvegarde pour ne jamais perdre vos créances.', hBbGo:'Sauvegarder', hSearchPh:'Chercher un client', hCust:n=>n===1?'1 client':`${n} clients`, hNone:'Personne ne vous doit pour l’instant', hNeeds:'À faire', hSaysSent:'Dit avoir envoyé', hRecent:'Récents', hResults:'Résultats'},
   ha:{hNeeds:'Yana bukatar ka', hRecent:'Na baya-bayan nan'},
   yo:{hNeeds:'Ó nílò rẹ', hRecent:'Àìpẹ́'},
   ig:{hNeeds:'Ọ chọrọ gị', hRecent:'Nke ọhụrụ'},
@@ -5896,12 +6019,12 @@ for(const k in HOME_T) if(T[k]) Object.assign(T[k], HOME_T[k]);
 /* Quick actions on Home (Apple Wallet style): the everyday jobs without opening the menu.
    A compact copy floats above the tab bar once they scroll out of view. */
 function qaList(){ return [
-  allowed('sale')?{act:'startCredit', cls:'qsale', icon:'goods', label:t('newSale')}:null,
-  allowed('sale')?{act:'goSay', cls:'qsay', icon:'mic', label:t('vT')}:null,
-  allowed('pay')&&L.owing.length?{act:'startPay', cls:'qpay', icon:'cashIn', label:t('payment')}:null,
+  allowed('sale')?{act:'startCredit', cls:'qsale', icon:'<path d="M12 5v14M5 12h14"/>', label:t('newSale')}:null,
+  allowed('pay')&&L.owing.length?{act:'startPay', cls:'qpay', icon:'<path d="M12 19V5M6 13l6 6 6-6"/>', label:t('payment')}:null,
+  allowed('sale')?{act:'goSay', cls:'qsay', icon:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>', label:t('vT')}:null,
 ].filter(Boolean); }
 function homeActions(){ const q=qaList(); if(!q.length) return '';
-  return `<div class="h3qa n${q.length}" id="hqa">${q.map(b=>`<button class="h3a ${b.cls}" data-act="${b.act}"><span class="qic">${sfIcon(b.icon)}</span><span class="ql">${esc(b.label)}</span></button>`).join('')}</div>`; }
+  return `<div class="h4acts n${q.length}" id="hqa">${q.map(b=>`<button class="h4btn ${b.cls}" data-act="${b.act}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b.icon}</svg><span>${esc(b.label)}</span></button>`).join('')}</div>`; }
 function quickDock(){ if(!allowed('sale') || !S.meta.onboarded || S.locked || S.view.v!=='home') return '';
   return `<div class="qdock" id="qdock" aria-hidden="true"><button class="qd-sale" data-act="startCredit">${sfIcon('goods')}<span>${esc(t('newSale'))}</span></button><button class="qd-say" data-act="goSay" aria-label="${esc(t('vT'))}">${sfIcon('mic')}</button></div>`; }
 /* Greeting + live clock under the shop name; intro card that explains the app to a new user */
@@ -6006,17 +6129,17 @@ function lastDebt(p){ return p.debts.filter(d=>!d.rev&&d.bal>0).sort((a,b)=>b.at
 function homeRows(){
   const td=today(), yd=addDays(td,-1);
   let rows=L.owing.filter(p=>matches(p,S.q)).map(p=>({p, d:lastDebt(p)})).sort((a,b)=>(b.d?b.d.at:0)-(a.d?a.d.at:0));
-  if(!rows.length) return `<li class="h3empty">${esc(t('noMatch'))}</li>`;
+  if(!rows.length) return `<li class="h4empty">${esc(t('noMatch'))}</li>`;
   if(!S.q) rows=rows.slice(0,6);
   return rows.map(({p,d},i)=>{
     const n=p.debts.filter(x=>!x.rev&&x.bal>0).length;
     const what = d ? (d.desc||t('newSale'))+(n>1?` · ${t('moreItems',n-1)}`:'') : personSub(p);
-    const when = !d ? '' : d.day===td ? fmtTime(d.at) : d.day===yd ? t('yesterday') : shortDay(d.day);
+    const when = !d ? '' : d.day===td ? t('today_')+' · '+fmtTime(d.at) : d.day===yd ? t('yesterday')+' · '+fmtTime(d.at) : shortDay(d.day)+' · '+fmtTime(d.at);
     const lateD = p.late ? remFacts(p).lateDays : 0;
-    return `<li style="--i:${Math.min(i,8)}"><button class="h3p" data-act="custOpen" data-pid="${p.id}">
+    return `<li style="--i:${Math.min(i,8)}"><button class="h4row" data-act="custOpen" data-pid="${p.id}">
       <span class="tav">${avatar(p)}</span>
-      <span class="h3t"><b>${esc(personLabel(p))}</b><small>${esc(what)}</small></span>
-      <span class="h3r"><span class="num">${esc(fmt(p.balance))}</span><small class="${p.late?'lt':''}">${esc(p.late?(lateD?t('daysLate',lateD):t('late')):when)}</small></span></button></li>`;
+      <span class="h4t"><b>${esc(personLabel(p))}</b><small>${esc(what)}</small></span>
+      <span class="h4r"><b class="num">${esc(S.meta.hideBal?'••••':fmt(p.balance))}</b><small class="${p.late?'lt':''}">${esc(p.late?(lateD?t('daysLate',lateD):t('late')):when.replace(/ · .*/,''))}</small></span></button></li>`;
   }).join('');
 }
 function viewWaiting(){
@@ -6855,6 +6978,7 @@ function pushNav(){ try{ if(!history.state||!history.state.r) history.pushState(
 function go(view){ stopSpeak(); if(view.v==='owing' && S.meta.owingSeenDay!==today()) saveMeta({owingSeenDay:today()}); S.view=view; if(view.v==='home') S.enterList=true; if(view.v!=='home') pushNav(); render(); window.scrollTo(0,0); }
 
 const A = {
+  hideBal:async()=>{ buzz(6); await saveMeta({hideBal:!S.meta.hideBal}); render(); },
   /* navigation */
   go:(d)=>go({v:d.v}), home:()=>go({v:'home'}), person:(d)=>go({v:'person',id:d.id}),
   scrim:(d,e)=>{ if(e.target.classList.contains('scrim') && S.modal && !['didSend','restore'].includes(S.modal.kind)){ S.modal=null; render(); } },
@@ -7460,7 +7584,7 @@ function goBack(fromHistory){
   if(S.view.v!=='home'){ stopSpeak(); S.F=null; S.compose=null; S.view={v:'home'}; S.enterList=true; render(); window.scrollTo(0,0); }
 }
 function toggleDrawer(force){
-  const d=document.querySelector('.drawer'), sc=document.querySelector('.dscrim'), hb=document.querySelector('.home2 .hamb'); if(!d) return;
+  const d=document.querySelector('.drawer'), sc=document.querySelector('.dscrim'), hb=document.querySelector('.home2 [data-act="drawer"]'); if(!d) return;
   const open = force===undefined ? !d.classList.contains('open') : force;
   buzz(8); d.classList.toggle('open',open); sc&&sc.classList.toggle('open',open); hb&&hb.classList.toggle('x',open);
   hb&&hb.setAttribute('aria-expanded',open);
@@ -7475,14 +7599,50 @@ function goHome(){
   if(S.view.v==='flow' && F && (F.hist.length || F.amt || F.desc || F.dep || F.np.phone || F.np.name)){ S.modal={kind:'leave'}; render(); return; }
   S.F=null; S.compose=null; S.modal=null; stopSpeak(); go({v:'home'});
 }
+/* Gestures.
+   Home: swipe right anywhere opens the menu, swipe left anywhere closes it. The menu follows the finger
+   and decides on release (past a third of its width, or a quick flick). Vertical scrolling is untouched:
+   the gesture only takes over once the finger is clearly moving sideways.
+   Other pages: swipe right from the left edge goes back, as before. */
 function initSwipeBack(){
-  let sx=0, sy=0, on=false, hint=null, dOpen=false;
-  document.addEventListener('touchstart',e=>{ const p=e.touches[0]; dOpen=!!document.querySelector('.drawer.open'); on = (p.clientX<28 && !dOpen) || dOpen; sx=p.clientX; sy=p.clientY;
-    if(on && !dOpen){ hint=document.createElement('div'); hint.className='swipehint'; hint.innerHTML=svg('back'); document.body.appendChild(hint); } },{passive:true});
-  document.addEventListener('touchmove',e=>{ if(!on||!hint) return; const dx=e.touches[0].clientX-sx; hint.style.transform=`translate(${Math.min(dx,90)-48}px,-50%) scale(${Math.min(1,.5+dx/160)})`; hint.style.top=sy+'px'; hint.classList.toggle('ready',dx>70); },{passive:true});
-  document.addEventListener('touchend',e=>{ if(hint){ hint.remove(); hint=null; } if(!on) return; on=false; const p=e.changedTouches[0]; const dx=p.clientX-sx, dy=Math.abs(p.clientY-sy);
-    if(dOpen){ if(dx<-60 && dy<60) toggleDrawer(false); return; }
-    if(dx>70 && dy<60){ if(S.view.v==='home') toggleDrawer(true); else goBack(false); } });
+  let st=null, hint=null;
+  const skip=el=>!!(el && el.closest && el.closest('input,textarea,select,[contenteditable],[data-noswipe],#tour,.sheet,.modal,.scrim,.toast'));
+  const drawerOk=()=>S.view.v==='home' && S.meta.onboarded && !S.locked && !S.modal && !document.getElementById('tour')?.children.length && (()=>{ const d=document.querySelector('.drawer'); return d && getComputedStyle(d).display!=='none'; })();
+  const parts=()=>({d:document.querySelector('.drawer'), sc:document.querySelector('.dscrim')});
+  document.addEventListener('touchstart',e=>{
+    if(e.touches.length!==1){ st=null; return; } const p=e.touches[0];
+    const open=!!document.querySelector('.drawer.open');
+    if(drawerOk() && (open || !skip(e.target))){ st={mode:'drawer', open, sx:p.clientX, sy:p.clientY, t:Date.now(), dx:0, lock:null}; return; }
+    if(!open && p.clientX<28 && S.view.v!=='home'){ st={mode:'back', sx:p.clientX, sy:p.clientY, lock:null};
+      hint=document.createElement('div'); hint.className='swipehint'; hint.innerHTML=svg('back'); document.body.appendChild(hint); return; }
+    st=null;
+  },{passive:true});
+  document.addEventListener('touchmove',e=>{
+    if(!st) return; const p=e.touches[0]; const dx=p.clientX-st.sx, dy=p.clientY-st.sy;
+    if(st.lock===null){ if(Math.abs(dx)<10 && Math.abs(dy)<10) return; st.lock = Math.abs(dx)>Math.abs(dy)*1.2 ? 'x' : 'y';
+      if(st.lock==='y'){ if(hint){ hint.remove(); hint=null; } st=null; return; }
+      if(st.mode==='drawer' && ((st.open && dx>0) || (!st.open && dx<0))){ st=null; return; } }
+    if(st.mode==='back'){ if(hint){ hint.style.transform=`translate(${Math.min(dx,90)-48}px,-50%) scale(${Math.min(1,.5+dx/160)})`; hint.style.top=st.sy+'px'; hint.classList.toggle('ready',dx>70); } return; }
+    e.preventDefault(); st.dx=dx; st.lt=Date.now(); st.lx=p.clientX;
+    const {d,sc}=parts(); if(!d) return; const w=d.offsetWidth||300;
+    const off = st.open ? Math.min(0,Math.max(-w,dx)) : Math.min(0,Math.max(-w,dx-w));
+    const k=1+off/w; /* 0 closed → 1 open */
+    d.classList.add('dragging'); d.style.transition='none'; d.style.visibility='visible'; d.style.opacity='1'; d.style.transform=`translateX(${off}px)`;
+    if(sc){ sc.style.transition='none'; sc.style.opacity=String(k); sc.style.pointerEvents='none'; }
+    st.k=k; st.w=w;
+  },{passive:false});
+  const end=e=>{
+    if(hint){ hint.remove(); hint=null; } if(!st) return; const g=st; st=null;
+    if(g.mode==='back'){ const p=e.changedTouches[0]; const dx=p.clientX-g.sx, dy=Math.abs(p.clientY-g.sy); if(dx>70 && dy<60) goBack(false); return; }
+    if(g.lock!=='x' || g.k==null) return;
+    const v=g.dx/Math.max(1,(g.lt||Date.now())-g.t); /* px per ms, average */
+    const open = g.open ? !(g.k<0.67 || v<-0.35) : (g.k>0.33 || v>0.35);
+    const {d,sc}=parts(); if(!d) return;
+    requestAnimationFrame(()=>{ d.classList.remove('dragging'); d.style.transition=''; d.style.transform=''; d.style.opacity=''; d.style.visibility='';
+      if(sc){ sc.style.transition=''; sc.style.opacity=''; sc.style.pointerEvents=''; }
+      const isOpen=d.classList.contains('open'); if(open!==isOpen) toggleDrawer(open); });
+  };
+  document.addEventListener('touchend',end,{passive:true}); document.addEventListener('touchcancel',end,{passive:true});
 }
 
 /* ---------- Pay day: promises, pop-up list, phone notifications ---------- */
@@ -8541,9 +8701,9 @@ if(location.hash==='#studio') setTimeout(()=>A.goStudio(), 3000);
    it lives in its own layer (#tour) so re-renders underneath do not break it. */
 function tourSteps(){
   const st=[
-    {sel:'.h3sum', k:'tr1'},
+    {sel:'.h4card.c1', k:'tr1'},
     {sel:'#hqa', k:'trQA'},
-    {sel:'.hamb', k:'tr2', alt:'.side'},
+    {sel:'.h4av', k:'tr2', alt:'.side'},
     {sel:'.tabbar [data-v="owing"]', k:'tr3', alt:'.side [data-v="owing"]'},
     {sel:'.tabbar [data-v="inbox"]', k:'tr4', alt:'.side [data-v="inbox"]'},
   ];

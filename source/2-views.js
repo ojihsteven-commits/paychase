@@ -75,6 +75,7 @@ function postRender(){
   if(window.qaObs){ qaObs.disconnect(); window.qaObs=null; }
   const qa=$('#hqa'), qd=$('#qdock');
   if(qa && qd && 'IntersectionObserver' in window){ window.qaObs=new IntersectionObserver(([e])=>{ qd.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top<0); qd.setAttribute('aria-hidden', e.isIntersecting?'true':'false'); },{threshold:0}); qaObs.observe(qa); }
+  const hc=$('#h4cards'); if(hc){ const dots=document.querySelectorAll('.h4dotsnav i'); hc.addEventListener('scroll',()=>{ const i=Math.round(hc.scrollLeft/Math.max(1,hc.scrollWidth-hc.clientWidth)); dots.forEach((d,k)=>d.classList.toggle('on',k===i)); },{passive:true}); }
   tourAuto(); legalAuto();
 }
 function backdrop(img){ if(S.meta.plainBg && S.meta.onboarded) return `<div class="backdrop plain" aria-hidden="true"></div>`; return `<div class="backdrop" aria-hidden="true">${img?`<img src="${img}" alt="">`:''}</div>`; }
@@ -294,49 +295,65 @@ function tools(sayHtml){
 /* ---------- Home: colour-block rail + list ---------- */
 function viewHome(){
   const owing=L.owing, late=owing.filter(p=>p.late).length;
-  const cur=S.meta.currency||'₦', cfa=cur==='CFA';
-  const showSearch = owing.length>=5 || !!S.q;
-  return `<section class="home2 h3">
-    <header class="hhero h3top">
-      <div class="h3bar">
-        <button class="hamb" data-act="drawer" aria-label="${esc(t('menu'))}" aria-expanded="false"><i></i><i></i><i></i></button>
-        <div class="h3id"><b>${esc(S.meta.shopName||'Paychase')}</b><small><span id="hdate">${esc(dateLine())}</span> · <span id="hclock">${esc(nowHM())}</span></small></div>
-      </div>
-      ${showSearch?`<label class="h3search">${svg('search')}<span class="sr">${esc(t('search'))}</span><input id="q" type="search" autocomplete="off" placeholder="${esc(t('hSearchPh'))}" value="${esc(S.q)}" data-in="q"></label>`:''}
+  const hide=!!S.meta.hideBal, cur=S.meta.currency||'₦', cfa=cur==='CFA';
+  const money=(n, id)=> hide ? `<span class="h4dots">••••••</span>` : `${cfa?'':`<i>${esc(cur)}</i>`}<span ${id?`id="${id}"`:''}>${esc(fmtParts(n).n)}</span>${cfa?' <i>CFA</i>':''}`;
+  const nm=(S.meta.signName||'').trim().split(/\s+/)[0];
+  const shopInit=(S.meta.shopName||'P').replace(/[^A-Za-z0-9 ]/g,' ').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'P';
+  const nN=notes().items.length;
+  const tdy=homeToday();
+  const eye=`<button class="h4eye" data-act="hideBal" aria-label="${esc(hide?t('hShow'):t('hHide'))}">${hide?I4.eye:I4.eyeOff}</button>`;
+  return `<section class="home2 h4">
+    <header class="hhero h4top">
+      <button class="h4av" data-act="drawer" aria-label="${esc(t('menu'))}" aria-expanded="false">${S.meta.shopPhoto?`<img src="${S.meta.shopPhoto}" alt="">`:esc(shopInit)}</button>
+      <div class="h4hi"><b>${esc(greet())}${nm?`, ${esc(nm)}`:''}</b><small><span id="hdate">${esc(dateLine())}</span> · <span id="hclock">${esc(nowHM())}</span></small></div>
+      <button class="h4bell" data-act="tab" data-v="inbox" aria-label="${esc(t('notes'))}">${sfIcon('bell')}${nN?'<i></i>':''}</button>
     </header>
-    <button class="h3sum" data-act="go" data-v="owing">
-      <small>${esc(t('moneyToRecover'))}</small>
-      <b class="num">${cfa?'':`<i>${esc(cur)}</i>`}<span id="totn">${esc(fmtParts(S.shownTotal==null?0:S.shownTotal).n)}</span>${cfa?' <i>CFA</i>':''}</b>
-      <span class="h3meta">${owing.length?`${esc(t('hCust',owing.length))}${late?` · <em>${esc(t('lateN',late))}</em>`:''}`:esc(t('hNone'))}${svg('chev','dchev')}</span>
-    </button>
-    ${homeActions()}
-    ${homeNeeds()}
-    ${owing.length ? homeRecent() : introCard()}
+    <div class="h4cards" data-noswipe id="h4cards">
+      <div class="h4card c1">
+        <span class="h4pill">${sfIcon('cashIn')}${esc(t('moneyToRecover'))}</span>
+        <button class="h4amt" data-act="go" data-v="owing"><b class="num">${money(S.shownTotal==null?0:S.shownTotal,'totn')}</b></button>${eye}
+        <p class="h4sub">${owing.length?`${esc(t('hCust',owing.length))}${late?` · ${esc(t('lateN',late))}`:''}`:esc(t('hNone'))}</p>
+        ${homeActions()}
+      </div>
+      ${allowed('money')?`<button class="h4card c2" data-act="tab" data-v="money">
+        <span class="h4pill">${sfIcon('chart')}${esc(t('hInToday'))}</span>
+        <span class="h4amt"><b class="num">${money(tdy.inn)}</b></span>
+        <p class="h4sub">${esc(t('hSalesOut',hide?'••••':fmt(tdy.sales),hide?'••••':fmt(tdy.out)))}</p>
+        <span class="h4more">${esc(t('myMoney'))} ›</span>
+      </button>`:''}
+    </div>
+    ${allowed('money')?`<div class="h4dotsnav" aria-hidden="true"><i class="on"></i><i></i></div>`:''}
+    ${homeBanner()}
+    ${owing.length?`<section class="h4list">
+      <div class="h4lh"><h2>${esc(t('hWhoOwes'))}</h2><button data-act="go" data-v="owing">${esc(t('seeAll'))} ›</button></div>
+      <ul id="plist">${homeRows()}</ul></section>`:introCard()}
   </section>
   ${viewDrawer()}`;
 }
-/* "Needs you": one row for the prepared work, then any transfer the owner must confirm */
-function homeNeeds(){
-  const b=(typeof briefData==='function')?briefData():{n:0};
-  const wait=allowed('money')?L.waiting:[];
-  const nRem=(b.rem||[]).length+(b.broken||[]).length+(b.cash?1:0);
-  if(!nRem && !wait.length) return '';
-  const bits=[b.rem&&b.rem.length?t('bRemN',b.rem.length):'', b.broken&&b.broken.length?t('bBrokeN',b.broken.length):'', b.cash?t('bCash'):''].filter(Boolean).join(' · ');
-  const ready = nRem ? `<button class="h3row" data-act="goBrief"><span class="h3ic rem">${sfIcon('spark')}</span><span class="h3t"><b>${esc(t('readyT'))}</b><small>${esc(bits)}</small></span>${b.amt?`<span class="h3amt num">${esc(fmt(b.amt))}</span>`:''}${svg('chev','dchev')}</button>` : '';
-  const rows = wait.map(y=>{ const p=L.P[y.personId]; return `<div class="h3row h3wait"><span class="h3ic bank">${sfIcon('cashIn')}</span>
-    <span class="h3t"><b>${esc(personLabel(p))}</b><small><span class="num">${esc(fmt(y.amount))}</span> · ${esc(y.method==='Transfer'?t('transfer'):t('other'))}</small></span>
-    <span class="h3btns"><button class="h3yes" data-act="arrived" data-id="${y.id}">${esc(t('itArrived'))}</button><button class="h3no" data-act="notcome" data-id="${y.id}" aria-label="${esc(t('itDidNot'))}">${svg('x')}</button></span></div>`; }).join('');
-  return `<h2 class="h3head">${esc(t('hNeeds'))}</h2><div class="h3grp" aria-live="polite">${ready}${rows}</div>`;
+const I4={eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>',
+  eyeOff:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3 3.8M6.6 6.6C3.7 8.5 2 12 2 12s3.6 7 10 7c1.9 0 3.6-.6 5-1.5M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18"/></svg>'};
+function homeToday(){ const td=today(); let sales=0, inn=0, out=0;
+  for(const d of Object.values(L.debts)) if(!d.rev && d.day===td) sales+=d.amount;
+  for(const y of Object.values(L.pays)) if(!y.rev && y.state==='Confirmed' && (y.stateAt?dayOf(y.stateAt):y.day)===td) inn+=y.amount;
+  for(const e of Object.values(L.exps||{})) if(!e.rev && e.day===td) out+=e.amount;
+  return {sales, inn, out}; }
+/* One banner at a time, most urgent first: payments to confirm → reminders ready → keep records safe */
+function homeBanner(){
+  const b=(typeof briefData==='function')?briefData():{n:0}; const w=(b.waiting||[]).length, r=(b.rem||[]).length+(b.broken||[]).length;
+  let k=null;
+  if(w) k={cls:'bw', t:t('hBwT',w), s:t('hBwS'), go:t('hCheck'), act:'goBrief', art:'cashIn'};
+  else if(r) k={cls:'br', t:t('hBrT',r), s:t('hBrS',hideAmt(b.amt)), go:t('hReview'), act:'goBrief', art:'remind'};
+  else if(b.cash) k={cls:'bc', t:t('bCash'), s:t('hBcS'), go:t('hCheck'), act:'goBrief', art:'cashIn'};
+  else if(S.recs.size>5 && (!S.meta.lastBackup || String(S.meta.lastBackup).slice(0,10)<addDays(today(),-14))) k={cls:'bb', t:t('hBbT'), s:t('hBbS'), go:t('hBbGo'), act:'shopSec', data:'data-v="bak"', art:'doc'};
+  if(!k) return '';
+  return `<button class="h4ban ${k.cls}" data-act="${k.act}" ${k.data||''}><span class="h4bt"><b>${esc(k.t)}</b><small>${esc(k.s)}</small><span class="h4go">${esc(k.go)}</span></span><span class="h4art" aria-hidden="true"><span>${sfIcon(k.art)}</span></span></button>`;
 }
 function shortDay(ds){ try{ return new Date(ds+'T12:00:00Z').toLocaleDateString(dateLoc(),{day:'numeric',month:'short',timeZone:'UTC'}); }catch(e){ return ds; } }
-function homeRecent(){
-  return `<div class="h3headrow"><h2 class="h3head" id="h3rh">${esc(S.q?t('hResults'):t('hRecent'))}</h2><button class="h3link" data-act="go" data-v="owing">${esc(t('seeAll'))}</button></div>
-  <ul class="h3grp h3list" id="plist">${homeRows()}</ul>`;
-}
+function hideAmt(n){ return S.meta.hideBal?'••••':fmt(n); }
 const HOME_T = {
-  en:{hSearchPh:'Search customers', hCust:n=>n===1?'1 customer':`${n} customers`, hNone:'Nobody owes you right now', hNeeds:'Needs you', hSaysSent:'Says they sent', hRecent:'Recent', hResults:'Results'},
-  pcm:{hSearchPh:'Find customer', hCust:n=>n===1?'1 customer':`${n} customers`, hNone:'Nobody dey owe you now', hNeeds:'E need you', hSaysSent:'Talk say dem don send', hRecent:'Latest', hResults:'Wetin we see'},
-  fr:{hSearchPh:'Chercher un client', hCust:n=>n===1?'1 client':`${n} clients`, hNone:'Personne ne vous doit pour l’instant', hNeeds:'À faire', hSaysSent:'Dit avoir envoyé', hRecent:'Récents', hResults:'Résultats'},
+  en:{hShow:'Show amounts', hHide:'Hide amounts', hInToday:'Money in today', hSalesOut:(a,b)=>`Sales ${a} · Money out ${b}`, hWhoOwes:'Who owes you', hBwT:n=>n===1?'1 payment to confirm':`${n} payments to confirm`, hBwS:'A customer says they sent money. Check your bank alert before you count it.', hCheck:'Check now', hBrT:n=>n===1?'1 reminder is ready':`${n} reminders are ready`, hBrS:a=>`Paychase wrote them for you. ${a} to recover. You approve before anything is sent.`, hReview:'Review and send', hBcS:'Count the cash in your drawer and compare it with your records.', hBbT:'Keep your records safe', hBbS:'Save a backup file so you never lose who owes you.', hBbGo:'Back up now', hSearchPh:'Search customers', hCust:n=>n===1?'1 customer':`${n} customers`, hNone:'Nobody owes you right now', hNeeds:'Needs you', hSaysSent:'Says they sent', hRecent:'Recent', hResults:'Results'},
+  pcm:{hShow:'Show money', hHide:'Hide money', hInToday:'Money wey enter today', hSalesOut:(a,b)=>`Sales ${a} · Money wey comot ${b}`, hWhoOwes:'Who dey owe you', hBwT:n=>`${n} payment to check`, hBwS:'Customer talk say dem don send money. Check your bank alert first.', hCheck:'Check am now', hBrT:n=>`${n} reminder don ready`, hBrS:a=>`Paychase don write dem. ${a} to collect. Nothing go send unless you agree.`, hReview:'Check am, send am', hBbT:'Keep your records safe', hBbS:'Save backup so you no go lose who dey owe you.', hBbGo:'Backup now', hSearchPh:'Find customer', hCust:n=>n===1?'1 customer':`${n} customers`, hNone:'Nobody dey owe you now', hNeeds:'E need you', hSaysSent:'Talk say dem don send', hRecent:'Latest', hResults:'Wetin we see'},
+  fr:{hShow:'Afficher les montants', hHide:'Masquer les montants', hInToday:'Encaissé aujourd’hui', hSalesOut:(a,b)=>`Ventes ${a} · Dépenses ${b}`, hWhoOwes:'Qui vous doit', hBwT:n=>n===1?'1 paiement à confirmer':`${n} paiements à confirmer`, hBwS:'Un client dit avoir envoyé de l’argent. Vérifiez l’alerte bancaire.', hCheck:'Vérifier', hBrT:n=>n===1?'1 rappel est prêt':`${n} rappels sont prêts`, hBrS:a=>`Paychase les a rédigés. ${a} à récupérer. Rien n’est envoyé sans vous.`, hReview:'Voir et envoyer', hBbT:'Protégez vos données', hBbS:'Faites une sauvegarde pour ne jamais perdre vos créances.', hBbGo:'Sauvegarder', hSearchPh:'Chercher un client', hCust:n=>n===1?'1 client':`${n} clients`, hNone:'Personne ne vous doit pour l’instant', hNeeds:'À faire', hSaysSent:'Dit avoir envoyé', hRecent:'Récents', hResults:'Résultats'},
   ha:{hNeeds:'Yana bukatar ka', hRecent:'Na baya-bayan nan'},
   yo:{hNeeds:'Ó nílò rẹ', hRecent:'Àìpẹ́'},
   ig:{hNeeds:'Ọ chọrọ gị', hRecent:'Nke ọhụrụ'},
@@ -345,12 +362,12 @@ for(const k in HOME_T) if(T[k]) Object.assign(T[k], HOME_T[k]);
 /* Quick actions on Home (Apple Wallet style): the everyday jobs without opening the menu.
    A compact copy floats above the tab bar once they scroll out of view. */
 function qaList(){ return [
-  allowed('sale')?{act:'startCredit', cls:'qsale', icon:'goods', label:t('newSale')}:null,
-  allowed('sale')?{act:'goSay', cls:'qsay', icon:'mic', label:t('vT')}:null,
-  allowed('pay')&&L.owing.length?{act:'startPay', cls:'qpay', icon:'cashIn', label:t('payment')}:null,
+  allowed('sale')?{act:'startCredit', cls:'qsale', icon:'<path d="M12 5v14M5 12h14"/>', label:t('newSale')}:null,
+  allowed('pay')&&L.owing.length?{act:'startPay', cls:'qpay', icon:'<path d="M12 19V5M6 13l6 6 6-6"/>', label:t('payment')}:null,
+  allowed('sale')?{act:'goSay', cls:'qsay', icon:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>', label:t('vT')}:null,
 ].filter(Boolean); }
 function homeActions(){ const q=qaList(); if(!q.length) return '';
-  return `<div class="h3qa n${q.length}" id="hqa">${q.map(b=>`<button class="h3a ${b.cls}" data-act="${b.act}"><span class="qic">${sfIcon(b.icon)}</span><span class="ql">${esc(b.label)}</span></button>`).join('')}</div>`; }
+  return `<div class="h4acts n${q.length}" id="hqa">${q.map(b=>`<button class="h4btn ${b.cls}" data-act="${b.act}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b.icon}</svg><span>${esc(b.label)}</span></button>`).join('')}</div>`; }
 function quickDock(){ if(!allowed('sale') || !S.meta.onboarded || S.locked || S.view.v!=='home') return '';
   return `<div class="qdock" id="qdock" aria-hidden="true"><button class="qd-sale" data-act="startCredit">${sfIcon('goods')}<span>${esc(t('newSale'))}</span></button><button class="qd-say" data-act="goSay" aria-label="${esc(t('vT'))}">${sfIcon('mic')}</button></div>`; }
 /* Greeting + live clock under the shop name; intro card that explains the app to a new user */
@@ -455,17 +472,17 @@ function lastDebt(p){ return p.debts.filter(d=>!d.rev&&d.bal>0).sort((a,b)=>b.at
 function homeRows(){
   const td=today(), yd=addDays(td,-1);
   let rows=L.owing.filter(p=>matches(p,S.q)).map(p=>({p, d:lastDebt(p)})).sort((a,b)=>(b.d?b.d.at:0)-(a.d?a.d.at:0));
-  if(!rows.length) return `<li class="h3empty">${esc(t('noMatch'))}</li>`;
+  if(!rows.length) return `<li class="h4empty">${esc(t('noMatch'))}</li>`;
   if(!S.q) rows=rows.slice(0,6);
   return rows.map(({p,d},i)=>{
     const n=p.debts.filter(x=>!x.rev&&x.bal>0).length;
     const what = d ? (d.desc||t('newSale'))+(n>1?` · ${t('moreItems',n-1)}`:'') : personSub(p);
-    const when = !d ? '' : d.day===td ? fmtTime(d.at) : d.day===yd ? t('yesterday') : shortDay(d.day);
+    const when = !d ? '' : d.day===td ? t('today_')+' · '+fmtTime(d.at) : d.day===yd ? t('yesterday')+' · '+fmtTime(d.at) : shortDay(d.day)+' · '+fmtTime(d.at);
     const lateD = p.late ? remFacts(p).lateDays : 0;
-    return `<li style="--i:${Math.min(i,8)}"><button class="h3p" data-act="custOpen" data-pid="${p.id}">
+    return `<li style="--i:${Math.min(i,8)}"><button class="h4row" data-act="custOpen" data-pid="${p.id}">
       <span class="tav">${avatar(p)}</span>
-      <span class="h3t"><b>${esc(personLabel(p))}</b><small>${esc(what)}</small></span>
-      <span class="h3r"><span class="num">${esc(fmt(p.balance))}</span><small class="${p.late?'lt':''}">${esc(p.late?(lateD?t('daysLate',lateD):t('late')):when)}</small></span></button></li>`;
+      <span class="h4t"><b>${esc(personLabel(p))}</b><small>${esc(what)}</small></span>
+      <span class="h4r"><b class="num">${esc(S.meta.hideBal?'••••':fmt(p.balance))}</b><small class="${p.late?'lt':''}">${esc(p.late?(lateD?t('daysLate',lateD):t('late')):when.replace(/ · .*/,''))}</small></span></button></li>`;
   }).join('');
 }
 function viewWaiting(){
