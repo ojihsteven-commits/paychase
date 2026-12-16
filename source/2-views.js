@@ -37,7 +37,8 @@ function render(){
     case 'account': h=viewAccount(); break; case 'team': h=viewTeam(); break; case 'staff': h=viewStaff(); break; case 'studio': h=viewStudio(); break;
     default: h=`<div class="hgrid">${viewHome()}${homePanel()}</div>`;
   }
-  app().innerHTML = h + (S.locked?'':viewUndo()) + (S.locked?'':quickDock()) + (S.locked?'':viewTabBar()) + viewSide() + viewModal();
+  app().innerHTML = h + (S.locked?'':viewUndo()) + (S.locked?'':viewTabBar()) + viewSide() + viewModal();
+  if(typeof dropNav==='function') setTimeout(dropNav,0);
   app().classList.toggle('wide', WIDE.has(S.view.v)); app().classList.toggle('homewide', !S.locked && S.meta.onboarded && !WIDE.has(S.view.v) && !['flow','person','money','remind','compose','shop','inbox','owing','guide'].includes(S.view.v)); document.body.classList.toggle('hasside', !!(S.meta.onboarded && !S.locked));
   const af=app().querySelector('[data-autofocus]'); if(af){ try{ af.focus({preventScroll:true}); }catch(e){} }
   postRender();
@@ -71,10 +72,6 @@ function postRender(){
     }
     S.shownTotal=to;
   }
-  /* Show the floating New sale / Say it dock only when the Home buttons are off screen */
-  if(window.qaObs){ qaObs.disconnect(); window.qaObs=null; }
-  const qa=$('#hqa'), qd=$('#qdock');
-  if(qa && qd && 'IntersectionObserver' in window){ window.qaObs=new IntersectionObserver(([e])=>{ qd.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top<0); qd.setAttribute('aria-hidden', e.isIntersecting?'true':'false'); },{threshold:0}); qaObs.observe(qa); }
   const hc=$('#h4cards'); if(hc){ const dots=document.querySelectorAll('.h4dotsnav i'); hc.addEventListener('scroll',()=>{ const i=Math.round(hc.scrollLeft/Math.max(1,hc.scrollWidth-hc.clientWidth)); dots.forEach((d,k)=>d.classList.toggle('on',k===i)); },{passive:true}); }
   tourAuto(); legalAuto();
 }
@@ -94,7 +91,6 @@ function railTop(av, kobo, act, extra){
 function rail(top, blocks){
   return `<aside class="rail" aria-label="${esc(t('ariaActions'))}">${top}${blocks.map(b=>`<button class="blk ${b.cls}" data-act="${b.act}" ${b.data||''} data-tip="${esc(b.tip||'')}"><span class="sfi">${sfIcon(b.icon)}</span><span>${esc(b.label)}</span>${b.badge?`<i class="badge">${b.badge}</i>`:''}</button>`).join('')}</aside>`;
 }
-function greeting(){ const h=parseInt(nowHM().slice(0,2),10); return t(h<12?'goodMorning':h<17?'goodAfternoon':'goodEvening'); }
 /* ---------- Notifications: derived from the ledger, so they clear themselves when dealt with ---------- */
 function notes(){
   const td=today(), items=[], done=[];
@@ -126,10 +122,6 @@ function notes(){
 }
 function payKindLbl(y){ const d=L.debts[y.forDebt]; return d&&d.amount===y.amount?t('paidFull'):t('deposit'); }
 function dayOf(ms){ try{ return new Intl.DateTimeFormat('en-CA',{timeZone:S.meta.tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ms)); }catch(e){ return new Date(ms).toISOString().slice(0,10); } }
-function bellBtn(){
-  const n=notes().items.length;
-  return `<button class="round bell ${n?'has':''}" data-act="go" data-v="inbox" data-tip="${esc(t('notesTip'))}" aria-label="${esc(t('notes'))}${n?` (${n})`:''}">${svg('bell')}${n?`<i class="nbadge">${n>9?'9+':n}</i>`:''}</button>`;
-}
 /* ---------- Still owing: its own module — who owes, how much, how late ---------- */
 function owingInfo(p){
   const td=today(); const open=p.debts.filter(d=>!d.rev&&d.bal>0).sort((a,b)=>a.day<b.day?-1:1);
@@ -141,13 +133,6 @@ function owingInfo(p){
   return {open, firstDue, late, days, total, paid, group, oldest:open[0]?open[0].day:td};
 }
 /* ---------- To recover: one list of customers; tap a name to open their history in place ---------- */
-function custTx(p){
-  /* Money events only (sales and payments), newest first, grouped by day */
-  const ev=[];
-  for(const d of p.debts) if(!d.rev) ev.push({at:d.at, day:d.day, k:'sale', d});
-  for(const y of p.pays) if(!y.rev && y.state!=='Rejected') ev.push({at:y.at, day:y.day, k:'pay', y});
-  return ev.sort((a,b)=>b.at-a.at);
-}
 function custPanel(p, i){
   /* Apple grouped style. Each item bought is one inset group; the money paid towards it sits inside it as
      "Transaction 1, 2…" (a transaction is only ever an amount of money that was paid). */
@@ -297,14 +282,14 @@ function viewHome(){
   const owing=L.owing, late=owing.filter(p=>p.late).length;
   const hide=!!S.meta.hideBal, cur=S.meta.currency||'₦', cfa=cur==='CFA';
   const money=(n, id)=> hide ? `<span class="h4dots">••••••</span>` : `${cfa?'':`<i>${esc(cur)}</i>`}<span ${id?`id="${id}"`:''}>${esc(fmtParts(n).n)}</span>${cfa?' <i>CFA</i>':''}`;
-  const nm=(S.meta.signName||'').trim().split(/\s+/)[0];
+  const nm=(S.meta.shopName||'').trim();
   const shopInit=(S.meta.shopName||'P').replace(/[^A-Za-z0-9 ]/g,' ').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'P';
   const nN=notes().items.length;
   const tdy=homeToday();
   const eye=`<button class="h4eye" data-act="hideBal" aria-label="${esc(hide?t('hShow'):t('hHide'))}">${hide?I4.eye:I4.eyeOff}</button>`;
   return `<section class="home2 h4">
     <header class="hhero h4top">
-      <button class="h4av" data-act="drawer" aria-label="${esc(t('menu'))}" aria-expanded="false">${S.meta.shopPhoto?`<img src="${S.meta.shopPhoto}" alt="">`:esc(shopInit)}</button>
+      <button class="h4av" data-act="drawer" aria-label="${esc(t('menu'))}" aria-expanded="false"><span class="h4avin">${S.meta.shopPhoto?`<img src="${S.meta.shopPhoto}" alt="">`:esc(shopInit)}</span><span class="h4menu" aria-hidden="true"><i></i><i></i><i></i></span></button>
       <div class="h4hi"><b>${esc(greet())}${nm?`, ${esc(nm)}`:''}</b><small><span id="hdate">${esc(dateLine())}</span> · <span id="hclock">${esc(nowHM())}</span></small></div>
       <button class="h4bell" data-act="tab" data-v="inbox" aria-label="${esc(t('notes'))}">${sfIcon('bell')}${nN?'<i></i>':''}</button>
     </header>
@@ -327,6 +312,7 @@ function viewHome(){
     ${owing.length?`<section class="h4list">
       <div class="h4lh"><h2>${esc(t('hWhoOwes'))}</h2><button data-act="go" data-v="owing">${esc(t('seeAll'))} ›</button></div>
       <ul id="plist">${homeRows()}</ul></section>`:introCard()}
+    <button class="h4edge ${(S.meta.edgeSeen||0)<3?'peek':''}" data-act="drawer" aria-label="${esc(t('menu'))}"><i></i></button>
   </section>
   ${viewDrawer()}`;
 }
@@ -368,8 +354,6 @@ function qaList(){ return [
 ].filter(Boolean); }
 function homeActions(){ const q=qaList(); if(!q.length) return '';
   return `<div class="h4acts n${q.length}" id="hqa">${q.map(b=>`<button class="h4btn ${b.cls}" data-act="${b.act}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b.icon}</svg><span>${esc(b.label)}</span></button>`).join('')}</div>`; }
-function quickDock(){ if(!allowed('sale') || !S.meta.onboarded || S.locked || S.view.v!=='home') return '';
-  return `<div class="qdock" id="qdock" aria-hidden="true"><button class="qd-sale" data-act="startCredit">${sfIcon('goods')}<span>${esc(t('newSale'))}</span></button><button class="qd-say" data-act="goSay" aria-label="${esc(t('vT'))}">${sfIcon('mic')}</button></div>`; }
 /* Greeting + live clock under the shop name; intro card that explains the app to a new user */
 function fmtTime(at){ try{ return new Date(at).toLocaleTimeString(numLoc()==='fr-FR'?'fr-FR':'en-GB',{hour:'2-digit',minute:'2-digit',timeZone:S.meta.tz||undefined}); }catch(e){ return new Date(at).toTimeString().slice(0,5); } }
 function greet(){ const h=+nowHM().slice(0,2); return t(h<12?'gMorning':h<17?'gAfternoon':'gEvening'); }
@@ -458,16 +442,7 @@ function matches(p, q){
   if(qd.length>=3 && p.phones.some(ph=>digits(ph.number).includes(qd))) return true;
   return p.debts.some(d=>!d.rev && d.desc && d.desc.toLowerCase().includes(q));
 }
-function dueText(p){
-  const td=today(); const ds=p.debts.filter(d=>!d.rev&&d.bal>0&&d.due).map(d=>d.due).sort();
-  if(!ds.length) return ''; return fmtDate(ds[0]);
-}
 /* The one person who most needs attention now: the most late person due a reminder today, otherwise the newest debt */
-function spotlight(){
-  if(L.due.length){ const p=[...L.due].sort((a,b)=>owingInfo(b).days-owingInfo(a).days || b.balance-a.balance)[0]; return {id:p.id, why:'due', urgent:p.late}; }
-  if(!L.owing.length) return null;
-  const p=[...L.owing].sort((a,b)=>b.lastAct-a.lastAct)[0]; return {id:p.id, why:'new', urgent:false};
-}
 function lastDebt(p){ return p.debts.filter(d=>!d.rev&&d.bal>0).sort((a,b)=>b.at-a.at)[0]; }
 function homeRows(){
   const td=today(), yd=addDays(td,-1);
@@ -484,15 +459,6 @@ function homeRows(){
       <span class="h4t"><b>${esc(personLabel(p))}</b><small>${esc(what)}</small></span>
       <span class="h4r"><b class="num">${esc(S.meta.hideBal?'••••':fmt(p.balance))}</b><small class="${p.late?'lt':''}">${esc(p.late?(lateD?t('daysLate',lateD):t('late')):when.replace(/ · .*/,''))}</small></span></button></li>`;
   }).join('');
-}
-function viewWaiting(){
-  if(!L.waiting.length) return '';
-  return `<section class="strip" aria-live="polite"><span class="tlnode bank">${svg('bank')}</span><h2>${esc(t('alertQ'))}</h2>
-  ${L.waiting.map(y=>{ const p=L.P[y.personId]; return `<div class="wrow">
-    <div class="who"><b>${esc(personLabel(p))} · ${esc(y.forDebt?payKindLbl(y)+' · ':'')}${esc(y.method==='Transfer'?t('transfer'):t('other'))}</b><span class="num">${esc(fmt(y.amount))}</span></div>
-    <div class="acts"><button class="btn in sm" data-act="arrived" data-id="${y.id}">${svg('check')}${esc(t('itArrived'))}</button>
-    <button class="btn grey sm" data-act="notcome" data-id="${y.id}">${svg('x')}${esc(t('itDidNot'))}</button></div></div>`; }).join('')}
-  </section>`;
 }
 
 /* ---------- Undo bar ---------- */

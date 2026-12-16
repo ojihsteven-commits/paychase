@@ -148,16 +148,16 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .tag-wait{display:inline-block;background:var(--done);color:var(--done-ink);font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:999px}
 
 /* waiting alert + remind banners as bands */
-.strip{background:var(--band);border-bottom:1px solid var(--line);padding:12px 14px;box-shadow:inset 3px 0 0 #9AA3B1}
-.strip.remind{box-shadow:inset 3px 0 0 var(--rem)}
-.strip h2{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--ink2);margin-bottom:6px}
-.strip h2 .ic{width:20px;height:20px}
-.wrow{display:grid;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
-.wrow:first-of-type{border-top:0}
-.wrow .who{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.wrow .who b{font-size:15px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.wrow .who .num{font-size:20px;font-weight:500}
-.wrow .acts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+
+
+
+
+
+
+
+
+
+
 .empty{margin:14px;padding:28px 18px;border-radius:6px;background:var(--band);text-align:center}
 .empty .eic{width:64px;height:64px;margin:0 auto 12px;border-radius:50%;background:var(--owe);color:var(--on-warm);display:grid;place-items:center}
 .empty .eic .ic{width:30px;height:30px}
@@ -403,8 +403,8 @@ textarea.field{min-height:190px;padding:14px 16px;font-size:16px;line-height:1.5
 @media (min-width:600px){ body{background:var(--bg2)} #app{box-shadow:0 0 40px rgba(0,0,0,.25)} }
 .seg .round.off .ic{width:17px;height:17px}
 .seg .round.off::after{width:20px}
-.wrow .acts .btn{font-size:14px;padding:0 8px;gap:6px;min-height:48px}
-.wrow .acts .btn .ic{width:18px;height:18px}
+
+
 /* tooltip for the side modules */
 #tip{position:fixed;z-index:95;top:0;left:-9999px;padding:10px 13px;border-radius:8px;background:rgba(22,26,33,.96);color:#F2F4F7;font-size:14px;line-height:1.4;font-weight:500;
   box-shadow:0 10px 28px rgba(0,0,0,.4);pointer-events:none;opacity:0;transform:translateX(-4px);transition:opacity .15s,transform .15s var(--ease)}
@@ -665,19 +665,19 @@ textarea.field{min-height:190px;padding:14px 16px;font-size:16px;line-height:1.5
 .homesum .hs-r b .cur{font-size:.6em;margin-right:2px;color:var(--owe)}
 .homesum .hs-r small{color:var(--tint)}
 /* Spotlight row: breathing glow on the person who needs attention now */
-.bands li.spot{position:relative;z-index:1}
-.bands li.spot .row{background:var(--band)!important;animation:spotglow 2.4s ease-in-out infinite;border-radius:0}
-.bands li.spot.urgent .row{animation-name:spotglow-urgent}
-.bands li.spot .avw .av{animation:spotav 2.4s ease-in-out infinite}
-.spotnote{display:inline-flex;align-items:center;gap:5px;margin-bottom:3px;padding:2px 9px 2px 7px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:var(--rem);color:#0D2036}
-.spotnote.new{background:var(--owe);color:var(--on-warm)}
-.spotnote .ic{width:13px;height:13px;stroke-width:2.6}
-.spotact{padding:0 12px 12px 70px;background:var(--band)}
-.spotact .btn{width:100%;min-height:44px}
+
+
+
+
+
+
+
+
+
 @keyframes spotglow{0%,100%{box-shadow:inset 4px 0 0 var(--owe),inset 0 0 0 0 rgba(240,162,59,0)}50%{box-shadow:inset 4px 0 0 var(--owe),inset 0 0 26px 2px rgba(240,162,59,.28)}}
 @keyframes spotglow-urgent{0%,100%{box-shadow:inset 4px 0 0 var(--late-bg),inset 0 0 0 0 rgba(217,56,56,0)}50%{box-shadow:inset 4px 0 0 var(--late-bg),inset 0 0 28px 3px rgba(217,56,56,.3)}}
 @keyframes spotav{0%,100%{box-shadow:0 0 0 2px rgba(255,255,255,.85),0 2px 6px rgba(0,0,0,.25)}50%{box-shadow:0 0 0 2px rgba(255,255,255,.95),0 0 0 7px rgba(240,162,59,.3),0 0 16px 4px rgba(240,162,59,.45)}}
-.spotnote{white-space:nowrap;font-size:10.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+
 
 /* ===== Home layout v12: full-width hero, then rail + list side by side, starting at "Who owes you" ===== */
 .hero{position:relative;overflow:hidden;padding:calc(env(safe-area-inset-top) + 18px) 16px 16px}
@@ -690,7 +690,7 @@ textarea.field{min-height:190px;padding:14px 16px;font-size:16px;line-height:1.5
 .hero-id small{display:block;font-size:14.5px;color:var(--ink2);font-weight:500}
 .hero-id h1{font-family:var(--f-d);font-weight:500;font-size:clamp(22px,6.6vw,28px);line-height:1.15;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero .gsearch{min-height:50px;width:100%}
-.hero + .strip,.hero ~ .strip{margin:0}
+
 .shell.home{background:linear-gradient(90deg,var(--bg2) var(--rail),transparent var(--rail));align-items:start;min-height:0}
 .shell.home .rail{position:sticky;top:0;height:auto;box-shadow:2px 0 12px rgba(0,0,0,.18)}
 .shell.home .rail .blk{min-height:clamp(112px,calc((100dvh - var(--tabh) - 290px)/3),170px);flex:none}
@@ -705,53 +705,53 @@ textarea.field{min-height:190px;padding:14px 16px;font-size:16px;line-height:1.5
 .hhero{position:relative;overflow:hidden;padding:calc(env(safe-area-inset-top) + 8px) 16px 18px}
 .hhero>*:not(.backdrop){position:relative;z-index:1}
 .hhero .backdrop::after{background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,transparent 35%,var(--bg) 100%)}
-.hbar{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;min-height:52px;margin-bottom:8px}
-.htitle{text-align:center;font-family:var(--f-ui);font-size:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
-.hbar .say{justify-self:end}
+
+
+
 /* hamburger that turns into an X */
-.hamb{width:48px;height:48px;display:grid;align-content:center;justify-items:start;gap:5px;padding-left:8px;color:var(--ink)}
-.hamb i{display:block;width:24px;height:2.5px;border-radius:2px;background:currentColor;transition:transform .35s var(--ease),opacity .25s,width .35s var(--ease)}
-.hamb i:nth-child(2){width:18px}
-.hamb.x i:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
-.hamb.x i:nth-child(2){opacity:0;width:0}
-.hamb.x i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+
+
+
+
+
+
 .hhero .gsearch{margin-bottom:18px}
 /* balance next to the shop photo, timeline starts from the photo */
-.hbal{display:flex;align-items:center;gap:16px;width:100%;text-align:left;position:relative;padding:0}
-.hb-av{position:relative;flex:none;width:84px;display:flex;justify-content:center}
+
+
 .av.xl{width:84px;height:84px;font-size:30px;box-shadow:0 0 0 3px #fff,0 6px 18px rgba(0,0,0,.4)}
 .av.shopico{background:linear-gradient(140deg,#F0A23B,#C9711C);color:#1B1F27}
 .av.xl.shopico .ic{width:38px;height:38px}
-.hb-t{min-width:0;font-family:var(--f-ui)}
-.hb-t small{display:block;font-size:15px;color:var(--ink2);font-weight:500}
-.hb-t b{display:block;font-family:var(--f-d);font-weight:300;font-size:clamp(36px,11vw,46px);line-height:1.05;letter-spacing:-.01em;white-space:nowrap}
-.hb-t b i{font-style:normal;font-size:.55em;color:var(--mute);margin-left:2px}
-.hb-sub{display:block;margin-top:4px;font-size:14px;color:var(--mute);font-weight:500}
-.hb-sub u{text-decoration:none;color:var(--tint);font-weight:600}
-.hbal::after{content:"";position:absolute;left:42px;top:calc(100% + 2px);width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+
+
+
+
+
+
+
 /* the list: one vertical line through every person's photo, date pills between days */
-.hlist{list-style:none;position:relative;padding:14px 0 10px}
-.hlist::before{content:"";position:absolute;left:58px;top:0;bottom:0;width:2px;background:rgba(255,255,255,.22);z-index:1}
-:root:not([data-theme="dark"]) .hlist::before{background:rgba(20,26,38,.18)}
-.dayrow{display:flex;padding:10px 0 10px 76px;position:relative;z-index:2}
-.dayrow span{display:inline-block;padding:6px 16px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(10px);color:var(--ink2);font-size:13.5px;font-weight:600;font-family:var(--f-ui)}
-.hrow{position:relative;margin-bottom:4px}
-.hrow .row{padding:12px 14px 12px 35px;gap:10px;min-height:76px;background:var(--band);border-bottom:0;box-shadow:inset 0 1px 0 var(--hi),0 1px 0 rgba(0,0,0,.25)}
-.hlist .hrow:nth-child(even) .row{background:var(--band2)}
+
+
+
+
+
+
+
+
 .tav{position:relative;z-index:2;flex:none}
 .tav .av{width:46px;height:46px}
-.tnode{position:relative;z-index:2;flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--on-warm)}
-.tnode .ic{width:16px;height:16px;stroke-width:2.4}
-.tnode.owe{background:var(--owe)} .tnode.late{background:var(--late-bg);color:#fff}
-.hrow .nm b{font-size:16.5px}
-.hrow .amt .num{font-size:19px}
-.hrow .amt small{font-size:13px;color:var(--mute)}
-.hrow.spot .row{background:var(--band)!important;animation:spotglow 2.4s ease-in-out infinite}
-.hrow.spot.urgent .row{animation-name:spotglow-urgent}
-.hrow.spot .tav .av{animation:spotav 2.4s ease-in-out infinite}
-.hrow .spotact{padding:0 14px 12px 125px;background:var(--band)}
-.enter .hrow{animation:rowin .45s var(--ease) both;animation-delay:calc(var(--i,0) * 45ms)}
-.home2 > .strip{margin:0}
+
+
+ 
+
+
+
+
+
+
+
+
+
 
 /* the drawer */
 .dscrim{position:fixed;inset:0;z-index:70;background:rgba(5,8,14,.45);opacity:0;pointer-events:none;transition:opacity .35s}
@@ -876,33 +876,33 @@ textarea.field{min-height:190px;padding:14px 16px;font-size:16px;line-height:1.5
 /* ===== v20: Home matched to the reference — one timeline from the balance avatar down through every card ===== */
 :root{--tlx:58px}                       /* the timeline's x: hero avatar centre = dot = line = row avatar centre */
 .hhero{padding:calc(env(safe-area-inset-top) + 6px) 16px 22px}
-.hbar{grid-template-columns:48px 1fr 48px;margin-bottom:10px}
-.hbar .hamb{justify-self:start;margin-left:-8px}
+
+
 .hhero .gsearch{margin:0 0 20px;min-height:46px}
-.hb-av{width:84px}
-.hbal{gap:14px}
-.hbal::after{left:calc(var(--tlx) - 16px);top:calc(100% + 6px)}
-.tline{position:relative;padding-top:18px}
-.tline::before{content:"";position:absolute;left:calc(var(--tlx) - 1px);top:0;bottom:0;width:2px;background:rgba(255,255,255,.2);z-index:1}
-:root:not([data-theme="dark"]) .tline::before{background:rgba(20,26,38,.16)}
-.tline.noline::before{display:none}
-.tline .hlist{padding-top:0}
-.tline .hlist::before{display:none}
+
+
+
+
+
+
+
+
+
 /* alerts and reminders become timeline cards: node on the line, content right of it */
-.tline .strip{position:relative;margin:0 0 4px;padding:14px 14px 14px calc(var(--tlx) + 26px);border-bottom:0;box-shadow:inset 0 1px 0 var(--hi),0 1px 0 rgba(0,0,0,.25)}
-.tline .strip h2{margin-bottom:8px;min-height:30px}
-.tlnode{position:absolute;left:calc(var(--tlx) - 15px);top:14px;z-index:2;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#6B7686;box-shadow:0 0 0 3px var(--band)}
-.tlnode .ic{width:16px;height:16px;stroke-width:2.4}
-.tlnode.rem{background:var(--rem);color:#0D2036}
-.tlnode.bank{background:#2F78BF}
-.tline .wrow{padding:6px 0}
+
+
+
+
+
+
+
 /* date pills sit centred across the line, like the reference */
-.dayrow{justify-content:center;padding:12px 0}
+
 /* rows: avatar centred on the line */
-.hrow .row{padding:12px 16px 12px calc(var(--tlx) - 23px);gap:12px}
-.tnode{box-shadow:0 0 0 3px var(--band)}
-.hlist .hrow:nth-child(even) .tnode{box-shadow:0 0 0 3px var(--band2)}
-.hrow .spotact{padding-left:calc(var(--tlx) + 66px)}
+
+
+
+
 /* side menu: hidden until ☰; no app name or logo (kept for the welcome screen) */
 .drawer{top:0;bottom:calc(var(--tabh) + env(safe-area-inset-bottom));width:clamp(150px,42vw,190px);z-index:71;transform:translateX(-105%);transition:transform .4s cubic-bezier(.2,.9,.25,1);box-shadow:10px 0 34px rgba(0,0,0,.5);background:#2B313C}
 .drawer.open{transform:none}
@@ -1097,7 +1097,7 @@ textarea.field{min-height:190px;padding:14px 16px;font-size:16px;line-height:1.5
 @media (min-width:768px){
   :root{--sidew:88px}
   body.hasside{padding-left:var(--sidew)}
-  body.hasside .tabbar,body.hasside .hhero .hamb,body.hasside .drawer,body.hasside .dscrim{display:none!important}
+  body.hasside .tabbar,body.hasside .drawer,body.hasside .dscrim{display:none!important}
   body.hasside .undo,body.hasside .cta,body.hasside .fbar{left:calc(50% + var(--sidew) / 2)}
   body.hasside .page,body.hasside .tl,body.hasside .bands{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
   .side{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:var(--sidew);z-index:50;background:var(--band2);border-right:1px solid var(--line);overflow-y:auto;font-family:var(--f-ui);padding:10px 8px 16px;scrollbar-width:thin}
@@ -1136,12 +1136,12 @@ textarea.field{min-height:190px;padding:14px 16px;font-size:16px;line-height:1.5
   .hp-h{font-size:22px;font-weight:700;margin:4px 0 14px}
   .statgrid.hp{padding:0 0 12px} .stat.out b{color:#E5484D}
   .qas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-  .qa{display:flex;align-items:center;gap:10px;min-height:54px;padding:0 14px;border-radius:10px;font-weight:700;color:var(--on-warm)}
-  .qa .ic{width:22px;height:22px} .qa.owe{background:var(--owe)} .qa.in{background:var(--in)} .qa.rem{background:var(--rem);color:#0D2036} .qa.outq{background:#E5484D;color:#fff}
+  
+      
   .hpanel .card{margin:0 0 12px} .hpl{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;text-align:left;font-weight:600} .hpl span{flex:1} .hpl .ic{width:20px;height:20px}
   .hps{display:block;color:var(--mute);font-size:12.5px} .hps.owe{color:var(--owe-ink)} .hpanel .ptable tr[data-act="person"]{cursor:pointer}
 }
-@media (min-width:768px){ body.hasside .hbar{grid-template-columns:48px 1fr 48px} body.hasside .hbar .htitle{grid-column:2} }
+
 /* Part 6: accounts, team, payment links */
 .hubt.c6{background:#0E7C86} .hubt.c6 .hic{color:#0E7C86} .hubt.c7{background:#A0522D} .hubt.c7 .hic{color:#A0522D}
 .invcode{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap} .invcode b{font-size:30px;letter-spacing:.25em;font-family:var(--f-d)}
@@ -1207,14 +1207,14 @@ textarea.field{min-height:190px;padding:14px 16px;font-size:16px;line-height:1.5
 .ssec .ghead{margin-top:6px;text-transform:none;font-size:14px}
 
 /* ---------- Home: greeting, clock, currency symbol first, help button ---------- */
-.hgreet{margin:-4px 0 14px;text-align:center;font:500 14px/1.3 var(--f-ui);color:var(--ink2);opacity:.92}
-.hgreet b{font-weight:600;color:var(--ink)}
+
+
 #hclock{font-variant-numeric:tabular-nums}
-.hhelp{justify-self:end;width:40px;height:40px;border-radius:50%;background:var(--glass);border:1px solid var(--glass-b);color:var(--glass-ink);font:700 18px/1 var(--f-ui);display:grid;place-items:center;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.hb-t b{display:flex;align-items:baseline;gap:2px}
-.hb-t b .hcur{font-style:normal;font-size:.62em;font-weight:400;color:var(--ink);margin:0 2px 0 0;opacity:.85}
-.hb-t b i:not(.hcur){font-style:normal;font-size:.5em;color:var(--mute);margin-left:6px}
-.hlist .amt small{font-variant-numeric:tabular-nums}
+
+
+
+
+
 
 /* Intro card: what the app does, in three steps */
 .intro{margin:16px;padding:20px 18px 16px;border-radius:20px;background:var(--grp);box-shadow:0 1px 0 var(--hi) inset,0 8px 24px rgba(16,24,40,.08)}
@@ -1383,9 +1383,9 @@ button.mrow:active{background:var(--band3)}
 /* Plain background option (Settings → Text & appearance → Home background) */
 .backdrop.plain::before,.backdrop.plain::after{display:none}
 .backdrop.plain{background:var(--bg)}
-.hhero:has(.backdrop.plain) .hhelp{background:var(--grp);border-color:var(--sep);-webkit-backdrop-filter:none;backdrop-filter:none}
+
 .hhero:has(.backdrop.plain) .gsearch{background:var(--grp)}
-.hhero:has(.backdrop.plain) .hbal::after{background:var(--faint);box-shadow:none}
+
 
 /* ---------- To recover: search + accordion customer list ---------- */
 .osearch{display:flex;align-items:center;gap:8px;margin:0 16px 12px;padding:0 12px;height:44px;border-radius:12px;background:var(--grp);font-family:var(--f-ui);color:var(--mute)}
@@ -1644,12 +1644,12 @@ button.cshare:active{background:var(--band3)}
 .bcgo .btn.sms{background:#34C759}.bcgo .btn.email,.bcnext.email{background:var(--tint)}.bcnext.sms{background:#34C759}
 
 /* ---------- Part 12: assistant ("Ready for you") ---------- */
-.bcard{display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:12px 16px 4px;padding:12px 14px;border-radius:var(--r-card);background:var(--grp);text-align:left;font-family:var(--f-ui);color:var(--ink);box-shadow:0 6px 18px rgba(16,24,40,.06);position:relative;z-index:2}
-.bcard:active{background:var(--band3)}
-.bic{width:36px;height:36px;border-radius:10px;flex:none;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,#7A78F0,#007AFF)}
-.bic .sf{width:20px;height:20px}
-.bct{flex:1;min-width:0}.bct b{display:block;font-size:16px;font-weight:600}.bct small{display:block;font-size:13px;color:var(--lbl2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bamt{font-size:15px;font-weight:600;color:var(--owe-ink);white-space:nowrap}
+
+
+
+
+
+
 .dic.c-brief{background:linear-gradient(140deg,#7A78F0,#007AFF)}
 .bhero{margin:4px 16px 8px;padding:18px;border-radius:var(--r-card);background:var(--grp);font-family:var(--f-ui)}
 .bhero small{display:block;font-size:13px;font-weight:600;color:var(--lbl2);text-transform:uppercase;letter-spacing:.02em}
@@ -1717,29 +1717,29 @@ button.cshare:active{background:var(--band3)}
 .vclean{margin:0 32px 8px;font:italic 400 14px/1.4 var(--f-ui);color:var(--lbl2)}
 
 /* ---------- Home quick actions (Apple Wallet style) + floating dock ---------- */
-.hhero .hbal::after{display:none}
-.hqa{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin:18px -4px 0;font-family:var(--f-ui)}
-.qa{display:flex;flex-direction:column;align-items:center;gap:7px;padding:2px 0;color:var(--ink);-webkit-tap-highlight-color:transparent}
-.qa .qic{position:relative;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 6px 16px rgba(16,24,40,.18);transition:transform .15s var(--ease)}
-.qa .qic .sf{width:26px;height:26px}
-.qa:active .qic{transform:scale(.92)}
-.qa .ql{font-size:13px;font-weight:600;letter-spacing:-.005em;text-align:center;line-height:1.2;color:var(--ink)}
-.qa.qsale .qic{background:linear-gradient(150deg,#FFB340,#F08A00)}
-.qa.qsay .qic{background:linear-gradient(150deg,#FF5E57,#E0261D)}
-.qa.qpay .qic{background:linear-gradient(150deg,#4CD964,#28A745)}
-.qa.qrem .qic{background:linear-gradient(150deg,#4DA3FF,#007AFF)}
-.qa .qic i{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#FF3B30;color:#fff;font:700 11.5px var(--f-ui);font-style:normal;display:grid;place-items:center;box-shadow:0 0 0 2px var(--bg)}
-.qdock{position:fixed;left:50%;bottom:calc(var(--tabh) + env(safe-area-inset-bottom) + 12px);transform:translate(-50%,24px);z-index:34;display:flex;align-items:center;gap:10px;opacity:0;pointer-events:none;transition:opacity .22s ease,transform .28s var(--ease);font-family:var(--f-ui)}
-.qdock.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-.qd-sale{display:flex;align-items:center;gap:8px;height:52px;padding:0 22px 0 18px;border-radius:999px;background:linear-gradient(150deg,#FFB340,#F08A00);color:#fff;font-size:16.5px;font-weight:700;box-shadow:0 10px 24px rgba(240,138,0,.35)}
-.qd-sale .sf{width:22px;height:22px}
-.qd-say{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(150deg,#FF5E57,#E0261D);box-shadow:0 10px 24px rgba(224,38,29,.35)}
-.qd-say .sf{width:24px;height:24px}
-.qd-sale:active,.qd-say:active{transform:scale(.95)}
-@media (min-width:768px){ body.hasside .qdock{left:calc(50% + 40px)} }
-.hqa{display:flex;justify-content:center;gap:0}
-.hqa .qa{flex:0 0 25%}
-.qd-sale span{white-space:nowrap}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* =====================================================================
    Part 14: Home, redesigned (v61). Calm, one job per block:
@@ -1749,39 +1749,39 @@ button.cshare:active{background:var(--band3)}
    ===================================================================== */
 .home2.h3{background:var(--grp-bg);--h3red:#FF3B30;--h3green:#34C759;--h3orange:#FF9500;--h3indigo:#5856D6;--h3blue:#007AFF}
 :root[data-theme="dark"] .home2.h3{background:#1F242C;--h3red:#FF453A;--h3green:#30D158;--h3orange:#FF9F0A;--h3indigo:#5E5CE6;--h3blue:#0A84FF}
-:root[data-theme="dark"] .home2.h3 .h3sum,:root[data-theme="dark"] .home2.h3 .h3a,:root[data-theme="dark"] .home2.h3 .h3grp{background:#2C323C}
-.h3 .h3top{padding:calc(env(safe-area-inset-top) + 6px) 16px 4px;overflow:visible}
-.h3bar{display:flex;align-items:center;gap:2px;min-height:52px}
-.h3bar .hamb{margin-left:-10px;flex:none}
-.h3id{display:flex;flex-direction:column;min-width:0}
-.h3id b{font:700 22px/1.15 var(--f-ui);letter-spacing:-.02em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.h3id small{font:400 14px/1.3 var(--f-ui);color:var(--lbl2);margin-top:1px}
-.h3id #hclock{color:var(--h3orange);font-weight:600}
-.h3search{display:flex;align-items:center;gap:8px;margin:8px 0 2px;height:40px;padding:0 12px;border-radius:11px;background:rgba(118,118,128,.12);color:var(--lbl2)}
-:root[data-theme="dark"] .h3search{background:rgba(118,118,128,.24)}
-.h3search svg{width:18px;height:18px;flex:none}
-.h3search input{flex:1;min-width:0;border:0;background:none;outline:none;font:400 17px var(--f-ui);color:var(--ink);padding:0;height:100%}
-.h3search input::placeholder{color:var(--lbl2)}
+:root[data-theme="dark"] .home2.h3 .h3grp{background:#2C323C}
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* What is owed */
-.h3sum{display:block;width:calc(100% - 32px);margin:10px 16px 0;padding:16px 18px 14px;border-radius:16px;background:var(--grp);text-align:left;color:var(--ink)}
-.h3sum>small{display:block;font:600 15px/1.2 var(--f-ui);color:var(--lbl2)}
-.h3sum>b{display:flex;align-items:baseline;gap:3px;margin:6px 0 8px;font:700 40px/1.05 var(--f-ui);letter-spacing:-.025em;font-variant-numeric:tabular-nums;color:var(--ink)}
-.h3sum>b i{font-style:normal;font-size:24px;font-weight:600;color:var(--lbl2)}
-.h3meta{display:flex;align-items:center;gap:4px;font:400 15px/1.3 var(--f-ui);color:var(--lbl2)}
-.h3meta em{font-style:normal;color:var(--h3red);font-weight:600}
-.h3meta .dchev{margin-left:auto;width:14px;height:14px;opacity:.55}
-.h3sum:active,.h3a:active,.h3row[data-act]:active,.h3p:active{background:var(--band3)}
+
+
+
+
+
+
+
+.h3row[data-act]:active{background:var(--band3)}
 
 /* The everyday actions: equal tiles, coloured glyph squares */
-.h3qa{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 16px 0}
-.h3qa.n2{grid-template-columns:repeat(2,1fr)}.h3qa.n1{grid-template-columns:1fr}
-.h3a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:88px;padding:12px 6px;border-radius:16px;background:var(--grp);color:var(--ink);font:600 15px/1.15 var(--f-ui);text-align:center}
-.h3a .qic{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;color:#fff}
-.h3a .qic .sf{width:22px;height:22px}
-.h3a.qsale .qic{background:var(--h3orange)}
-.h3a.qsay .qic{background:var(--h3indigo)}
-.h3a.qpay .qic{background:var(--h3green)}
+
+
+
+
+
+
+
+
 
 /* Sections */
 .h3head{margin:26px 20px 8px;font:700 20px/1.2 var(--f-ui);letter-spacing:-.015em;color:var(--ink)}
@@ -1791,30 +1791,30 @@ button.cshare:active{background:var(--band3)}
 .h3grp{margin:0 16px;padding:0;list-style:none;border-radius:14px;overflow:hidden;background:var(--grp)}
 .h3grp>*{position:relative}
 .h3grp>*+*::before{content:"";position:absolute;top:0;left:64px;right:0;height:1px;background:var(--sep);transform:scaleY(.5);transform-origin:top;z-index:1}
-.h3row,.h3p{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:10px 16px;text-align:left;color:var(--ink);background:none}
+.h3row{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:10px 16px;text-align:left;color:var(--ink);background:none}
 .h3t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .h3t b{font:600 16.5px/1.25 var(--f-ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .h3t small{font:400 14px/1.3 var(--f-ui);color:var(--lbl2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .h3ic{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:9px;color:#fff}
 .h3ic .sf{width:20px;height:20px}
 .h3ic.rem{background:var(--h3blue)}.h3ic.bank{background:var(--h3green)}
-.h3amt{font:600 16px var(--f-ui);font-variant-numeric:tabular-nums;color:var(--ink)}
+
 .h3row .dchev{width:14px;height:14px;opacity:.45;flex:none}
-.h3btns{display:flex;align-items:center;gap:6px;flex:none}
-.h3yes{min-height:36px;padding:0 14px;border-radius:10px;background:rgba(52,199,89,.16);color:var(--in-ink);font:600 15px var(--f-ui)}
-.h3no{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:rgba(118,118,128,.14);color:var(--lbl2)}
-.h3no svg{width:16px;height:16px}
-.h3p .tav{flex:none}
-.h3p .tav .av{width:38px;height:38px;font-size:15px}
+
+
+
+
+
+
 .h3r{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right}
 .h3r .num{font:600 16.5px var(--f-ui);font-variant-numeric:tabular-nums;color:var(--ink)}
 .h3r small{font:400 13.5px var(--f-ui);color:var(--lbl2)}
 .h3r small.lt{color:var(--h3red);font-weight:600}
-.h3empty{padding:18px 16px;color:var(--lbl2);font:400 15px var(--f-ui)}
+
 .h3 .intro{margin:22px 16px 0}
-.h3list li{animation:h3in .35s var(--ease) both;animation-delay:calc(var(--i,0) * 25ms)}
+
 @keyframes h3in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.h3list li{animation:none}}
+
 /* Desktop side panel in the same language */
 .h3panel{padding:14px 24px 40px 0}
 .h3panel .h3head{margin:12px 4px 10px;display:flex;align-items:baseline;gap:10px}
@@ -1950,6 +1950,23 @@ button.cshare:active{background:var(--band3)}
 .h4amt{width:100%;text-align:center}
 .h4 .intro,.h4 .h3headrow{margin-top:10px}
 @media (min-width:1100px){ .h4 .h4card.c2,.h4 .h4dotsnav{display:none} .h4 .h4card{flex-basis:100%} .h4cards{overflow:visible} }
+/* Menu cues: a small menu badge on the shop avatar, and a handle on the left edge
+   (tap it, or swipe right from anywhere). The handle nudges the first few times. */
+.h4av{overflow:visible}
+.h4avin{width:100%;height:100%;border-radius:50%;overflow:hidden;display:grid;place-items:center}
+.h4avin img{width:100%;height:100%;object-fit:cover}
+.h4menu{position:absolute;right:-3px;bottom:-3px;width:22px;height:22px;border-radius:50%;background:#E8622F;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 0 0 2.5px var(--h4card)}
+.h4menu i{display:block;width:10px;height:1.6px;border-radius:1px;background:#fff}
+.h4edge{position:fixed;left:0;top:50%;z-index:30;width:24px;height:96px;margin-top:-48px;padding:0;background:none;display:flex;align-items:center;justify-content:flex-start;transition:opacity .25s}
+.h4edge i{display:block;width:6px;height:56px;border-radius:0 4px 4px 0;background:rgba(160,110,80,.42)}
+:root[data-theme="dark"] .h4edge i{background:rgba(255,190,150,.38)}
+.h4edge:active i{background:#E8622F;width:9px}
+.h4edge.hid{opacity:0;pointer-events:none}
+.h4edge.peek i{animation:h4peek 2.6s ease-in-out 1s 2}
+@keyframes h4peek{0%,100%{width:6px;background:rgba(160,110,80,.42)}40%,60%{width:12px;background:#E8622F}}
+@media (prefers-reduced-motion:reduce){.h4edge.peek i{animation:none}}
+@media (min-width:1100px){.h4edge,.h4menu{display:none}}
+@media (min-width:768px){body.hasside .h4edge,body.hasside .h4menu{display:none}}
 </style>
 </head><body><div id="app"></div><div id="toast" aria-live="polite"></div><div id="print"></div>
 <script>//---------------------------------------------------------------------
@@ -5694,7 +5711,8 @@ function render(){
     case 'account': h=viewAccount(); break; case 'team': h=viewTeam(); break; case 'staff': h=viewStaff(); break; case 'studio': h=viewStudio(); break;
     default: h=`<div class="hgrid">${viewHome()}${homePanel()}</div>`;
   }
-  app().innerHTML = h + (S.locked?'':viewUndo()) + (S.locked?'':quickDock()) + (S.locked?'':viewTabBar()) + viewSide() + viewModal();
+  app().innerHTML = h + (S.locked?'':viewUndo()) + (S.locked?'':viewTabBar()) + viewSide() + viewModal();
+  if(typeof dropNav==='function') setTimeout(dropNav,0);
   app().classList.toggle('wide', WIDE.has(S.view.v)); app().classList.toggle('homewide', !S.locked && S.meta.onboarded && !WIDE.has(S.view.v) && !['flow','person','money','remind','compose','shop','inbox','owing','guide'].includes(S.view.v)); document.body.classList.toggle('hasside', !!(S.meta.onboarded && !S.locked));
   const af=app().querySelector('[data-autofocus]'); if(af){ try{ af.focus({preventScroll:true}); }catch(e){} }
   postRender();
@@ -5728,10 +5746,6 @@ function postRender(){
     }
     S.shownTotal=to;
   }
-  /* Show the floating New sale / Say it dock only when the Home buttons are off screen */
-  if(window.qaObs){ qaObs.disconnect(); window.qaObs=null; }
-  const qa=$('#hqa'), qd=$('#qdock');
-  if(qa && qd && 'IntersectionObserver' in window){ window.qaObs=new IntersectionObserver(([e])=>{ qd.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top<0); qd.setAttribute('aria-hidden', e.isIntersecting?'true':'false'); },{threshold:0}); qaObs.observe(qa); }
   const hc=$('#h4cards'); if(hc){ const dots=document.querySelectorAll('.h4dotsnav i'); hc.addEventListener('scroll',()=>{ const i=Math.round(hc.scrollLeft/Math.max(1,hc.scrollWidth-hc.clientWidth)); dots.forEach((d,k)=>d.classList.toggle('on',k===i)); },{passive:true}); }
   tourAuto(); legalAuto();
 }
@@ -5751,7 +5765,6 @@ function railTop(av, kobo, act, extra){
 function rail(top, blocks){
   return `<aside class="rail" aria-label="${esc(t('ariaActions'))}">${top}${blocks.map(b=>`<button class="blk ${b.cls}" data-act="${b.act}" ${b.data||''} data-tip="${esc(b.tip||'')}"><span class="sfi">${sfIcon(b.icon)}</span><span>${esc(b.label)}</span>${b.badge?`<i class="badge">${b.badge}</i>`:''}</button>`).join('')}</aside>`;
 }
-function greeting(){ const h=parseInt(nowHM().slice(0,2),10); return t(h<12?'goodMorning':h<17?'goodAfternoon':'goodEvening'); }
 /* ---------- Notifications: derived from the ledger, so they clear themselves when dealt with ---------- */
 function notes(){
   const td=today(), items=[], done=[];
@@ -5783,10 +5796,6 @@ function notes(){
 }
 function payKindLbl(y){ const d=L.debts[y.forDebt]; return d&&d.amount===y.amount?t('paidFull'):t('deposit'); }
 function dayOf(ms){ try{ return new Intl.DateTimeFormat('en-CA',{timeZone:S.meta.tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ms)); }catch(e){ return new Date(ms).toISOString().slice(0,10); } }
-function bellBtn(){
-  const n=notes().items.length;
-  return `<button class="round bell ${n?'has':''}" data-act="go" data-v="inbox" data-tip="${esc(t('notesTip'))}" aria-label="${esc(t('notes'))}${n?` (${n})`:''}">${svg('bell')}${n?`<i class="nbadge">${n>9?'9+':n}</i>`:''}</button>`;
-}
 /* ---------- Still owing: its own module — who owes, how much, how late ---------- */
 function owingInfo(p){
   const td=today(); const open=p.debts.filter(d=>!d.rev&&d.bal>0).sort((a,b)=>a.day<b.day?-1:1);
@@ -5798,13 +5807,6 @@ function owingInfo(p){
   return {open, firstDue, late, days, total, paid, group, oldest:open[0]?open[0].day:td};
 }
 /* ---------- To recover: one list of customers; tap a name to open their history in place ---------- */
-function custTx(p){
-  /* Money events only (sales and payments), newest first, grouped by day */
-  const ev=[];
-  for(const d of p.debts) if(!d.rev) ev.push({at:d.at, day:d.day, k:'sale', d});
-  for(const y of p.pays) if(!y.rev && y.state!=='Rejected') ev.push({at:y.at, day:y.day, k:'pay', y});
-  return ev.sort((a,b)=>b.at-a.at);
-}
 function custPanel(p, i){
   /* Apple grouped style. Each item bought is one inset group; the money paid towards it sits inside it as
      "Transaction 1, 2…" (a transaction is only ever an amount of money that was paid). */
@@ -5954,14 +5956,14 @@ function viewHome(){
   const owing=L.owing, late=owing.filter(p=>p.late).length;
   const hide=!!S.meta.hideBal, cur=S.meta.currency||'₦', cfa=cur==='CFA';
   const money=(n, id)=> hide ? `<span class="h4dots">••••••</span>` : `${cfa?'':`<i>${esc(cur)}</i>`}<span ${id?`id="${id}"`:''}>${esc(fmtParts(n).n)}</span>${cfa?' <i>CFA</i>':''}`;
-  const nm=(S.meta.signName||'').trim().split(/\s+/)[0];
+  const nm=(S.meta.shopName||'').trim();
   const shopInit=(S.meta.shopName||'P').replace(/[^A-Za-z0-9 ]/g,' ').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'P';
   const nN=notes().items.length;
   const tdy=homeToday();
   const eye=`<button class="h4eye" data-act="hideBal" aria-label="${esc(hide?t('hShow'):t('hHide'))}">${hide?I4.eye:I4.eyeOff}</button>`;
   return `<section class="home2 h4">
     <header class="hhero h4top">
-      <button class="h4av" data-act="drawer" aria-label="${esc(t('menu'))}" aria-expanded="false">${S.meta.shopPhoto?`<img src="${S.meta.shopPhoto}" alt="">`:esc(shopInit)}</button>
+      <button class="h4av" data-act="drawer" aria-label="${esc(t('menu'))}" aria-expanded="false"><span class="h4avin">${S.meta.shopPhoto?`<img src="${S.meta.shopPhoto}" alt="">`:esc(shopInit)}</span><span class="h4menu" aria-hidden="true"><i></i><i></i><i></i></span></button>
       <div class="h4hi"><b>${esc(greet())}${nm?`, ${esc(nm)}`:''}</b><small><span id="hdate">${esc(dateLine())}</span> · <span id="hclock">${esc(nowHM())}</span></small></div>
       <button class="h4bell" data-act="tab" data-v="inbox" aria-label="${esc(t('notes'))}">${sfIcon('bell')}${nN?'<i></i>':''}</button>
     </header>
@@ -5984,6 +5986,7 @@ function viewHome(){
     ${owing.length?`<section class="h4list">
       <div class="h4lh"><h2>${esc(t('hWhoOwes'))}</h2><button data-act="go" data-v="owing">${esc(t('seeAll'))} ›</button></div>
       <ul id="plist">${homeRows()}</ul></section>`:introCard()}
+    <button class="h4edge ${(S.meta.edgeSeen||0)<3?'peek':''}" data-act="drawer" aria-label="${esc(t('menu'))}"><i></i></button>
   </section>
   ${viewDrawer()}`;
 }
@@ -6025,8 +6028,6 @@ function qaList(){ return [
 ].filter(Boolean); }
 function homeActions(){ const q=qaList(); if(!q.length) return '';
   return `<div class="h4acts n${q.length}" id="hqa">${q.map(b=>`<button class="h4btn ${b.cls}" data-act="${b.act}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b.icon}</svg><span>${esc(b.label)}</span></button>`).join('')}</div>`; }
-function quickDock(){ if(!allowed('sale') || !S.meta.onboarded || S.locked || S.view.v!=='home') return '';
-  return `<div class="qdock" id="qdock" aria-hidden="true"><button class="qd-sale" data-act="startCredit">${sfIcon('goods')}<span>${esc(t('newSale'))}</span></button><button class="qd-say" data-act="goSay" aria-label="${esc(t('vT'))}">${sfIcon('mic')}</button></div>`; }
 /* Greeting + live clock under the shop name; intro card that explains the app to a new user */
 function fmtTime(at){ try{ return new Date(at).toLocaleTimeString(numLoc()==='fr-FR'?'fr-FR':'en-GB',{hour:'2-digit',minute:'2-digit',timeZone:S.meta.tz||undefined}); }catch(e){ return new Date(at).toTimeString().slice(0,5); } }
 function greet(){ const h=+nowHM().slice(0,2); return t(h<12?'gMorning':h<17?'gAfternoon':'gEvening'); }
@@ -6115,16 +6116,7 @@ function matches(p, q){
   if(qd.length>=3 && p.phones.some(ph=>digits(ph.number).includes(qd))) return true;
   return p.debts.some(d=>!d.rev && d.desc && d.desc.toLowerCase().includes(q));
 }
-function dueText(p){
-  const td=today(); const ds=p.debts.filter(d=>!d.rev&&d.bal>0&&d.due).map(d=>d.due).sort();
-  if(!ds.length) return ''; return fmtDate(ds[0]);
-}
 /* The one person who most needs attention now: the most late person due a reminder today, otherwise the newest debt */
-function spotlight(){
-  if(L.due.length){ const p=[...L.due].sort((a,b)=>owingInfo(b).days-owingInfo(a).days || b.balance-a.balance)[0]; return {id:p.id, why:'due', urgent:p.late}; }
-  if(!L.owing.length) return null;
-  const p=[...L.owing].sort((a,b)=>b.lastAct-a.lastAct)[0]; return {id:p.id, why:'new', urgent:false};
-}
 function lastDebt(p){ return p.debts.filter(d=>!d.rev&&d.bal>0).sort((a,b)=>b.at-a.at)[0]; }
 function homeRows(){
   const td=today(), yd=addDays(td,-1);
@@ -6141,15 +6133,6 @@ function homeRows(){
       <span class="h4t"><b>${esc(personLabel(p))}</b><small>${esc(what)}</small></span>
       <span class="h4r"><b class="num">${esc(S.meta.hideBal?'••••':fmt(p.balance))}</b><small class="${p.late?'lt':''}">${esc(p.late?(lateD?t('daysLate',lateD):t('late')):when.replace(/ · .*/,''))}</small></span></button></li>`;
   }).join('');
-}
-function viewWaiting(){
-  if(!L.waiting.length) return '';
-  return `<section class="strip" aria-live="polite"><span class="tlnode bank">${svg('bank')}</span><h2>${esc(t('alertQ'))}</h2>
-  ${L.waiting.map(y=>{ const p=L.P[y.personId]; return `<div class="wrow">
-    <div class="who"><b>${esc(personLabel(p))} · ${esc(y.forDebt?payKindLbl(y)+' · ':'')}${esc(y.method==='Transfer'?t('transfer'):t('other'))}</b><span class="num">${esc(fmt(y.amount))}</span></div>
-    <div class="acts"><button class="btn in sm" data-act="arrived" data-id="${y.id}">${svg('check')}${esc(t('itArrived'))}</button>
-    <button class="btn grey sm" data-act="notcome" data-id="${y.id}">${svg('x')}${esc(t('itDidNot'))}</button></div></div>`; }).join('')}
-  </section>`;
 }
 
 /* ---------- Undo bar ---------- */
@@ -6975,6 +6958,11 @@ async function reverse(target, reason){
 let toastTimer=null;
 function toast(msg){ const el=$('#toast'); el.innerHTML=`<div role="status">${esc(msg)}</div>`; clearTimeout(toastTimer); toastTimer=setTimeout(()=>{el.innerHTML='';},3200); }
 function pushNav(){ try{ if(!history.state||!history.state.r) history.pushState({r:1},''); }catch(e){} }
+/* Home is always the bottom history entry with nothing stacked on it. Android's back gesture
+   shows a picture of the entry it would go back to; an entry left over from earlier showed an
+   old screen for a moment. So whenever Home is showing with the menu closed, the extra entry is
+   removed (quietly, without running Back). */
+function dropNav(){ try{ if(S.view.v==='home' && history.state && history.state.r && !S.ignorePop && !document.querySelector('.drawer.open')){ S.ignorePop=true; history.back(); setTimeout(()=>{ S.ignorePop=false; },600); } }catch(e){} }
 function go(view){ stopSpeak(); if(view.v==='owing' && S.meta.owingSeenDay!==today()) saveMeta({owingSeenDay:today()}); S.view=view; if(view.v==='home') S.enterList=true; if(view.v!=='home') pushNav(); render(); window.scrollTo(0,0); }
 
 const A = {
@@ -7560,7 +7548,8 @@ async function boot(){
   document.addEventListener('keydown', e=>{ if(e.key==='Escape' && document.querySelector('.drawer.open')){ toggleDrawer(false); return; }
     if(e.key==='Enter' && e.target.matches('input.field')){ const b=document.querySelector('.cta .btn.grow:not([disabled])'); if(b){ e.preventDefault(); b.click(); } }
   });
-  window.addEventListener('popstate', ()=>{ goBack(true); });
+  window.addEventListener('popstate', ()=>{ if(S.ignorePop){ S.ignorePop=false; return; } goBack(true); });
+  try{ if(history.state && history.state.r) history.replaceState(null,''); }catch(e){}
   initSwipeBack();
   document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible'){ derive(); if(!document.activeElement || document.activeElement===document.body) render(); } });
 
@@ -7574,7 +7563,7 @@ async function boot(){
 function custReveal(){ requestAnimationFrame(()=>{ const r=document.getElementById('cr-'+S.openCust); if(!r) return; const top=r.getBoundingClientRect().top; if(top<70 || top>window.innerHeight*0.55) window.scrollTo({top:window.scrollY+top-80, behavior:'smooth'}); }); }
 function goBack(fromHistory){
   buzz(8);
-  if(document.querySelector('.drawer.open')){ toggleDrawer(false); if(fromHistory) pushNav(); return; }
+  if(document.querySelector('.drawer.open')){ toggleDrawer(false); if(fromHistory && S.view.v!=='home') pushNav(); return; }
   if(S.locked || !S.meta.onboarded) return;
   if(S.modal){ S.modal=null; render(); if(fromHistory) pushNav(); return; }
   if(S.view.v==='flow' && S.F){ flowBack(); if(fromHistory && S.view.v!=='home') pushNav(); return; }
@@ -7590,7 +7579,8 @@ function toggleDrawer(force){
   hb&&hb.setAttribute('aria-expanded',open);
   hb&&hb.setAttribute('aria-label',open?t('closeMenu'):t('menu'));
   document.querySelector('.home2')?.classList.toggle('pushed',open);
-  if(open) pushNav();
+  if(open){ pushNav(); if((S.meta.edgeSeen||0)<3) saveMeta({edgeSeen:(S.meta.edgeSeen||0)+1}); } else setTimeout(dropNav,0);
+  document.querySelector('.h4edge')?.classList.toggle('hid',open);
 }
 /* Home from anywhere; a flow with entries asks before throwing them away */
 function goHome(){
@@ -9386,12 +9376,6 @@ function briefData(){
 }
 
 /* Home: one quiet card at the top of the timeline */
-function briefCard(){
-  if(!S.meta.onboarded) return '';
-  const b=briefData(); if(!b.n) return '';
-  const bits=[b.rem.length?t('bRemN',b.rem.length):'', b.broken.length?t('bBrokeN',b.broken.length):'', b.waiting.length?t('bWaitN',b.waiting.length):'', b.cash?t('bCash'):''].filter(Boolean).join(' · ');
-  return `<button class="bcard" data-act="goBrief"><span class="bic">${sfIcon('spark')}</span><span class="bct"><b>${esc(t('readyT'))}</b><small>${esc(bits)}</small></span>${b.amt?`<span class="bamt num">${esc(fmt(b.amt))}</span>`:''}${svg('chev','dchev')}</button>`;
-}
 
 /* ---------- "Ready for you" page ---------- */
 function viewBrief(){

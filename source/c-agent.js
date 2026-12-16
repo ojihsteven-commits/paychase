@@ -32,12 +32,6 @@ function briefData(){
 }
 
 /* Home: one quiet card at the top of the timeline */
-function briefCard(){
-  if(!S.meta.onboarded) return '';
-  const b=briefData(); if(!b.n) return '';
-  const bits=[b.rem.length?t('bRemN',b.rem.length):'', b.broken.length?t('bBrokeN',b.broken.length):'', b.waiting.length?t('bWaitN',b.waiting.length):'', b.cash?t('bCash'):''].filter(Boolean).join(' · ');
-  return `<button class="bcard" data-act="goBrief"><span class="bic">${sfIcon('spark')}</span><span class="bct"><b>${esc(t('readyT'))}</b><small>${esc(bits)}</small></span>${b.amt?`<span class="bamt num">${esc(fmt(b.amt))}</span>`:''}${svg('chev','dchev')}</button>`;
-}
 
 /* ---------- "Ready for you" page ---------- */
 function viewBrief(){

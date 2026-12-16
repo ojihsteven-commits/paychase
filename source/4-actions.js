@@ -4,6 +4,11 @@
 let toastTimer=null;
 function toast(msg){ const el=$('#toast'); el.innerHTML=`<div role="status">${esc(msg)}</div>`; clearTimeout(toastTimer); toastTimer=setTimeout(()=>{el.innerHTML='';},3200); }
 function pushNav(){ try{ if(!history.state||!history.state.r) history.pushState({r:1},''); }catch(e){} }
+/* Home is always the bottom history entry with nothing stacked on it. Android's back gesture
+   shows a picture of the entry it would go back to; an entry left over from earlier showed an
+   old screen for a moment. So whenever Home is showing with the menu closed, the extra entry is
+   removed (quietly, without running Back). */
+function dropNav(){ try{ if(S.view.v==='home' && history.state && history.state.r && !S.ignorePop && !document.querySelector('.drawer.open')){ S.ignorePop=true; history.back(); setTimeout(()=>{ S.ignorePop=false; },600); } }catch(e){} }
 function go(view){ stopSpeak(); if(view.v==='owing' && S.meta.owingSeenDay!==today()) saveMeta({owingSeenDay:today()}); S.view=view; if(view.v==='home') S.enterList=true; if(view.v!=='home') pushNav(); render(); window.scrollTo(0,0); }
 
 const A = {
@@ -589,7 +594,8 @@ async function boot(){
   document.addEventListener('keydown', e=>{ if(e.key==='Escape' && document.querySelector('.drawer.open')){ toggleDrawer(false); return; }
     if(e.key==='Enter' && e.target.matches('input.field')){ const b=document.querySelector('.cta .btn.grow:not([disabled])'); if(b){ e.preventDefault(); b.click(); } }
   });
-  window.addEventListener('popstate', ()=>{ goBack(true); });
+  window.addEventListener('popstate', ()=>{ if(S.ignorePop){ S.ignorePop=false; return; } goBack(true); });
+  try{ if(history.state && history.state.r) history.replaceState(null,''); }catch(e){}
   initSwipeBack();
   document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible'){ derive(); if(!document.activeElement || document.activeElement===document.body) render(); } });
 
@@ -603,7 +609,7 @@ async function boot(){
 function custReveal(){ requestAnimationFrame(()=>{ const r=document.getElementById('cr-'+S.openCust); if(!r) return; const top=r.getBoundingClientRect().top; if(top<70 || top>window.innerHeight*0.55) window.scrollTo({top:window.scrollY+top-80, behavior:'smooth'}); }); }
 function goBack(fromHistory){
   buzz(8);
-  if(document.querySelector('.drawer.open')){ toggleDrawer(false); if(fromHistory) pushNav(); return; }
+  if(document.querySelector('.drawer.open')){ toggleDrawer(false); if(fromHistory && S.view.v!=='home') pushNav(); return; }
   if(S.locked || !S.meta.onboarded) return;
   if(S.modal){ S.modal=null; render(); if(fromHistory) pushNav(); return; }
   if(S.view.v==='flow' && S.F){ flowBack(); if(fromHistory && S.view.v!=='home') pushNav(); return; }
@@ -619,7 +625,8 @@ function toggleDrawer(force){
   hb&&hb.setAttribute('aria-expanded',open);
   hb&&hb.setAttribute('aria-label',open?t('closeMenu'):t('menu'));
   document.querySelector('.home2')?.classList.toggle('pushed',open);
-  if(open) pushNav();
+  if(open){ pushNav(); if((S.meta.edgeSeen||0)<3) saveMeta({edgeSeen:(S.meta.edgeSeen||0)+1}); } else setTimeout(dropNav,0);
+  document.querySelector('.h4edge')?.classList.toggle('hid',open);
 }
 /* Home from anywhere; a flow with entries asks before throwing them away */
 function goHome(){
