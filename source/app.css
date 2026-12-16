@@ -1953,3 +1953,14 @@ button.cshare:active{background:var(--band3)}
 @media (prefers-reduced-motion:reduce){.h4edge.peek i{animation:none}}
 @media (min-width:1100px){.h4edge,.h4menu{display:none}}
 @media (min-width:768px){body.hasside .h4edge,body.hasside .h4menu{display:none}}
+/* v66: the edge handle sits at the vertical centre of the balance card and scrolls with it.
+   It breathes every few seconds so people notice it. The avatar badge is gone. */
+.h4cwrap{position:relative}
+.h4cwrap .h4edge{position:absolute;left:0;top:calc(50% + 5px);margin-top:-48px;z-index:3}
+.h4edge i{width:6px;height:56px;background:rgba(200,95,45,.55)}
+:root[data-theme="dark"] .h4edge i{background:rgba(255,160,110,.5)}
+.h4edge i{animation:h4breathe 5s ease-in-out 1.2s infinite}
+@keyframes h4breathe{0%,62%,100%{width:6px;background:rgba(200,95,45,.55);transform:none}
+  70%{width:11px;background:#E8622F;transform:translateX(0)}78%{width:7px}86%{width:11px;background:#E8622F}94%{width:6px}}
+.h4edge.hid i{animation:none}
+@media (prefers-reduced-motion:reduce){.h4edge i{animation:none}}

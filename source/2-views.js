@@ -38,7 +38,7 @@ function render(){
     default: h=`<div class="hgrid">${viewHome()}${homePanel()}</div>`;
   }
   app().innerHTML = h + (S.locked?'':viewUndo()) + (S.locked?'':viewTabBar()) + viewSide() + viewModal();
-  if(typeof dropNav==='function') setTimeout(dropNav,0);
+  if(typeof homeGuard==='function'){ const arrived=S.view.v==='home' && S.lastV!=='home'; setTimeout(()=>homeGuard(arrived),0); } S.lastV=S.view.v;
   app().classList.toggle('wide', WIDE.has(S.view.v)); app().classList.toggle('homewide', !S.locked && S.meta.onboarded && !WIDE.has(S.view.v) && !['flow','person','money','remind','compose','shop','inbox','owing','guide'].includes(S.view.v)); document.body.classList.toggle('hasside', !!(S.meta.onboarded && !S.locked));
   const af=app().querySelector('[data-autofocus]'); if(af){ try{ af.focus({preventScroll:true}); }catch(e){} }
   postRender();
@@ -289,11 +289,11 @@ function viewHome(){
   const eye=`<button class="h4eye" data-act="hideBal" aria-label="${esc(hide?t('hShow'):t('hHide'))}">${hide?I4.eye:I4.eyeOff}</button>`;
   return `<section class="home2 h4">
     <header class="hhero h4top">
-      <button class="h4av" data-act="drawer" aria-label="${esc(t('menu'))}" aria-expanded="false"><span class="h4avin">${S.meta.shopPhoto?`<img src="${S.meta.shopPhoto}" alt="">`:esc(shopInit)}</span><span class="h4menu" aria-hidden="true"><i></i><i></i><i></i></span></button>
+      <button class="h4av" data-act="drawer" aria-label="${esc(t('menu'))}" aria-expanded="false"><span class="h4avin">${S.meta.shopPhoto?`<img src="${S.meta.shopPhoto}" alt="">`:esc(shopInit)}</span></button>
       <div class="h4hi"><b>${esc(greet())}${nm?`, ${esc(nm)}`:''}</b><small><span id="hdate">${esc(dateLine())}</span> · <span id="hclock">${esc(nowHM())}</span></small></div>
       <button class="h4bell" data-act="tab" data-v="inbox" aria-label="${esc(t('notes'))}">${sfIcon('bell')}${nN?'<i></i>':''}</button>
     </header>
-    <div class="h4cards" data-noswipe id="h4cards">
+    <div class="h4cwrap"><div class="h4cards" data-noswipe id="h4cards">
       <div class="h4card c1">
         <span class="h4pill">${sfIcon('cashIn')}${esc(t('moneyToRecover'))}</span>
         <button class="h4amt" data-act="go" data-v="owing"><b class="num">${money(S.shownTotal==null?0:S.shownTotal,'totn')}</b></button>${eye}
@@ -306,13 +306,12 @@ function viewHome(){
         <p class="h4sub">${esc(t('hSalesOut',hide?'••••':fmt(tdy.sales),hide?'••••':fmt(tdy.out)))}</p>
         <span class="h4more">${esc(t('myMoney'))} ›</span>
       </button>`:''}
-    </div>
+    </div><button class="h4edge" data-act="drawer" aria-label="${esc(t('menu'))}"><i></i></button></div>
     ${allowed('money')?`<div class="h4dotsnav" aria-hidden="true"><i class="on"></i><i></i></div>`:''}
     ${homeBanner()}
     ${owing.length?`<section class="h4list">
       <div class="h4lh"><h2>${esc(t('hWhoOwes'))}</h2><button data-act="go" data-v="owing">${esc(t('seeAll'))} ›</button></div>
       <ul id="plist">${homeRows()}</ul></section>`:introCard()}
-    <button class="h4edge ${(S.meta.edgeSeen||0)<3?'peek':''}" data-act="drawer" aria-label="${esc(t('menu'))}"><i></i></button>
   </section>
   ${viewDrawer()}`;
 }
