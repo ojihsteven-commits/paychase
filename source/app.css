@@ -1701,3 +1701,28 @@ button.cshare:active{background:var(--band3)}
 :root[data-theme="dark"] .vhint.err{color:#FF6961}
 .vcloud{padding:3px 10px;border-radius:999px;background:rgba(52,199,89,.14);color:#248A3D;font:600 12px var(--f-ui)}
 .vclean{margin:0 32px 8px;font:italic 400 14px/1.4 var(--f-ui);color:var(--lbl2)}
+
+/* ---------- Home quick actions (Apple Wallet style) + floating dock ---------- */
+.hhero .hbal::after{display:none}
+.hqa{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin:18px -4px 0;font-family:var(--f-ui)}
+.qa{display:flex;flex-direction:column;align-items:center;gap:7px;padding:2px 0;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.qa .qic{position:relative;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 6px 16px rgba(16,24,40,.18);transition:transform .15s var(--ease)}
+.qa .qic .sf{width:26px;height:26px}
+.qa:active .qic{transform:scale(.92)}
+.qa .ql{font-size:13px;font-weight:600;letter-spacing:-.005em;text-align:center;line-height:1.2;color:var(--ink)}
+.qa.qsale .qic{background:linear-gradient(150deg,#FFB340,#F08A00)}
+.qa.qsay .qic{background:linear-gradient(150deg,#FF5E57,#E0261D)}
+.qa.qpay .qic{background:linear-gradient(150deg,#4CD964,#28A745)}
+.qa.qrem .qic{background:linear-gradient(150deg,#4DA3FF,#007AFF)}
+.qa .qic i{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#FF3B30;color:#fff;font:700 11.5px var(--f-ui);font-style:normal;display:grid;place-items:center;box-shadow:0 0 0 2px var(--bg)}
+.qdock{position:fixed;left:50%;bottom:calc(var(--tabh) + env(safe-area-inset-bottom) + 12px);transform:translate(-50%,24px);z-index:34;display:flex;align-items:center;gap:10px;opacity:0;pointer-events:none;transition:opacity .22s ease,transform .28s var(--ease);font-family:var(--f-ui)}
+.qdock.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.qd-sale{display:flex;align-items:center;gap:8px;height:52px;padding:0 22px 0 18px;border-radius:999px;background:linear-gradient(150deg,#FFB340,#F08A00);color:#fff;font-size:16.5px;font-weight:700;box-shadow:0 10px 24px rgba(240,138,0,.35)}
+.qd-sale .sf{width:22px;height:22px}
+.qd-say{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(150deg,#FF5E57,#E0261D);box-shadow:0 10px 24px rgba(224,38,29,.35)}
+.qd-say .sf{width:24px;height:24px}
+.qd-sale:active,.qd-say:active{transform:scale(.95)}
+@media (min-width:768px){ body.hasside .qdock{left:calc(50% + 40px)} }
+.hqa{display:flex;justify-content:center;gap:0}
+.hqa .qa{flex:0 0 25%}
+.qd-sale span{white-space:nowrap}

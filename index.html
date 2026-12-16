@@ -1715,6 +1715,31 @@ button.cshare:active{background:var(--band3)}
 :root[data-theme="dark"] .vhint.err{color:#FF6961}
 .vcloud{padding:3px 10px;border-radius:999px;background:rgba(52,199,89,.14);color:#248A3D;font:600 12px var(--f-ui)}
 .vclean{margin:0 32px 8px;font:italic 400 14px/1.4 var(--f-ui);color:var(--lbl2)}
+
+/* ---------- Home quick actions (Apple Wallet style) + floating dock ---------- */
+.hhero .hbal::after{display:none}
+.hqa{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin:18px -4px 0;font-family:var(--f-ui)}
+.qa{display:flex;flex-direction:column;align-items:center;gap:7px;padding:2px 0;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.qa .qic{position:relative;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 6px 16px rgba(16,24,40,.18);transition:transform .15s var(--ease)}
+.qa .qic .sf{width:26px;height:26px}
+.qa:active .qic{transform:scale(.92)}
+.qa .ql{font-size:13px;font-weight:600;letter-spacing:-.005em;text-align:center;line-height:1.2;color:var(--ink)}
+.qa.qsale .qic{background:linear-gradient(150deg,#FFB340,#F08A00)}
+.qa.qsay .qic{background:linear-gradient(150deg,#FF5E57,#E0261D)}
+.qa.qpay .qic{background:linear-gradient(150deg,#4CD964,#28A745)}
+.qa.qrem .qic{background:linear-gradient(150deg,#4DA3FF,#007AFF)}
+.qa .qic i{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#FF3B30;color:#fff;font:700 11.5px var(--f-ui);font-style:normal;display:grid;place-items:center;box-shadow:0 0 0 2px var(--bg)}
+.qdock{position:fixed;left:50%;bottom:calc(var(--tabh) + env(safe-area-inset-bottom) + 12px);transform:translate(-50%,24px);z-index:34;display:flex;align-items:center;gap:10px;opacity:0;pointer-events:none;transition:opacity .22s ease,transform .28s var(--ease);font-family:var(--f-ui)}
+.qdock.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.qd-sale{display:flex;align-items:center;gap:8px;height:52px;padding:0 22px 0 18px;border-radius:999px;background:linear-gradient(150deg,#FFB340,#F08A00);color:#fff;font-size:16.5px;font-weight:700;box-shadow:0 10px 24px rgba(240,138,0,.35)}
+.qd-sale .sf{width:22px;height:22px}
+.qd-say{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(150deg,#FF5E57,#E0261D);box-shadow:0 10px 24px rgba(224,38,29,.35)}
+.qd-say .sf{width:24px;height:24px}
+.qd-sale:active,.qd-say:active{transform:scale(.95)}
+@media (min-width:768px){ body.hasside .qdock{left:calc(50% + 40px)} }
+.hqa{display:flex;justify-content:center;gap:0}
+.hqa .qa{flex:0 0 25%}
+.qd-sale span{white-space:nowrap}
 </style>
 </head><body><div id="app"></div><div id="toast" aria-live="polite"></div><div id="print"></div>
 <script>//---------------------------------------------------------------------
@@ -5458,7 +5483,7 @@ function render(){
     case 'account': h=viewAccount(); break; case 'team': h=viewTeam(); break; case 'staff': h=viewStaff(); break; case 'studio': h=viewStudio(); break;
     default: h=`<div class="hgrid">${viewHome()}${homePanel()}</div>`;
   }
-  app().innerHTML = h + (S.locked?'':viewUndo()) + (S.locked?'':viewTabBar()) + viewSide() + viewModal();
+  app().innerHTML = h + (S.locked?'':viewUndo()) + (S.locked?'':quickDock()) + (S.locked?'':viewTabBar()) + viewSide() + viewModal();
   app().classList.toggle('wide', WIDE.has(S.view.v)); app().classList.toggle('homewide', !S.locked && S.meta.onboarded && !WIDE.has(S.view.v) && !['flow','person','money','remind','compose','shop','inbox','owing','guide'].includes(S.view.v)); document.body.classList.toggle('hasside', !!(S.meta.onboarded && !S.locked));
   const af=app().querySelector('[data-autofocus]'); if(af){ try{ af.focus({preventScroll:true}); }catch(e){} }
   postRender();
@@ -5492,6 +5517,10 @@ function postRender(){
     }
     S.shownTotal=to;
   }
+  /* Show the floating New sale / Say it dock only when the Home buttons are off screen */
+  if(window.qaObs){ qaObs.disconnect(); window.qaObs=null; }
+  const qa=$('#hqa'), qd=$('#qdock');
+  if(qa && qd && 'IntersectionObserver' in window){ window.qaObs=new IntersectionObserver(([e])=>{ qd.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top<0); qd.setAttribute('aria-hidden', e.isIntersecting?'true':'false'); },{threshold:0}); qaObs.observe(qa); }
   tourAuto(); legalAuto();
 }
 function backdrop(img){ if(S.meta.plainBg && S.meta.onboarded) return `<div class="backdrop plain" aria-hidden="true"></div>`; return `<div class="backdrop" aria-hidden="true">${img?`<img src="${img}" alt="">`:''}</div>`; }
@@ -5727,6 +5756,7 @@ function viewHome(){
           <b>${S.meta.currency==='CFA'?'':`<i class="hcur">${esc(S.meta.currency||'₦')}</i>`}<span id="totn">${esc(fmtParts(S.shownTotal==null?0:S.shownTotal).n)}</span>${S.meta.currency==='CFA'?' <i>CFA</i>':''}</b>
           <span class="hb-sub">${esc(t('owingSum',owing.length,late))} · <u>${esc(t('seeAll'))} ›</u></span></span>
       </button>
+      ${homeActions()}
     </header>
     ${briefCard()}
     <div class="tline ${owing.length?'':'noline'}">
@@ -5740,6 +5770,18 @@ function viewHome(){
   </section>
   ${viewDrawer()}`;
 }
+/* Quick actions on Home (Apple Wallet style): the everyday jobs without opening the menu.
+   A compact copy floats above the tab bar once they scroll out of view. */
+function qaList(){ return [
+  allowed('sale')?{act:'startCredit', cls:'qsale', icon:'goods', label:t('newSale')}:null,
+  allowed('sale')?{act:'goSay', cls:'qsay', icon:'mic', label:t('vT')}:null,
+  allowed('pay')&&L.owing.length?{act:'startPay', cls:'qpay', icon:'cashIn', label:t('payment')}:null,
+  L.due.length?{act:'goBrief', cls:'qrem', icon:'remind', label:t('remind'), badge:L.due.length}:null,
+].filter(Boolean); }
+function homeActions(){ const q=qaList(); if(!q.length) return '';
+  return `<div class="hqa" id="hqa">${q.map(b=>`<button class="qa ${b.cls}" data-act="${b.act}"><span class="qic">${sfIcon(b.icon)}${b.badge?`<i>${b.badge>9?'9+':b.badge}</i>`:''}</span><span class="ql">${esc(b.label)}</span></button>`).join('')}</div>`; }
+function quickDock(){ if(!allowed('sale') || !S.meta.onboarded || S.locked || S.view.v!=='home') return '';
+  return `<div class="qdock" id="qdock" aria-hidden="true"><button class="qd-sale" data-act="startCredit">${sfIcon('goods')}<span>${esc(t('newSale'))}</span></button><button class="qd-say" data-act="goSay" aria-label="${esc(t('vT'))}">${sfIcon('mic')}</button></div>`; }
 /* Greeting + live clock under the shop name; intro card that explains the app to a new user */
 function fmtTime(at){ try{ return new Date(at).toLocaleTimeString(numLoc()==='fr-FR'?'fr-FR':'en-GB',{hour:'2-digit',minute:'2-digit',timeZone:S.meta.tz||undefined}); }catch(e){ return new Date(at).toTimeString().slice(0,5); } }
 function greet(){ const h=+nowHM().slice(0,2); return t(h<12?'gMorning':h<17?'gAfternoon':'gEvening'); }
@@ -8387,6 +8429,7 @@ if(location.hash==='#studio') setTimeout(()=>A.goStudio(), 3000);
 function tourSteps(){
   const st=[
     {sel:'.hbal', k:'tr1'},
+    {sel:'#hqa', k:'trQA'},
     {sel:'.hamb', k:'tr2', alt:'.side'},
     {sel:'.tabbar [data-v="owing"]', k:'tr3', alt:'.side [data-v="owing"]'},
     {sel:'.tabbar [data-v="inbox"]', k:'tr4', alt:'.side [data-v="inbox"]'},
@@ -8538,6 +8581,9 @@ const TOUR_T = {
 };
 for(const k in TOUR_T) if(T[k]) Object.assign(T[k], TOUR_T[k]);
 /* Quick guide v2 strings */
+Object.assign(T.en,{trQAt:'Start here', trQAb:'New sale, Say it and Payment are always on Home. Tap Say it and just tell Paychase what happened.', tr2b:'Everything else is in the menu: Customers, Broadcast, Money out, Ready for you and more.'});
+if(T.pcm) Object.assign(T.pcm,{trQAt:'Start from here', trQAb:'New sale, Talk am and Payment dey for Home every time. Touch Talk am and tell Paychase wetin happen.'});
+if(T.fr) Object.assign(T.fr,{trQAt:'Commencez ici', trQAb:'Nouvelle vente, Dites-le et Paiement sont toujours sur l’accueil.'});
 Object.assign(T.en,{g1b:'Open the menu and tap New sale. Choose the customer, what they bought and the full price.', g3b:'On pay day, Notifications and a pop-up show you who to remind.', g5b:'When money comes, open the menu and tap Payment. For a transfer, check the alert entered first.', periodL:'Period'});
 if(T.pcm) T.pcm.periodL='Time'; if(T.fr) T.fr.periodL='Période'; if(T.ha) T.ha.periodL='Lokaci'; if(T.yo) T.yo.periodL='Àkókò'; if(T.ig) T.ig.periodL='Oge';
 if(T.en) Object.assign(T.en, {"gHero": "Paychase in two minutes", "gHeroB": "Learn these steps once. After that, Paychase remembers who owes you and when.", "gSecBasics": "The everyday steps", "gSecFind": "Find your way", "gSecMore": "Get paid faster", "gSecSafe": "Keep your records safe", "gShow": "Show me", "gFoot": "You can replay the quick tour any time from Settings → Help.", "f1t": "To recover", "f1b": "Everyone who owes you. Search a name, then tap it to see each item bought and the payments made for it.", "f4t": "Share invoices and receipts", "f4b": "Open a customer, then tap Share invoice under an item, or the share button beside a payment.", "f2t": "Notifications", "f2b": "Pay days, transfer alerts to check, and anything that needs you today.", "f3t": "My business", "f3b": "Money in, money out and the money at hand, for today, this week or this month.", "m1t": "Paystack payment link", "m1b": "When you record a payment, choose Paystack to send a link or QR code. It is marked paid by itself when the money arrives.", "m2t": "Money out", "m2b": "Record what you spend, so the money at hand is always right.", "m3t": "Every sale", "m3b": "See all sales, what was paid on each one and what is still owed.", "s1t": "Back up your records", "s1b": "Settings → Backup. Save a copy often, or sign in so your records stay safe on every device.", "s2t": "Lock with a PIN", "s2b": "Settings → PIN lock keeps your records private if someone else picks up your phone.", "s3t": "Nothing happens without you", "s3b": "Paychase never messages a customer by itself and never says money arrived unless you confirm it."});

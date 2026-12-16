@@ -36,7 +36,7 @@ function render(){
     case 'account': h=viewAccount(); break; case 'team': h=viewTeam(); break; case 'staff': h=viewStaff(); break; case 'studio': h=viewStudio(); break;
     default: h=`<div class="hgrid">${viewHome()}${homePanel()}</div>`;
   }
-  app().innerHTML = h + (S.locked?'':viewUndo()) + (S.locked?'':viewTabBar()) + viewSide() + viewModal();
+  app().innerHTML = h + (S.locked?'':viewUndo()) + (S.locked?'':quickDock()) + (S.locked?'':viewTabBar()) + viewSide() + viewModal();
   app().classList.toggle('wide', WIDE.has(S.view.v)); app().classList.toggle('homewide', !S.locked && S.meta.onboarded && !WIDE.has(S.view.v) && !['flow','person','money','remind','compose','shop','inbox','owing','guide'].includes(S.view.v)); document.body.classList.toggle('hasside', !!(S.meta.onboarded && !S.locked));
   const af=app().querySelector('[data-autofocus]'); if(af){ try{ af.focus({preventScroll:true}); }catch(e){} }
   postRender();
@@ -70,6 +70,10 @@ function postRender(){
     }
     S.shownTotal=to;
   }
+  /* Show the floating New sale / Say it dock only when the Home buttons are off screen */
+  if(window.qaObs){ qaObs.disconnect(); window.qaObs=null; }
+  const qa=$('#hqa'), qd=$('#qdock');
+  if(qa && qd && 'IntersectionObserver' in window){ window.qaObs=new IntersectionObserver(([e])=>{ qd.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top<0); qd.setAttribute('aria-hidden', e.isIntersecting?'true':'false'); },{threshold:0}); qaObs.observe(qa); }
   tourAuto(); legalAuto();
 }
 function backdrop(img){ if(S.meta.plainBg && S.meta.onboarded) return `<div class="backdrop plain" aria-hidden="true"></div>`; return `<div class="backdrop" aria-hidden="true">${img?`<img src="${img}" alt="">`:''}</div>`; }
@@ -305,6 +309,7 @@ function viewHome(){
           <b>${S.meta.currency==='CFA'?'':`<i class="hcur">${esc(S.meta.currency||'₦')}</i>`}<span id="totn">${esc(fmtParts(S.shownTotal==null?0:S.shownTotal).n)}</span>${S.meta.currency==='CFA'?' <i>CFA</i>':''}</b>
           <span class="hb-sub">${esc(t('owingSum',owing.length,late))} · <u>${esc(t('seeAll'))} ›</u></span></span>
       </button>
+      ${homeActions()}
     </header>
     ${briefCard()}
     <div class="tline ${owing.length?'':'noline'}">
@@ -318,6 +323,18 @@ function viewHome(){
   </section>
   ${viewDrawer()}`;
 }
+/* Quick actions on Home (Apple Wallet style): the everyday jobs without opening the menu.
+   A compact copy floats above the tab bar once they scroll out of view. */
+function qaList(){ return [
+  allowed('sale')?{act:'startCredit', cls:'qsale', icon:'goods', label:t('newSale')}:null,
+  allowed('sale')?{act:'goSay', cls:'qsay', icon:'mic', label:t('vT')}:null,
+  allowed('pay')&&L.owing.length?{act:'startPay', cls:'qpay', icon:'cashIn', label:t('payment')}:null,
+  L.due.length?{act:'goBrief', cls:'qrem', icon:'remind', label:t('remind'), badge:L.due.length}:null,
+].filter(Boolean); }
+function homeActions(){ const q=qaList(); if(!q.length) return '';
+  return `<div class="hqa" id="hqa">${q.map(b=>`<button class="qa ${b.cls}" data-act="${b.act}"><span class="qic">${sfIcon(b.icon)}${b.badge?`<i>${b.badge>9?'9+':b.badge}</i>`:''}</span><span class="ql">${esc(b.label)}</span></button>`).join('')}</div>`; }
+function quickDock(){ if(!allowed('sale') || !S.meta.onboarded || S.locked || S.view.v!=='home') return '';
+  return `<div class="qdock" id="qdock" aria-hidden="true"><button class="qd-sale" data-act="startCredit">${sfIcon('goods')}<span>${esc(t('newSale'))}</span></button><button class="qd-say" data-act="goSay" aria-label="${esc(t('vT'))}">${sfIcon('mic')}</button></div>`; }
 /* Greeting + live clock under the shop name; intro card that explains the app to a new user */
 function fmtTime(at){ try{ return new Date(at).toLocaleTimeString(numLoc()==='fr-FR'?'fr-FR':'en-GB',{hour:'2-digit',minute:'2-digit',timeZone:S.meta.tz||undefined}); }catch(e){ return new Date(at).toTimeString().slice(0,5); } }
 function greet(){ const h=+nowHM().slice(0,2); return t(h<12?'gMorning':h<17?'gAfternoon':'gEvening'); }

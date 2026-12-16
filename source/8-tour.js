@@ -4,6 +4,7 @@
 function tourSteps(){
   const st=[
     {sel:'.hbal', k:'tr1'},
+    {sel:'#hqa', k:'trQA'},
     {sel:'.hamb', k:'tr2', alt:'.side'},
     {sel:'.tabbar [data-v="owing"]', k:'tr3', alt:'.side [data-v="owing"]'},
     {sel:'.tabbar [data-v="inbox"]', k:'tr4', alt:'.side [data-v="inbox"]'},
@@ -155,6 +156,9 @@ const TOUR_T = {
 };
 for(const k in TOUR_T) if(T[k]) Object.assign(T[k], TOUR_T[k]);
 /* Quick guide v2 strings */
+Object.assign(T.en,{trQAt:'Start here', trQAb:'New sale, Say it and Payment are always on Home. Tap Say it and just tell Paychase what happened.', tr2b:'Everything else is in the menu: Customers, Broadcast, Money out, Ready for you and more.'});
+if(T.pcm) Object.assign(T.pcm,{trQAt:'Start from here', trQAb:'New sale, Talk am and Payment dey for Home every time. Touch Talk am and tell Paychase wetin happen.'});
+if(T.fr) Object.assign(T.fr,{trQAt:'Commencez ici', trQAb:'Nouvelle vente, Dites-le et Paiement sont toujours sur l’accueil.'});
 Object.assign(T.en,{g1b:'Open the menu and tap New sale. Choose the customer, what they bought and the full price.', g3b:'On pay day, Notifications and a pop-up show you who to remind.', g5b:'When money comes, open the menu and tap Payment. For a transfer, check the alert entered first.', periodL:'Period'});
 if(T.pcm) T.pcm.periodL='Time'; if(T.fr) T.fr.periodL='Période'; if(T.ha) T.ha.periodL='Lokaci'; if(T.yo) T.yo.periodL='Àkókò'; if(T.ig) T.ig.periodL='Oge';
 if(T.en) Object.assign(T.en, {"gHero": "Paychase in two minutes", "gHeroB": "Learn these steps once. After that, Paychase remembers who owes you and when.", "gSecBasics": "The everyday steps", "gSecFind": "Find your way", "gSecMore": "Get paid faster", "gSecSafe": "Keep your records safe", "gShow": "Show me", "gFoot": "You can replay the quick tour any time from Settings → Help.", "f1t": "To recover", "f1b": "Everyone who owes you. Search a name, then tap it to see each item bought and the payments made for it.", "f4t": "Share invoices and receipts", "f4b": "Open a customer, then tap Share invoice under an item, or the share button beside a payment.", "f2t": "Notifications", "f2b": "Pay days, transfer alerts to check, and anything that needs you today.", "f3t": "My business", "f3b": "Money in, money out and the money at hand, for today, this week or this month.", "m1t": "Paystack payment link", "m1b": "When you record a payment, choose Paystack to send a link or QR code. It is marked paid by itself when the money arrives.", "m2t": "Money out", "m2b": "Record what you spend, so the money at hand is always right.", "m3t": "Every sale", "m3b": "See all sales, what was paid on each one and what is still owed.", "s1t": "Back up your records", "s1b": "Settings → Backup. Save a copy often, or sign in so your records stay safe on every device.", "s2t": "Lock with a PIN", "s2b": "Settings → PIN lock keeps your records private if someone else picks up your phone.", "s3t": "Nothing happens without you", "s3b": "Paychase never messages a customer by itself and never says money arrived unless you confirm it."});
