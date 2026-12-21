@@ -8,14 +8,8 @@ function avatar(p, lg){
   let h=0; for(const c of String(p.id)) h=(h+c.charCodeAt(0))%5;
   return `<span class="av t${h} ${lg?'lg':''}">${ph?`<img src="${ph}" alt="">`:esc(init)}</span>`;
 }
-function sayId(text,key){ return key ? 'k:'+key : 't:'+String(text).replace(/<[^>]+>/g,'').slice(0,48); }
-function sayBtn(text, key, cls='say', sid){
-  const clean=String(text).replace(/<[^>]+>/g,''); const id=sid||sayId(clean,key); const on=S.speaking===id;
-  return `<button class="${cls} ${on?'on':''}" data-act="say" data-sid="${esc(id)}" data-k="${esc(key||'')}" data-text="${esc(clean)}" aria-pressed="${on}" aria-label="${esc(on?t('stop'):t('hear'))}">${svg('speaker')}</button>`;
-}
 
 function render(){
-  try{ if(S.view && S.view.v!=='say' && (REC||MREC||(S.V&&(S.V.wantListen||S.V.listening)))) micRelease(); }catch(e){}
   let h='';
   if(S.locked) h=viewLock();
   else if(!S.meta.onboarded) h=viewOnb();
@@ -31,10 +25,10 @@ function render(){
     case 'guide': h=viewGuide(); break;
     case 'plans': h=viewPlans(); break; case 'hub': h=viewHub(); break; case 'catalogue': h=viewCatalogue(); break; case 'item': h=viewItem(); break;
     case 'quotes': h=viewQuotes(); break; case 'quoteNew': h=viewQuoteNew(); break; case 'quote': h=viewQuote(); break; case 'sales': h=viewSales(); break; case 'stock': h=viewStock(); break;
-    case 'say': h=viewSay(); break; case 'reply': h=viewReply(); break;
+    case 'reply': h=viewReply(); break;
     case 'brief': h=viewBrief(); break; case 'alertr': h=viewAlert(); break;
     case 'legal': h=viewLegal(); break; case 'customers': h=viewCustomers(); break; case 'cust': h=L.P[S.view.id]?viewCust():viewCustomers(); break; case 'bcast': h=viewBcast(); break;
-    case 'account': h=viewAccount(); break; case 'team': h=viewTeam(); break; case 'staff': h=viewStaff(); break; case 'studio': h=viewStudio(); break;
+    case 'account': h=viewAccount(); break; case 'team': h=viewTeam(); break; case 'staff': h=viewStaff(); break;
     default: h=`<div class="hgrid">${viewHome()}${homePanel()}</div>`;
   }
   app().innerHTML = h + (S.locked?'':viewUndo()) + (S.locked?'':viewTabBar()) + viewSide() + viewModal();
@@ -223,7 +217,7 @@ function viewOwing(){
   const label={all:'fAll',late:'fLate',soon:'fSoon',later:'fLater',nodate:'fNoDate',paid:'fPaidUp'};
   const fp=fmtParts(tot.amt);
   return `<section class="page owing2">
-    ${navBar({title:t('toRecover'), large:true, hide:true})}${largeTitle(t('toRecover'), sayBtn(`${t('moneyToRecover')}: ${sayAmount(tot.amt)}. ${t('owingSum',tot.n,lateN.n)}.`,'owing'))}
+    ${navBar({title:t('toRecover'), large:true, hide:true})}${largeTitle(t('toRecover'))}
     <div class="osum2">
       <small>${esc(t('totalOwed'))}</small>
       <div class="onum2 num">${esc(fp.cur)}${esc(fp.n)}</div>
@@ -265,7 +259,7 @@ function viewInbox(){
       <div class="acts2" style="grid-template-columns:1fr"><button class="btn owe sm" data-act="exportBackup">${svg('download')}${esc(t('saveBackup'))}</button></div></div></div>`;
   };
   return `<section class="page">
-    ${navBar({title:t('notes'), large:true, hide:true})}${largeTitle(t('notes'), sayBtn(items.length?`${t('needsAction')}: ${items.length}.`:t('upToDate'),'notes'))}
+    ${navBar({title:t('notes'), large:true, hide:true})}${largeTitle(t('notes'))}
     ${items.length?`<div class="sect"><span>${esc(t('needsAction'))} · ${items.length}</span></div>${items.map(card).join('')}`
       :`<div class="empty"><div class="eic" style="background:var(--in)">${svg('check')}</div><h2>${esc(t('upToDate'))}</h2><p>${esc(t('upToDateSub'))}</p></div>`}
     ${done.length?`<div class="sect"><span>${esc(t('doneToday'))}</span></div>${done.map(d=>`<div class="note done"><span class="nic ${d.cls}">${svg(d.icon)}</span><div class="nb"><div class="nt"><b>${esc(d.txt)}</b></div></div>${svg('check','dchk')}</div>`).join('')}`:''}
@@ -349,7 +343,6 @@ for(const k in HOME_T) if(T[k]) Object.assign(T[k], HOME_T[k]);
 function qaList(){ return [
   allowed('sale')?{act:'startCredit', cls:'qsale', icon:'<path d="M12 5v14M5 12h14"/>', label:t('newSale')}:null,
   allowed('pay')&&L.owing.length?{act:'startPay', cls:'qpay', icon:'<path d="M12 19V5M6 13l6 6 6-6"/>', label:t('payment')}:null,
-  allowed('sale')?{act:'goSay', cls:'qsay', icon:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>', label:t('vT')}:null,
 ].filter(Boolean); }
 function homeActions(){ const q=qaList(); if(!q.length) return '';
   return `<div class="h4acts n${q.length}" id="hqa">${q.map(b=>`<button class="h4btn ${b.cls}" data-act="${b.act}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b.icon}</svg><span>${esc(b.label)}</span></button>`).join('')}</div>`; }
@@ -360,7 +353,7 @@ function dateLine(){ const td=today(); try{ return new Date(td+'T12:00:00Z').toL
 setInterval(()=>{ const c=document.getElementById('hclock'); if(c) c.textContent=nowHM(); const d=document.getElementById('hdate'); if(d) d.textContent=dateLine(); }, 20000);
 function introCard(){
   const steps=[['goods','sale','i1t','i1b'],['cashIn','pay','i2t','i2b'],['remind','rem','i3t','i3b']];
-  return `<div class="h3headrow"><h2 class="h3head">${esc(t('introT'))}</h2>${sayBtn(`${t('introT')}. ${t('introB')} ${steps.map(s=>t(s[2])+'. '+t(s[3])).join(' ')}`,'intro')}</div>
+  return `<div class="h3headrow"><h2 class="h3head">${esc(t('introT'))}</h2></div>
   <div class="h3grp h3intro">${steps.map(([ic,c,a,b])=>`<div class="h3row"><span class="h3ic ${c}">${sfIcon(ic)}</span><span class="h3t wrap"><b>${esc(t(a))}</b><small>${esc(t(b))}</small></span></div>`).join('')}
     <button class="h3row h3go" data-act="tourStart"><span class="h3t"><b>${esc(t('tourRow'))}</b></span>${svg('chev','dchev')}</button>
     ${S.recs.size===0?`<button class="h3row h3go" data-act="demo"><span class="h3t"><b>${esc(t('demo'))}</b></span>${svg('chev','dchev')}</button>`:''}</div>`;
@@ -399,7 +392,7 @@ function viewGuide(){
   const row=r=>`<div class="gtip">
       <span class="gtic" style="background:${r.c}">${r.n?`<b>${r.n}</b>`:svg(r.ic)}</span>
       <div class="gtb"><b>${esc(t(r.t))}</b><p>${esc(t(r.b))}</p>${r.act?`<button class="gshow" data-act="${r.act}" ${r.data||''}>${esc(t('gShow'))}${svg('chev')}</button>`:''}</div>
-      ${sayBtn(`${t(r.t)}. ${t(r.b)}`,'',`gsay`, 'gd_'+r.t)}</div>`;
+      </div>`;
   return `<section class="page nodock guide2">
     ${navBar({back:'goBack', backLabel:t('home'), title:t('guide'), hide:true})}${largeTitle(t('guide'))}
     <div class="ghero">${logoSvg(52)}<b>${esc(t('gHero'))}</b><p>${esc(t('gHeroB'))}</p>
@@ -418,7 +411,6 @@ function viewDrawer(){
     [ ...(allowed('sales')?[{cls:'c-sales',act:'go',data:'data-v="sales"',icon:'chart',label:t('salesT'),tip:t('salesSub')}]:[]),
       ...(allowed('out')?[{cls:'c-out',act:'startOut',icon:'wallOut',label:t('moneyOut'),tip:t('tipOut')}]:[]),
       {cls:'c-rem',act:'openRemind',icon:'remind',label:t('remind'),tip:t('tipRemind'),badge:L.due.length||''},
-      ...(allowed('sale')?[{cls:'c-say',act:'goSay',icon:'mic',label:t('vT'),tip:t('vSub')}]:[]),
       {cls:'c-brief',act:'goBrief',icon:'spark',label:t('readyT'),tip:t('readySub'),badge:(typeof briefData==='function'&&S.meta.onboarded&&L)?(briefData().n||''):''},
       {cls:'c-cust',act:'go',data:'data-v="customers"',icon:'contacts',label:t('customersT'),tip:t('customersSub')},
       ...(allowed('bcast')?[{cls:'c-bcast',act:'goBcast',icon:'bcast',label:t('bcastT'),tip:t('bcastSub')}]:[]) ],
@@ -465,7 +457,7 @@ function homeRows(){
 /* ---------- Apple-style navigation ----------
    Tab bar at the bottom (Home always one tap away), navigation bar at the top with "‹ Back" on the left,
    large titles on tab pages, edge swipe to go back. */
-const TAB_OF = {say:'home', reply:'home', brief:'home', alertr:'home', legal:'shop', customers:'home', cust:'home', bcast:'home', guide:'home', home:'home', person:'home', remind:'home', owing:'owing', inbox:'inbox', money:'money', shop:'shop', hub:'home', catalogue:'home', item:'home', quotes:'home', quoteNew:'home', quote:'home', sales:'home', stock:'home', plans:'shop', account:'shop', team:'home', staff:'home', studio:'shop'};
+const TAB_OF = {reply:'home', brief:'home', alertr:'home', legal:'shop', customers:'home', cust:'home', bcast:'home', guide:'home', home:'home', person:'home', remind:'home', owing:'owing', inbox:'inbox', money:'money', shop:'shop', hub:'home', catalogue:'home', item:'home', quotes:'home', quoteNew:'home', quote:'home', sales:'home', stock:'home', plans:'shop', account:'shop', team:'home', staff:'home', studio:'shop'};
 function viewTabBar(){
   if(!S.meta.onboarded || !(S.view.v in TAB_OF)) return '';
   const cur=TAB_OF[S.view.v]; const n=notes().items.length;
@@ -504,7 +496,7 @@ function viewPerson(){
   ];
   return `<div class="shell">${rail(top,blocks)}
   <main class="main">
-    ${navBar({back:'goBack', backLabel:t('home'), title:personLabel(p), hide:true, right:sayBtn(`${personLabel(p)}. ${t('stillOwing')} ${sayAmount(p.balance)}.`,'','say nb-say','person')})}
+    ${navBar({back:'goBack', backLabel:t('home'), title:personLabel(p), hide:true})}
     <header class="hdr nohdrtop">${backdrop(p.photoId&&S.media.get(p.photoId))}
 
       <h1>${esc(p.name||p.biz||p.phone||'—')}</h1>
@@ -574,7 +566,7 @@ function viewMoney(){
   const pct = given ? Math.min(100, Math.round(recv/given*100)) : 0;
   const chip=(k,l)=>`<button class="chip ${per===k?'on':''}" data-act="period" data-p="${k}">${esc(t(l))}</button>`;
   return `<section class="page nodock">
-    ${navBar({title:t('myMoney'), large:true, hide:true})}${largeTitle(t('myMoney'), sayBtn(`${t('moneyAtHandSay',sayAmount(mIn),sayAmount(mOut),sayAmount(hand))} ${t('creditGiven')} ${sayAmount(given)}. ${t('stillOwing')} ${sayAmount(owed)}.`,''))}
+    ${navBar({title:t('myMoney'), large:true, hide:true})}${largeTitle(t('myMoney'))}
     <div class="pfilter"><label class="pbtn">${svg('calendar')}<span>${esc(t(({today:'today_p',week:'thisWeek',month:'thisMonth',year:'thisYear',all:'allTime'})[per]||'today_p'))}</span>${svg('chev','pchev')}
       <select data-sel="period" aria-label="${esc(t('periodL'))}">${[['today','today_p'],['week','thisWeek'],['month','thisMonth'],['year','thisYear'],['all','allTime']].map(([k,l])=>`<option value="${k}" ${per===k?'selected':''}>${esc(t(l))}</option>`).join('')}</select></label>
       <span class="prange">${esc(from?(from===td?fmtDate(td,true):`${fmtDate(from)} – ${fmtDate(td)}`):t('allTime'))}</span></div>
@@ -624,7 +616,7 @@ function viewRemind(){
      :`<button class="nonum mini" style="margin-top:10px" data-act="changeNumber" data-id="${p.id}">${svg('phone')}${esc(t('addNumber'))}</button>`}
   </div>`;
   return `<section class="page nodock">
-    ${navBar({back:'goBack', backLabel:t('home'), title:t('remind'), right:sayBtn(t('remindToday'),'remindToday','say nb-say')})}
+    ${navBar({back:'goBack', backLabel:t('home'), title:t('remind')})}
     <div class="sect"><span>${esc(t('remindToday'))}</span></div>
     ${due.length?due.map(p=>card(p,true)).join(''):`<div class="card"><p style="color:var(--mute)">${esc(t('nobodyToday'))}</p></div>`}
     ${rest.length?`<div class="sect"><span>${esc(t('everyoneOwing'))}</span></div>${rest.map(p=>card(p,false)).join('')}`:''}
@@ -675,7 +667,7 @@ function viewCompose(){
   const c=S.compose; const p=L.P[c.personId];
   return `<section class="flow">
     ${navBar({back:'fback', backLabel:t('back'), title:t('remind'), right:homeBtn()})}
-    <div class="q"><div><h1>${esc(personLabel(p))}</h1><p class="sub">${esc(t('stillOwing'))}: <b style="color:var(--owe-ink)">${esc(fmt(p.balance))}</b></p></div>${sayBtn(t('msgSub'),'msgSub')}</div>
+    <div class="q"><div><h1>${esc(personLabel(p))}</h1><p class="sub">${esc(t('stillOwing'))}: <b style="color:var(--owe-ink)">${esc(fmt(p.balance))}</b></p></div></div>
     <div class="fbody">
       <div class="dest"><div><small>${esc(t('sendTo'))}</small><span class="num">${esc(c.phone||'—')}</span></div><button class="btn ghost sm" data-act="changeNumber" data-id="${p.id}">${esc(t('change'))}</button></div>
       <div class="set" style="border:0;padding:4px 0"><span class="l">${esc(t('toneL'))}</span><div class="seg"><button class="${c.tone==='gentle'?'on':''}" data-act="remTone" data-v="gentle">${esc(t('toneGentle'))}</button><button class="${c.tone==='firm'?'on':''}" data-act="remTone" data-v="firm">${esc(t('toneFirm'))}</button></div></div>
@@ -713,7 +705,7 @@ const SHOP_SECS = {
   pay:{icon:'bank', c:'#34C759', t:'payDetails', biz:1},
   tax:{icon:'doc', c:'#5856D6', t:'tax', biz:1},
   brand:{icon:'pen', c:'#AF52DE', t:'brandFiles', biz:1},
-  lang:{icon:'globe', c:'#007AFF', t:'langVoice'},
+  lang:{icon:'globe', c:'#007AFF', t:'appLang'},
   display:{icon:'sun', c:'#5AC8FA', t:'display'},
   rem:{icon:'bell', c:'#FF3B30', t:'remind'},
   bak:{icon:'download', c:'#30B0C7', t:'backup'},
@@ -764,7 +756,6 @@ function shopSecBody(k){
       <div class="set col"><span class="l">${esc(t('appLang'))}</span>${langRows('setLang',m.lang)}${['ha','yo','ig'].includes(m.lang)?`<small class="hint" style="margin:0">${esc(t('draftNote'))}</small>`:''}</div>
       <div class="set col"><span class="l">${esc(t('remLang'))}</span>${langRows('setRemLang',m.remLang)}</div>
       ${m.lang!=='en'?`<div class="set col"><button class="btn ghost block" data-act="resetLang">${svg('undo')}${esc(t('resetLang'))} · English</button><small class="hint" style="margin:0;text-align:center">${esc(t('resetSub'))}</small></div>`:''}
-      <div class="set"><span class="l">${esc(t('voice'))}</span><div class="seg"><button class="${m.voice?'on':''}" data-act="setVoice" data-val="1">${svg('speaker')}${esc(t('on'))}</button><button class="${m.voice?'':'on'}" data-act="setVoice" data-val="0"><span class="round off" style="width:20px;height:20px;background:none;border:0;backdrop-filter:none">${svg('speaker')}</span>${esc(t('off'))}</button></div></div>
     </div>`;
     case 'display': return `<div class="card"><h2>${esc(t('easy'))}</h2>
       <div class="set col"><span class="l">${esc(t('textSize'))}</span><div class="seg"><button class="${m.textSize!=='large'?'on':''}" data-act="setSize" data-val="normal" style="font-size:15px">Aa ${esc(t('sizeNormal'))}</button><button class="${m.textSize==='large'?'on':''}" data-act="setSize" data-val="large" style="font-size:19px">Aa ${esc(t('sizeLarge'))}</button></div></div>
@@ -812,7 +803,7 @@ function viewShop(){
     ${bizOk?`<p class="ghead">${esc(t('bizSect'))}</p><div class="sgroup">${secRow('biz')}${secRow('pay', m.bankName||'')}${secRow('tax', m.vatOn?t('on'):'')}${secRow('brand')}</div>`:''}
     <p class="ghead">${esc(t('appSect'))}</p>
     <div class="sgroup">${secRow('lang', T[m.lang]?T[m.lang].langName:'')}${secRow('display', t(dark==='system'?'auto':dark))}${secRow('rem', notif==='on'?m.dailyTime:'')}
-      ${m.voiceAdmin?setRow({act:'goStudio', icon:'speaker', c:'#FF9500', label:'Voice studio', sub:'Record natural voices for every language'}):''}</div>
+</div>
     <p class="ghead">${esc(t('dataSect'))}</p>
     <div class="sgroup">${secRow('bak', m.lastBackup?fmtDate(m.lastBackup):'')}${secRow('pin', m.pinHash?t('on'):t('off'))}
       <div class="srow2 static"><span class="sic" style="background:#FFCC00;color:#1D222B">${svg('cash')}</span><span class="sl2">${esc(t('currency'))}</span><span class="sv">${esc(m.currency)} · ${esc(curLabel(m.currency))}</span></div></div>
@@ -834,18 +825,18 @@ function viewOnb(){
     ${legalLine()}
     <div class="cta"><button class="btn grow" data-act="onb" data-to="shop">${esc(t('next'))}</button></div></section>`;
   if(st==='shop') return `<section class="onb">${navBar({back:'onb" data-to="lang'})}${brand}
-    <div class="q"><div><h1>${esc(t('shopQ'))}</h1><p class="sub">${esc(t('shopSub'))}</p></div>${sayBtn(t('shopQ'),'shopQ')}</div>
+    <div class="q"><div><h1>${esc(t('shopQ'))}</h1><p class="sub">${esc(t('shopSub'))}</p></div></div>
     <input class="field" data-meta-onb="shopName" value="${esc(m.shopName)}" placeholder="${esc(t('shopPh'))}" maxlength="60" data-autofocus>
     <div class="fbody"></div>
     <div class="cta"><button class="btn ghost" data-act="onb" data-to="photo" data-skip="1">${esc(t('skip'))}</button><button class="btn grow" data-act="onb" data-to="photo">${esc(t('next'))}</button></div></section>`;
   if(st==='photo') return `<section class="onb">${navBar({back:'onb" data-to="shop'})}${brand}
-    <div class="q"><div><h1>${esc(t('shopPhotoQ'))}</h1></div>${sayBtn(t('shopPhotoQ'),'shopPhotoQ')}</div>
+    <div class="q"><div><h1>${esc(t('shopPhotoQ'))}</h1></div></div>
     ${m.shopPhoto?`<img class="thumb" src="${m.shopPhoto}" alt="">`:''}
     <button class="photo-btn" data-act="shopPhoto">${svg('camera')}${esc(m.shopPhoto?t('changePhoto'):t('addPhoto'))}</button>
     <div class="fbody"></div>
     <div class="cta"><button class="btn ghost" data-act="onb" data-to="currency">${esc(t('skip'))}</button><button class="btn grow" data-act="onb" data-to="currency">${esc(t('next'))}</button></div></section>`;
   return `<section class="onb">${navBar({back:'onb" data-to="photo'})}${brand}
-    <div class="q"><div><h1>${esc(t('currencyQ'))}</h1><p class="sub">${esc(t('currencySub'))}</p></div>${sayBtn(t('currencyQ'),'currencyQ')}</div>
+    <div class="q"><div><h1>${esc(t('currencyQ'))}</h1><p class="sub">${esc(t('currencySub'))}</p></div></div>
     <div class="tiles">${CURRENCIES.map(([c])=>`<button class="tile ${m.currency===c?'sel':''}" data-act="pickCur" data-c="${esc(c)}"><span class="tic" style="font-family:var(--f-d);font-size:17px;font-weight:600;background:var(--owe)">${esc(c)}</span><span>${esc(curLabel(c))}</span>${m.currency===c?svg('check'):''}</button>`).join('')}</div>
     <div class="fbody"></div>
     <div class="cta"><button class="btn grow" data-act="finishOnb">${esc(t('start'))}</button></div></section>`;

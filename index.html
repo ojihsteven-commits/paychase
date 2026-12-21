@@ -76,14 +76,14 @@ button:disabled{opacity:.4;cursor:not-allowed}
 :root[data-theme="dark"] .backdrop::after{background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(42,48,58,.35) 45%,var(--hdr-fade) 100%)}
 
 /* ---------- Glass controls ---------- */
-.round,.say{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--glass);border:1px solid var(--glass-b);color:var(--glass-ink);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);position:relative}
-.round .ic,.say .ic{width:21px;height:21px}
+.round{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--glass);border:1px solid var(--glass-b);color:var(--glass-ink);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);position:relative}
+.round .ic{width:21px;height:21px}
 .round.off{opacity:.65}
 .round.off::after{content:"";position:absolute;width:24px;height:2.5px;border-radius:2px;background:currentColor;transform:rotate(-45deg)}
-.say.on{background:var(--rem);border-color:transparent;color:#fff;box-shadow:0 0 0 5px var(--rem-soft)}
-.say.on .w1{animation:wave 1s ease-in-out infinite}
-.say.on .w2{animation:wave 1s ease-in-out .25s infinite}
-.say.on::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--rem);opacity:0;animation:ping 1.4s var(--ease) infinite}
+
+
+
+
 @keyframes wave{0%,100%{opacity:1}50%{opacity:.15}}
 @keyframes ping{0%{transform:scale(.9);opacity:.7}100%{transform:scale(1.3);opacity:0}}
 .pill-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-b);color:var(--glass-ink);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-weight:600;font-size:15px;white-space:nowrap}
@@ -245,8 +245,8 @@ textarea.field{min-height:190px;padding:14px 16px;font-size:16px;line-height:1.5
 .amtbox .val{flex:1;font-family:var(--f-d);font-weight:300;font-size:clamp(42px,12.5vw,54px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .amtbox .val .cur{color:var(--owe);font-size:.55em;margin-right:6px;font-weight:400}
 .amtbox .val.zero{color:var(--faint)}
-.amtbox .say{background:var(--band3);border-color:var(--hi);color:var(--ink)}
-.amtbox .say.on{background:var(--rem);color:#fff}
+
+
 .amtnote{font-size:15px;color:var(--mute);margin:-2px 2px 8px}
 .amtnote b{color:var(--owe-ink);font-weight:600}
 .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin:0 -16px;border-top:1px solid var(--line)}
@@ -515,8 +515,8 @@ textarea.field{min-height:190px;padding:14px 16px;font-size:16px;line-height:1.5
 .nb-title small{display:block;font-size:12.5px;color:var(--mute);font-weight:500}
 .nb-icon{width:48px;height:48px;display:grid;place-items:center;color:var(--tint)}
 .nb-icon .ic{width:27px;height:27px;stroke-width:2.1}
-.navbar .say.nb-say{width:44px;height:44px;background:none;border:0;color:var(--tint);backdrop-filter:none}
-.navbar .say.nb-say.on{background:var(--rem);color:#fff}
+
+
 /* large-title pages: bar is clear until you scroll, then the small title fades in */
 .navbar.reveal{background:transparent;border-bottom-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;transition:background .2s,border-color .2s}
 .navbar.reveal .nb-title{opacity:0;transition:opacity .2s}
@@ -525,7 +525,7 @@ textarea.field{min-height:190px;padding:14px 16px;font-size:16px;line-height:1.5
 .navbar.lnav{min-height:calc(env(safe-area-inset-top) + 44px)}
 .ltitle{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:2px 16px 12px;font-family:var(--f-ui)}
 .ltitle h1{font-size:34px;font-weight:700;letter-spacing:.01em;line-height:1.15}
-.ltitle .say{background:var(--band3);border-color:var(--hi);color:var(--tint)}
+
 .page{padding-top:0}
 .main .navbar{margin-bottom:0}
 .hdr.nohdrtop{padding-top:8px;margin-top:-52px;padding-top:calc(env(safe-area-inset-top) + 60px)}
@@ -811,7 +811,7 @@ textarea.field{min-height:190px;padding:14px 16px;font-size:16px;line-height:1.5
 .gtext h2{font-size:21px;font-weight:700;letter-spacing:-.01em;margin-bottom:4px}
 .gtext p{color:var(--ink2);font-size:15.5px;line-height:1.45}
 .gacts{display:flex;align-items:center;gap:10px;margin-top:12px}
-.gacts .say{background:var(--band3);border-color:var(--hi);color:var(--tint)}
+
 .gtry{background:var(--gc)!important;color:#fff!important;border-radius:999px!important;min-height:44px;padding:0 16px 0 18px}
 .gtry .ic{width:18px;height:18px}
 .gend{padding:18px 16px 8px}
@@ -1182,14 +1182,14 @@ textarea.field{min-height:190px;padding:14px 16px;font-size:16px;line-height:1.5
 .drawer.v2.open .dcard,.drawer.v2.open .drow{opacity:1;transform:none;transition:opacity .3s ease,transform .35s cubic-bezier(.2,.9,.25,1);transition-delay:calc(60ms + var(--k) * 35ms)}
 @media (prefers-reduced-motion:reduce){.drawer.v2 .dcard,.drawer.v2 .drow{opacity:1;transform:none;transition:none}}
 /* Voice studio */
-.vlist{margin:0 14px 24px;border-radius:12px;overflow:hidden;background:var(--band)}
+
 .vrow{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
 .vrow.ok{box-shadow:inset 3px 0 0 #34C759}
-.vtx{flex:1;min-width:0} .vtx b{display:block;font-size:16px;line-height:1.35} .vtx small{color:var(--mute);font-size:12.5px}
-.vbtns{display:flex;gap:8px;flex:none}
-.vb{min-width:44px;height:44px;border-radius:22px;background:var(--band3);display:grid;place-items:center;font-weight:700;padding:0 12px}
-.vb .ic{width:20px;height:20px} .vb.rec{color:#FF3B30;font-size:18px} .vb.rec.on{background:#FF3B30;color:#fff}
-.vb.save{background:var(--rem);color:#0D2036}
+  
+
+
+  
+
 /* Camera or gallery */
 .phsrc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 8px}
 .phbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:132px;border-radius:16px;background:var(--band);font-weight:600;font-size:16px;text-align:center;padding:12px}
@@ -1487,9 +1487,9 @@ button.cshare:active{background:var(--band3)}
 .gtb p{margin-top:2px;font-size:14.5px;line-height:1.42;color:var(--mute)}
 .gshow{display:inline-flex;align-items:center;gap:2px;margin-top:6px;color:var(--tint);font-size:15px;font-weight:500}
 .gshow .ic{width:14px;height:14px}
-.gsay{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--tint);background:none;border:0}
-.gsay .ic{width:19px;height:19px}
-.gsay.on{background:var(--band3)}
+
+
+
 
 /* ---------- Customers (contact book) + Broadcast ---------- */
 .csub{margin:-4px 20px 12px;font:400 15px/1.4 var(--f-ui);color:var(--mute)}
@@ -1686,34 +1686,34 @@ button.cshare:active{background:var(--band3)}
 .brow.wrap{flex-wrap:wrap}.brow.wrap .cl3{flex:1 1 60%}.brow.wrap .bacts{display:flex;gap:8px;width:100%;padding-left:52px}
 
 /* ---------- Part 13: Say it + promise keeper ---------- */
-.dic.c-say{background:#FF3B30}
-.vmicwrap{display:flex;flex-direction:column;align-items:center;gap:10px;margin:8px 0 16px}
-.vmic{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(150deg,#FF5E57,#E0261D);box-shadow:0 10px 26px rgba(224,38,29,.35);transition:transform .2s var(--ease)}
-.vmic .sf{width:42px;height:42px}
-.vmic.on{animation:vpulse 1.3s ease-in-out infinite}
+
+
+
+
+
 @keyframes vpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,59,48,.45),0 10px 26px rgba(224,38,29,.35)}50%{box-shadow:0 0 0 18px rgba(255,59,48,0),0 10px 26px rgba(224,38,29,.35)}}
-.vmic:active{transform:scale(.95)}
-.vhint{font:500 14.5px var(--f-ui);color:var(--lbl2);text-align:center;padding:0 24px}
+
+
 .vbox{padding:12px 14px!important}
 .vbox textarea{width:100%;max-width:none!important;text-align:left!important;font-size:16.5px;line-height:1.45;min-height:88px;margin-bottom:10px}
 .vbox .btn .sf{width:20px;height:20px}
 .dmode{text-transform:none;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--band3);font-size:11.5px;color:var(--lbl2)}
-.vtag{font-size:12px;color:#248A3D;font-weight:500;margin-left:4px}.vtag.new{color:var(--tint)}
+
 .miss{color:#C93400;font-weight:500}
 :root[data-theme="dark"] .miss{color:#FF9F0A}
 .warnc{color:#C93400}
-.vex .sl2{font-size:15px;line-height:1.4;color:var(--ink2)}
-.wsay{margin:10px 0 0}.wsay>.sf{width:22px;height:22px;color:#FF3B30;flex:none}
+
+
 .vfix{padding:8px 14px 12px!important;gap:6px!important}
 .vheard{font:400 12.5px var(--f-ui);color:var(--lbl2)}
 .vfixq{font:500 14px var(--f-ui);color:var(--ink2)}
-.vchips{display:flex;flex-wrap:wrap;gap:8px}
-.vchips button{height:34px;padding:0 13px;border-radius:999px;background:var(--band3);font:600 14px var(--f-ui);color:var(--tint)}
-.vchips button.more{color:var(--ink2)}
+
+
+
 .vstop{width:28px;height:28px;border-radius:6px;background:#fff}
-.vhint.err{color:#D70015;font-weight:500}
-:root[data-theme="dark"] .vhint.err{color:#FF6961}
-.vcloud{padding:3px 10px;border-radius:999px;background:rgba(52,199,89,.14);color:#248A3D;font:600 12px var(--f-ui)}
+
+
+
 .vclean{margin:0 32px 8px;font:italic 400 14px/1.4 var(--f-ui);color:var(--lbl2)}
 
 /* ---------- Home quick actions (Apple Wallet style) + floating dock ---------- */
@@ -1842,8 +1842,8 @@ button.cshare:active{background:var(--band3)}
 .h3intro .h3go{min-height:50px;align-items:center}
 .h3intro .h3go b{color:var(--tint);font-weight:400}
 .h3intro .h3go::before{left:16px!important}
-.h3headrow .say{flex:none}
-.h3headrow .say{transform:scale(.82);transform-origin:right center}
+
+
 
 /* Menu follows the finger: show its contents while dragging */
 .drawer.dragging .dcard,.drawer.dragging .drow,.drawer.dragging .blk{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
@@ -4363,7 +4363,7 @@ const T = {
     tipPay:'Record money a customer paid you. It comes off what they owe.',
     tipRemind:'Send a polite WhatsApp or SMS reminder. The number shows who is due today.',
     tipMoney:'See credit given, money paid and what is still owed.',
-    tipShop:'Shop details, language, voice, look, backup and PIN.',
+    tipShop:'Shop details, language, look, backup and PIN.',
     tipNumber:'Add or change this customer’s phone number. The old number stays in the history.',
     pickDay:'Pick a day', pickDaySub:'The day they promised', useDay:'Use this day', tomorrow:'Tomorrow',
     dueTitle:'Pay day', dueSub:'These customers promised to pay. Check each message, then send it yourself.',
@@ -4504,7 +4504,7 @@ const T = {
     tipPay:'Write money wey customer don pay you. E go comot from wetin dem owe.',
     tipRemind:'Send better WhatsApp or SMS reminder. The number na people wey dem time reach today.',
     tipMoney:'See credit wey you give, money wey dem don pay, and wetin remain.',
-    tipShop:'Your shop details, language, voice, how e go look, backup and PIN.',
+    tipShop:'Your shop details, language, how e go look, backup and PIN.',
     tipNumber:'Add or change this customer number. The old number go still dey for history.',
     pickDay:'Choose the day', pickDaySub:'The day wey dem promise', useDay:'Use this day', tomorrow:'Tomorrow',
     dueTitle:'Pay day don reach', dueSub:'These people promise to pay. Check the message, then send am yourself.',
@@ -4641,7 +4641,7 @@ const T = {
     tipPay:'Rubuta kuɗin da abokin ciniki ya biya. Zai rage bashinsa.',
     tipRemind:'Aika tunatarwa mai ladabi ta WhatsApp ko SMS. Lambar tana nuna wanda ranarsa ta yi yau.',
     tipMoney:'Duba bashin da ka bayar, kuɗin da aka biya da sauran bashi.',
-    tipShop:'Bayanan shago, harshe, murya, kamanni, ajiya da PIN.',
+    tipShop:'Bayanan shago, harshe, kamanni, ajiya da PIN.',
     tipNumber:'Saka ko canza lambar wayar wannan abokin ciniki. Tsohuwar lamba za ta zauna a tarihi.',
     pickDay:'Zaɓi rana', pickDaySub:'Ranar da ya yi alkawari', useDay:'Yi amfani da wannan rana', tomorrow:'Gobe',
     dueTitle:'Ranar biya', dueSub:'Waɗannan sun yi alkawarin biya. Duba kowane saƙo, sannan ka aika da kanka.',
@@ -4778,7 +4778,7 @@ const T = {
     tipPay:'Enregistrez l’argent qu’un client vous a payé. Il est déduit de ce qu’il doit.',
     tipRemind:'Envoyez une relance polie par WhatsApp ou SMS. Le chiffre indique qui doit payer aujourd’hui.',
     tipMoney:'Voir le crédit accordé, l’argent reçu et le reste dû.',
-    tipShop:'Infos de la boutique, langue, voix, apparence, sauvegarde et code.',
+    tipShop:'Infos de la boutique, langue, apparence, sauvegarde et code.',
     tipNumber:'Ajouter ou changer le numéro de ce client. L’ancien numéro reste dans l’historique.',
     pickDay:'Choisir un jour', pickDaySub:'Le jour promis', useDay:'Utiliser ce jour', tomorrow:'Demain',
     dueTitle:'Jour de paiement', dueSub:'Ces clients ont promis de payer. Vérifiez chaque message, puis envoyez-le vous-même.',
@@ -5346,10 +5346,6 @@ function fmt(kobo){
   return c==='CFA' ? `${s} CFA` : `${c}${s}`;
 }
 function fmtParts(kobo){ const n=Math.round(kobo)/100; return {cur:S.meta.currency||'₦', n:n.toLocaleString(numLoc(),{maximumFractionDigits:2}).replace(/\u202f/g,'\u00a0')}; }
-function sayAmount(kobo){
-  const n=Math.round(kobo)/100;
-  return `${n.toLocaleString(numLoc())} ${t('say'+(CUR_KEY[S.meta.currency]||'Naira'))}`;
-}
 
 /* ---------- Storage: IndexedDB, one atomic transaction per save ---------- */
 const DB = {
@@ -5533,80 +5529,6 @@ function recordCount(){ let n=0; for(const r of S.recs.values()) if(r.t==='debt'
 function personLabel(p){ if(p.walkin) return t('walkIn'); return p.name || p.biz || p.phone || p.desc || '—'; }
 function personSub(p){ return [p.name&&p.biz?p.biz:'', p.phone].filter(Boolean).join(' · ') || p.desc || ''; }
 
-/* ---------- Voice: recorded file first (voice/<lang>/<key>.mp3), device voice as fallback ---------- */
-let speakTimer=null, curAudio=null;
-const NOVOICE=new Set();
-function markSpeaking(){
-  document.querySelectorAll('.say').forEach(b=>{ const on=!!S.speaking && b.dataset.sid===S.speaking;
-    b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); b.setAttribute('aria-label',on?t('stop'):t('hear')); });
-}
-/* Recorded MP3s are only tried for keys listed here (none ship yet). Trying missing files made the
-   phone wait for a network error first, and by then the browser no longer counted the tap, so it stayed silent. */
-const VOICE_FILES = new Set();
-let voices=[];
-function loadVoices(){ try{ voices=speechSynthesis.getVoices()||[]; }catch(e){ voices=[]; } }
-if('speechSynthesis' in window){ loadVoices(); try{ speechSynthesis.addEventListener('voiceschanged', loadVoices); }catch(e){ speechSynthesis.onvoiceschanged=loadVoices; } }
-/* Pick a real installed voice: exact language, then same language family, then English, then the default.
-   Asking for a voice the phone does not have (for example en-NG) made some phones say nothing. */
-/* Among voices of the right language, prefer the natural-sounding ones phones ship:
-   iPhone "Enhanced"/"Premium" downloads, Android "Google" network voices, Edge "Natural/Neural". */
-const voiceScore = v => (/premium/i.test(v.name)?6:0)+(/enhanced|natural|neural/i.test(v.name)?5:0)+(/google/i.test(v.name)?3:0)+(/siri/i.test(v.name)?4:0)-(/compact|eloquence|espeak/i.test(v.name)?4:0)-(/bad news|bells|boing|bubbles|cellos|jester|organ|trinoids|whisper|zarvox|albert|fred|junior|ralph|kathy|superstar|wobble|bahh/i.test(v.name)?20:0);
-function pickVoice(langOverride){
-  if(!voices.length) loadVoices();
-  const lang=langOverride||S.meta.lang;
-  const want=({ha:['ha-NG','ha'], yo:['yo-NG','yo'], ig:['ig-NG','ig'], fr:['fr-FR','fr-CA','fr'], pcm:['en-NG','en-GB','en'], en:['en-NG','en-GB','en-US','en']})[lang]||['en'];
-  const norm=v=>String(v.lang||'').replace('_','-').toLowerCase();
-  for(const w of want){ const lw=w.toLowerCase(); const xs=voices.filter(v=>norm(v)===lw || norm(v).startsWith(lw+'-')); if(xs.length) return xs.sort((a,b)=>voiceScore(b)-voiceScore(a))[0]; }
-  if(['yo','ig','ha'].includes(lang)) return null;   // no voice for this language on the phone: speak() falls back to Pidgin
-  const en=voices.filter(v=>norm(v).startsWith('en')).sort((a,b)=>voiceScore(b)-voiceScore(a));
-  return en[0] || voices.find(v=>v.default) || voices[0] || null;
-}
-function stopSpeak(){
-  try{ if('speechSynthesis' in window && (speechSynthesis.speaking || speechSynthesis.pending)){ speechSynthesis.cancel(); lastCancel=Date.now(); } }catch(e){}
-  if(curAudio){ try{ curAudio.pause(); }catch(e){} curAudio=null; }
-  clearTimeout(speakTimer); S.speaking=null; markSpeaking();
-}
-let ttsKeep=null, lastCancel=0;
-function tts(text, done, langOverride){
-  try{
-    if(!('speechSynthesis' in window)) return done();
-    const ss=speechSynthesis;
-    const u=new SpeechSynthesisUtterance(String(text).replace(/<[^>]+>/g,''));
-    const v=pickVoice(langOverride); u.lang=v&&v.lang ? String(v.lang).replace('_','-') : (({ha:'ha-NG', fr:'fr-FR'})[langOverride||S.meta.lang]||'en-GB'); if(v){ try{ u.voice=v; }catch(e){} }
-    u.rate=/premium|enhanced|natural|neural|google|siri/i.test(v&&v.name||'')?.98:.9; u.pitch=1; u.volume=1; u.onend=done; u.onerror=done;
-    ttsKeep=u;                                  // keep a reference: some browsers drop un-referenced utterances mid-sentence
-    let busy=ss.speaking||ss.pending;
-    if(busy){ ss.cancel(); lastCancel=Date.now(); }
-    busy = Date.now()-lastCancel < 120;
-    try{ ss.resume(); }catch(e){}               // Chrome can get stuck in "paused" after the tab sleeps
-    if(busy) setTimeout(()=>{ try{ ss.speak(u); }catch(e){ done(); } }, 80);   // Chrome ignores speak() straight after cancel()
-    else ss.speak(u);
-  }catch(e){ done(); }
-}
-/* iPhone/Safari only allows speech that starts inside a tap: unlock it on the very first touch */
-function unlockVoice(){
-  try{ if('speechSynthesis' in window && !window.__voiceUnlocked){ window.__voiceUnlocked=true; const u=new SpeechSynthesisUtterance(' '); u.volume=0; speechSynthesis.speak(u); loadVoices(); } }catch(e){}
-}
-['pointerdown','touchstart','keydown'].forEach(ev=>document.addEventListener(ev, unlockVoice, {once:true, capture:true, passive:true}));
-/* Recorded file first when one exists, otherwise the phone's own voice.
-   The matching speaker button glows while speaking; tapping it again stops. */
-function speak(text, key, force, sid){
-  if(!force && !S.meta.voice) return;
-  stopSpeak();
-  const mine = sid || sayId(String(text), key); S.speaking=mine; markSpeaking();
-  const done=()=>{ if(S.speaking===mine){ clearTimeout(speakTimer); S.speaking=null; curAudio=null; markSpeaking(); } };
-  speakTimer=setTimeout(done, Math.min(25000, 1500+String(text).length*80));
-  const lang=S.meta.lang, vk=`${lang}/${key}`;
-  /* No phone voice for Yoruba, Igbo or Hausa: read the Pidgin wording instead of mangling the text */
-  const say=()=>{ if(['yo','ig','ha'].includes(lang) && !pickVoice(lang)){ const p=key&&T.pcm[key]; if(typeof p==='string') return tts(p, done, 'pcm'); return tts(text, done, 'en'); } tts(text, done); };
-  const src = key && typeof clipUrl==='function' ? clipUrl(lang,key) : null;   // recorded human voice (Part 7)
-  if(src && !NOVOICE.has(vk)){
-    try{ const a=new Audio(src); curAudio=a; let fell=false;
-      const fb=()=>{ if(!fell && S.speaking===mine){ fell=true; NOVOICE.add(vk); curAudio=null; say(); } };
-      a.onended=done; a.onerror=fb; a.play().catch(fb); return; }catch(e){}
-  }
-  say();
-}
 function buzz(ms=10){ try{ if(navigator.vibrate) navigator.vibrate(ms); }catch(e){} }
 function applyTheme(){
   const m=S.meta.theme||'system';
@@ -5631,7 +5553,7 @@ function compressImage(file, max=900, q=.72){
 }
 /* Photos: ask "camera or gallery" with two big buttons, then open the right picker from that tap */
 let photoCb=null;
-function pickPhoto(cb){ photoCb=cb; S.modal={kind:'photoSrc', back:S.modal}; render(); speak(t('photoFromQ'),'photoFromQ'); }
+function pickPhoto(cb){ photoCb=cb; S.modal={kind:'photoSrc', back:S.modal}; render(); }
 function openPicker(camera){
   const cb=photoCb; const back=S.modal&&S.modal.back; S.modal=back||null; render();
   const i=document.createElement('input'); i.type='file'; i.accept='image/*'; if(camera) i.setAttribute('capture','environment');
@@ -5693,14 +5615,8 @@ function avatar(p, lg){
   let h=0; for(const c of String(p.id)) h=(h+c.charCodeAt(0))%5;
   return `<span class="av t${h} ${lg?'lg':''}">${ph?`<img src="${ph}" alt="">`:esc(init)}</span>`;
 }
-function sayId(text,key){ return key ? 'k:'+key : 't:'+String(text).replace(/<[^>]+>/g,'').slice(0,48); }
-function sayBtn(text, key, cls='say', sid){
-  const clean=String(text).replace(/<[^>]+>/g,''); const id=sid||sayId(clean,key); const on=S.speaking===id;
-  return `<button class="${cls} ${on?'on':''}" data-act="say" data-sid="${esc(id)}" data-k="${esc(key||'')}" data-text="${esc(clean)}" aria-pressed="${on}" aria-label="${esc(on?t('stop'):t('hear'))}">${svg('speaker')}</button>`;
-}
 
 function render(){
-  try{ if(S.view && S.view.v!=='say' && (REC||MREC||(S.V&&(S.V.wantListen||S.V.listening)))) micRelease(); }catch(e){}
   let h='';
   if(S.locked) h=viewLock();
   else if(!S.meta.onboarded) h=viewOnb();
@@ -5716,10 +5632,10 @@ function render(){
     case 'guide': h=viewGuide(); break;
     case 'plans': h=viewPlans(); break; case 'hub': h=viewHub(); break; case 'catalogue': h=viewCatalogue(); break; case 'item': h=viewItem(); break;
     case 'quotes': h=viewQuotes(); break; case 'quoteNew': h=viewQuoteNew(); break; case 'quote': h=viewQuote(); break; case 'sales': h=viewSales(); break; case 'stock': h=viewStock(); break;
-    case 'say': h=viewSay(); break; case 'reply': h=viewReply(); break;
+    case 'reply': h=viewReply(); break;
     case 'brief': h=viewBrief(); break; case 'alertr': h=viewAlert(); break;
     case 'legal': h=viewLegal(); break; case 'customers': h=viewCustomers(); break; case 'cust': h=L.P[S.view.id]?viewCust():viewCustomers(); break; case 'bcast': h=viewBcast(); break;
-    case 'account': h=viewAccount(); break; case 'team': h=viewTeam(); break; case 'staff': h=viewStaff(); break; case 'studio': h=viewStudio(); break;
+    case 'account': h=viewAccount(); break; case 'team': h=viewTeam(); break; case 'staff': h=viewStaff(); break;
     default: h=`<div class="hgrid">${viewHome()}${homePanel()}</div>`;
   }
   app().innerHTML = h + (S.locked?'':viewUndo()) + (S.locked?'':viewTabBar()) + viewSide() + viewModal();
@@ -5908,7 +5824,7 @@ function viewOwing(){
   const label={all:'fAll',late:'fLate',soon:'fSoon',later:'fLater',nodate:'fNoDate',paid:'fPaidUp'};
   const fp=fmtParts(tot.amt);
   return `<section class="page owing2">
-    ${navBar({title:t('toRecover'), large:true, hide:true})}${largeTitle(t('toRecover'), sayBtn(`${t('moneyToRecover')}: ${sayAmount(tot.amt)}. ${t('owingSum',tot.n,lateN.n)}.`,'owing'))}
+    ${navBar({title:t('toRecover'), large:true, hide:true})}${largeTitle(t('toRecover'))}
     <div class="osum2">
       <small>${esc(t('totalOwed'))}</small>
       <div class="onum2 num">${esc(fp.cur)}${esc(fp.n)}</div>
@@ -5950,7 +5866,7 @@ function viewInbox(){
       <div class="acts2" style="grid-template-columns:1fr"><button class="btn owe sm" data-act="exportBackup">${svg('download')}${esc(t('saveBackup'))}</button></div></div></div>`;
   };
   return `<section class="page">
-    ${navBar({title:t('notes'), large:true, hide:true})}${largeTitle(t('notes'), sayBtn(items.length?`${t('needsAction')}: ${items.length}.`:t('upToDate'),'notes'))}
+    ${navBar({title:t('notes'), large:true, hide:true})}${largeTitle(t('notes'))}
     ${items.length?`<div class="sect"><span>${esc(t('needsAction'))} · ${items.length}</span></div>${items.map(card).join('')}`
       :`<div class="empty"><div class="eic" style="background:var(--in)">${svg('check')}</div><h2>${esc(t('upToDate'))}</h2><p>${esc(t('upToDateSub'))}</p></div>`}
     ${done.length?`<div class="sect"><span>${esc(t('doneToday'))}</span></div>${done.map(d=>`<div class="note done"><span class="nic ${d.cls}">${svg(d.icon)}</span><div class="nb"><div class="nt"><b>${esc(d.txt)}</b></div></div>${svg('check','dchk')}</div>`).join('')}`:''}
@@ -6034,7 +5950,6 @@ for(const k in HOME_T) if(T[k]) Object.assign(T[k], HOME_T[k]);
 function qaList(){ return [
   allowed('sale')?{act:'startCredit', cls:'qsale', icon:'<path d="M12 5v14M5 12h14"/>', label:t('newSale')}:null,
   allowed('pay')&&L.owing.length?{act:'startPay', cls:'qpay', icon:'<path d="M12 19V5M6 13l6 6 6-6"/>', label:t('payment')}:null,
-  allowed('sale')?{act:'goSay', cls:'qsay', icon:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>', label:t('vT')}:null,
 ].filter(Boolean); }
 function homeActions(){ const q=qaList(); if(!q.length) return '';
   return `<div class="h4acts n${q.length}" id="hqa">${q.map(b=>`<button class="h4btn ${b.cls}" data-act="${b.act}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b.icon}</svg><span>${esc(b.label)}</span></button>`).join('')}</div>`; }
@@ -6045,7 +5960,7 @@ function dateLine(){ const td=today(); try{ return new Date(td+'T12:00:00Z').toL
 setInterval(()=>{ const c=document.getElementById('hclock'); if(c) c.textContent=nowHM(); const d=document.getElementById('hdate'); if(d) d.textContent=dateLine(); }, 20000);
 function introCard(){
   const steps=[['goods','sale','i1t','i1b'],['cashIn','pay','i2t','i2b'],['remind','rem','i3t','i3b']];
-  return `<div class="h3headrow"><h2 class="h3head">${esc(t('introT'))}</h2>${sayBtn(`${t('introT')}. ${t('introB')} ${steps.map(s=>t(s[2])+'. '+t(s[3])).join(' ')}`,'intro')}</div>
+  return `<div class="h3headrow"><h2 class="h3head">${esc(t('introT'))}</h2></div>
   <div class="h3grp h3intro">${steps.map(([ic,c,a,b])=>`<div class="h3row"><span class="h3ic ${c}">${sfIcon(ic)}</span><span class="h3t wrap"><b>${esc(t(a))}</b><small>${esc(t(b))}</small></span></div>`).join('')}
     <button class="h3row h3go" data-act="tourStart"><span class="h3t"><b>${esc(t('tourRow'))}</b></span>${svg('chev','dchev')}</button>
     ${S.recs.size===0?`<button class="h3row h3go" data-act="demo"><span class="h3t"><b>${esc(t('demo'))}</b></span>${svg('chev','dchev')}</button>`:''}</div>`;
@@ -6084,7 +5999,7 @@ function viewGuide(){
   const row=r=>`<div class="gtip">
       <span class="gtic" style="background:${r.c}">${r.n?`<b>${r.n}</b>`:svg(r.ic)}</span>
       <div class="gtb"><b>${esc(t(r.t))}</b><p>${esc(t(r.b))}</p>${r.act?`<button class="gshow" data-act="${r.act}" ${r.data||''}>${esc(t('gShow'))}${svg('chev')}</button>`:''}</div>
-      ${sayBtn(`${t(r.t)}. ${t(r.b)}`,'',`gsay`, 'gd_'+r.t)}</div>`;
+      </div>`;
   return `<section class="page nodock guide2">
     ${navBar({back:'goBack', backLabel:t('home'), title:t('guide'), hide:true})}${largeTitle(t('guide'))}
     <div class="ghero">${logoSvg(52)}<b>${esc(t('gHero'))}</b><p>${esc(t('gHeroB'))}</p>
@@ -6103,7 +6018,6 @@ function viewDrawer(){
     [ ...(allowed('sales')?[{cls:'c-sales',act:'go',data:'data-v="sales"',icon:'chart',label:t('salesT'),tip:t('salesSub')}]:[]),
       ...(allowed('out')?[{cls:'c-out',act:'startOut',icon:'wallOut',label:t('moneyOut'),tip:t('tipOut')}]:[]),
       {cls:'c-rem',act:'openRemind',icon:'remind',label:t('remind'),tip:t('tipRemind'),badge:L.due.length||''},
-      ...(allowed('sale')?[{cls:'c-say',act:'goSay',icon:'mic',label:t('vT'),tip:t('vSub')}]:[]),
       {cls:'c-brief',act:'goBrief',icon:'spark',label:t('readyT'),tip:t('readySub'),badge:(typeof briefData==='function'&&S.meta.onboarded&&L)?(briefData().n||''):''},
       {cls:'c-cust',act:'go',data:'data-v="customers"',icon:'contacts',label:t('customersT'),tip:t('customersSub')},
       ...(allowed('bcast')?[{cls:'c-bcast',act:'goBcast',icon:'bcast',label:t('bcastT'),tip:t('bcastSub')}]:[]) ],
@@ -6150,7 +6064,7 @@ function homeRows(){
 /* ---------- Apple-style navigation ----------
    Tab bar at the bottom (Home always one tap away), navigation bar at the top with "‹ Back" on the left,
    large titles on tab pages, edge swipe to go back. */
-const TAB_OF = {say:'home', reply:'home', brief:'home', alertr:'home', legal:'shop', customers:'home', cust:'home', bcast:'home', guide:'home', home:'home', person:'home', remind:'home', owing:'owing', inbox:'inbox', money:'money', shop:'shop', hub:'home', catalogue:'home', item:'home', quotes:'home', quoteNew:'home', quote:'home', sales:'home', stock:'home', plans:'shop', account:'shop', team:'home', staff:'home', studio:'shop'};
+const TAB_OF = {reply:'home', brief:'home', alertr:'home', legal:'shop', customers:'home', cust:'home', bcast:'home', guide:'home', home:'home', person:'home', remind:'home', owing:'owing', inbox:'inbox', money:'money', shop:'shop', hub:'home', catalogue:'home', item:'home', quotes:'home', quoteNew:'home', quote:'home', sales:'home', stock:'home', plans:'shop', account:'shop', team:'home', staff:'home', studio:'shop'};
 function viewTabBar(){
   if(!S.meta.onboarded || !(S.view.v in TAB_OF)) return '';
   const cur=TAB_OF[S.view.v]; const n=notes().items.length;
@@ -6189,7 +6103,7 @@ function viewPerson(){
   ];
   return `<div class="shell">${rail(top,blocks)}
   <main class="main">
-    ${navBar({back:'goBack', backLabel:t('home'), title:personLabel(p), hide:true, right:sayBtn(`${personLabel(p)}. ${t('stillOwing')} ${sayAmount(p.balance)}.`,'','say nb-say','person')})}
+    ${navBar({back:'goBack', backLabel:t('home'), title:personLabel(p), hide:true})}
     <header class="hdr nohdrtop">${backdrop(p.photoId&&S.media.get(p.photoId))}
 
       <h1>${esc(p.name||p.biz||p.phone||'—')}</h1>
@@ -6259,7 +6173,7 @@ function viewMoney(){
   const pct = given ? Math.min(100, Math.round(recv/given*100)) : 0;
   const chip=(k,l)=>`<button class="chip ${per===k?'on':''}" data-act="period" data-p="${k}">${esc(t(l))}</button>`;
   return `<section class="page nodock">
-    ${navBar({title:t('myMoney'), large:true, hide:true})}${largeTitle(t('myMoney'), sayBtn(`${t('moneyAtHandSay',sayAmount(mIn),sayAmount(mOut),sayAmount(hand))} ${t('creditGiven')} ${sayAmount(given)}. ${t('stillOwing')} ${sayAmount(owed)}.`,''))}
+    ${navBar({title:t('myMoney'), large:true, hide:true})}${largeTitle(t('myMoney'))}
     <div class="pfilter"><label class="pbtn">${svg('calendar')}<span>${esc(t(({today:'today_p',week:'thisWeek',month:'thisMonth',year:'thisYear',all:'allTime'})[per]||'today_p'))}</span>${svg('chev','pchev')}
       <select data-sel="period" aria-label="${esc(t('periodL'))}">${[['today','today_p'],['week','thisWeek'],['month','thisMonth'],['year','thisYear'],['all','allTime']].map(([k,l])=>`<option value="${k}" ${per===k?'selected':''}>${esc(t(l))}</option>`).join('')}</select></label>
       <span class="prange">${esc(from?(from===td?fmtDate(td,true):`${fmtDate(from)} – ${fmtDate(td)}`):t('allTime'))}</span></div>
@@ -6309,7 +6223,7 @@ function viewRemind(){
      :`<button class="nonum mini" style="margin-top:10px" data-act="changeNumber" data-id="${p.id}">${svg('phone')}${esc(t('addNumber'))}</button>`}
   </div>`;
   return `<section class="page nodock">
-    ${navBar({back:'goBack', backLabel:t('home'), title:t('remind'), right:sayBtn(t('remindToday'),'remindToday','say nb-say')})}
+    ${navBar({back:'goBack', backLabel:t('home'), title:t('remind')})}
     <div class="sect"><span>${esc(t('remindToday'))}</span></div>
     ${due.length?due.map(p=>card(p,true)).join(''):`<div class="card"><p style="color:var(--mute)">${esc(t('nobodyToday'))}</p></div>`}
     ${rest.length?`<div class="sect"><span>${esc(t('everyoneOwing'))}</span></div>${rest.map(p=>card(p,false)).join('')}`:''}
@@ -6360,7 +6274,7 @@ function viewCompose(){
   const c=S.compose; const p=L.P[c.personId];
   return `<section class="flow">
     ${navBar({back:'fback', backLabel:t('back'), title:t('remind'), right:homeBtn()})}
-    <div class="q"><div><h1>${esc(personLabel(p))}</h1><p class="sub">${esc(t('stillOwing'))}: <b style="color:var(--owe-ink)">${esc(fmt(p.balance))}</b></p></div>${sayBtn(t('msgSub'),'msgSub')}</div>
+    <div class="q"><div><h1>${esc(personLabel(p))}</h1><p class="sub">${esc(t('stillOwing'))}: <b style="color:var(--owe-ink)">${esc(fmt(p.balance))}</b></p></div></div>
     <div class="fbody">
       <div class="dest"><div><small>${esc(t('sendTo'))}</small><span class="num">${esc(c.phone||'—')}</span></div><button class="btn ghost sm" data-act="changeNumber" data-id="${p.id}">${esc(t('change'))}</button></div>
       <div class="set" style="border:0;padding:4px 0"><span class="l">${esc(t('toneL'))}</span><div class="seg"><button class="${c.tone==='gentle'?'on':''}" data-act="remTone" data-v="gentle">${esc(t('toneGentle'))}</button><button class="${c.tone==='firm'?'on':''}" data-act="remTone" data-v="firm">${esc(t('toneFirm'))}</button></div></div>
@@ -6398,7 +6312,7 @@ const SHOP_SECS = {
   pay:{icon:'bank', c:'#34C759', t:'payDetails', biz:1},
   tax:{icon:'doc', c:'#5856D6', t:'tax', biz:1},
   brand:{icon:'pen', c:'#AF52DE', t:'brandFiles', biz:1},
-  lang:{icon:'globe', c:'#007AFF', t:'langVoice'},
+  lang:{icon:'globe', c:'#007AFF', t:'appLang'},
   display:{icon:'sun', c:'#5AC8FA', t:'display'},
   rem:{icon:'bell', c:'#FF3B30', t:'remind'},
   bak:{icon:'download', c:'#30B0C7', t:'backup'},
@@ -6449,7 +6363,6 @@ function shopSecBody(k){
       <div class="set col"><span class="l">${esc(t('appLang'))}</span>${langRows('setLang',m.lang)}${['ha','yo','ig'].includes(m.lang)?`<small class="hint" style="margin:0">${esc(t('draftNote'))}</small>`:''}</div>
       <div class="set col"><span class="l">${esc(t('remLang'))}</span>${langRows('setRemLang',m.remLang)}</div>
       ${m.lang!=='en'?`<div class="set col"><button class="btn ghost block" data-act="resetLang">${svg('undo')}${esc(t('resetLang'))} · English</button><small class="hint" style="margin:0;text-align:center">${esc(t('resetSub'))}</small></div>`:''}
-      <div class="set"><span class="l">${esc(t('voice'))}</span><div class="seg"><button class="${m.voice?'on':''}" data-act="setVoice" data-val="1">${svg('speaker')}${esc(t('on'))}</button><button class="${m.voice?'':'on'}" data-act="setVoice" data-val="0"><span class="round off" style="width:20px;height:20px;background:none;border:0;backdrop-filter:none">${svg('speaker')}</span>${esc(t('off'))}</button></div></div>
     </div>`;
     case 'display': return `<div class="card"><h2>${esc(t('easy'))}</h2>
       <div class="set col"><span class="l">${esc(t('textSize'))}</span><div class="seg"><button class="${m.textSize!=='large'?'on':''}" data-act="setSize" data-val="normal" style="font-size:15px">Aa ${esc(t('sizeNormal'))}</button><button class="${m.textSize==='large'?'on':''}" data-act="setSize" data-val="large" style="font-size:19px">Aa ${esc(t('sizeLarge'))}</button></div></div>
@@ -6497,7 +6410,7 @@ function viewShop(){
     ${bizOk?`<p class="ghead">${esc(t('bizSect'))}</p><div class="sgroup">${secRow('biz')}${secRow('pay', m.bankName||'')}${secRow('tax', m.vatOn?t('on'):'')}${secRow('brand')}</div>`:''}
     <p class="ghead">${esc(t('appSect'))}</p>
     <div class="sgroup">${secRow('lang', T[m.lang]?T[m.lang].langName:'')}${secRow('display', t(dark==='system'?'auto':dark))}${secRow('rem', notif==='on'?m.dailyTime:'')}
-      ${m.voiceAdmin?setRow({act:'goStudio', icon:'speaker', c:'#FF9500', label:'Voice studio', sub:'Record natural voices for every language'}):''}</div>
+</div>
     <p class="ghead">${esc(t('dataSect'))}</p>
     <div class="sgroup">${secRow('bak', m.lastBackup?fmtDate(m.lastBackup):'')}${secRow('pin', m.pinHash?t('on'):t('off'))}
       <div class="srow2 static"><span class="sic" style="background:#FFCC00;color:#1D222B">${svg('cash')}</span><span class="sl2">${esc(t('currency'))}</span><span class="sv">${esc(m.currency)} · ${esc(curLabel(m.currency))}</span></div></div>
@@ -6519,18 +6432,18 @@ function viewOnb(){
     ${legalLine()}
     <div class="cta"><button class="btn grow" data-act="onb" data-to="shop">${esc(t('next'))}</button></div></section>`;
   if(st==='shop') return `<section class="onb">${navBar({back:'onb" data-to="lang'})}${brand}
-    <div class="q"><div><h1>${esc(t('shopQ'))}</h1><p class="sub">${esc(t('shopSub'))}</p></div>${sayBtn(t('shopQ'),'shopQ')}</div>
+    <div class="q"><div><h1>${esc(t('shopQ'))}</h1><p class="sub">${esc(t('shopSub'))}</p></div></div>
     <input class="field" data-meta-onb="shopName" value="${esc(m.shopName)}" placeholder="${esc(t('shopPh'))}" maxlength="60" data-autofocus>
     <div class="fbody"></div>
     <div class="cta"><button class="btn ghost" data-act="onb" data-to="photo" data-skip="1">${esc(t('skip'))}</button><button class="btn grow" data-act="onb" data-to="photo">${esc(t('next'))}</button></div></section>`;
   if(st==='photo') return `<section class="onb">${navBar({back:'onb" data-to="shop'})}${brand}
-    <div class="q"><div><h1>${esc(t('shopPhotoQ'))}</h1></div>${sayBtn(t('shopPhotoQ'),'shopPhotoQ')}</div>
+    <div class="q"><div><h1>${esc(t('shopPhotoQ'))}</h1></div></div>
     ${m.shopPhoto?`<img class="thumb" src="${m.shopPhoto}" alt="">`:''}
     <button class="photo-btn" data-act="shopPhoto">${svg('camera')}${esc(m.shopPhoto?t('changePhoto'):t('addPhoto'))}</button>
     <div class="fbody"></div>
     <div class="cta"><button class="btn ghost" data-act="onb" data-to="currency">${esc(t('skip'))}</button><button class="btn grow" data-act="onb" data-to="currency">${esc(t('next'))}</button></div></section>`;
   return `<section class="onb">${navBar({back:'onb" data-to="photo'})}${brand}
-    <div class="q"><div><h1>${esc(t('currencyQ'))}</h1><p class="sub">${esc(t('currencySub'))}</p></div>${sayBtn(t('currencyQ'),'currencyQ')}</div>
+    <div class="q"><div><h1>${esc(t('currencyQ'))}</h1><p class="sub">${esc(t('currencySub'))}</p></div></div>
     <div class="tiles">${CURRENCIES.map(([c])=>`<button class="tile ${m.currency===c?'sel':''}" data-act="pickCur" data-c="${esc(c)}"><span class="tic" style="font-family:var(--f-d);font-size:17px;font-weight:600;background:var(--owe)">${esc(c)}</span><span>${esc(curLabel(c))}</span>${m.currency===c?svg('check'):''}</button>`).join('')}</div>
     <div class="fbody"></div>
     <div class="cta"><button class="btn grow" data-act="finishOnb">${esc(t('start'))}</button></div></section>`;
@@ -6665,14 +6578,13 @@ function startFlow(kind, personId){
   if(kind==='out') S.F.step='amount';
   if(p && (kind==='credit' || p.balance>0)){ S.F.personId=personId; S.F.step = kind==='credit'?'what':'amount'; }
   if(kind==='pay' && !L.owing.length){ S.F=null; S.modal={kind:'msg', title:t('emptyTitle'), body:t('emptyBody')}; render(); return; }
-  S.view={v:'flow'}; pushNav(); render(); sayStep();
+  S.view={v:'flow'}; pushNav(); render(); 
 }
-function goStep(step){ S.F.hist.push(S.F.step); S.F.step=step; render(); window.scrollTo(0,0); sayStep(); buzz(); }
-function sayStep(){ const q=qFor(S.F.step); if(q) speak(t(q[0]), q[0]); }
+function goStep(step){ S.F.hist.push(S.F.step); S.F.step=step; render(); window.scrollTo(0,0); buzz(); }
 function flowBack(){
   const F=S.F; if(!F) return;
   if(F.hist.length){ F.step=F.hist.pop(); render(); return; }
-  S.view=F.ret; S.F=null; stopSpeak(); render();
+  S.view=F.ret; S.F=null; render();
 }
 
 function viewFlow(){
@@ -6690,7 +6602,6 @@ function viewFlow(){
       body= credit ? `<div class="wtiles">
           <button class="wtile ret" data-act="whoRet"><span class="wic">${sfIcon('contacts')}</span><b>${esc(t('wRet'))}</b><small>${esc(t('wRetSub',customers().length))}</small></button>
           <button class="wtile new" data-act="np"><span class="wic">${svg('addPerson')}</span><b>${esc(t('wNew'))}</b><small>${esc(t('wNewSub'))}</small></button></div>
-        <button class="wquick wsay" data-act="goSay">${sfIcon('mic')}<span><b>${esc(t('vSayRow'))}</b><small>${esc(t('vSaySub'))}</small></span>${svg('chev','dchev')}</button>
         <p class="ghead">${esc(t('wRetList'))}</p>
         <label class="osearch">${svg('search')}<span class="sr">${esc(t('custSearch'))}</span><input id="fq" type="search" autocomplete="off" placeholder="${esc(t('custSearch'))}" value="${esc(F.q)}" data-in="fq"></label>
         <div class="sgroup" id="flist">${whoCards()}</div>
@@ -6735,7 +6646,7 @@ function viewFlow(){
       primary=`<button class="btn grow" data-act="whatNext">${esc(t('next'))}</button>`; break; }
     case 'amount': {
       const quick=[500,1000,2000,5000,10000,20000];
-      body=`${who}<div class="amtbox"><span class="val ${F.amt?'':'zero'}" id="amtv">${amtHtml()}</span>${sayBtn(t('howMuch'), '', 'say', 'amount')}</div>
+      body=`${who}<div class="amtbox"><span class="val ${F.amt?'':'zero'}" id="amtv">${amtHtml()}</span></div>
         ${!credit&&fp?`<p class="amtnote">${esc(t('owesNow'))}: <b>${esc(fmt(fp.balance))}</b></p>`:''}
         ${out?`<p class="amtnote">${esc(t('moneyOut'))}</p>`:''}
         <div class="chips qrow">${!credit&&fp?`<button class="chip on" data-act="fullPay">${esc(t('fullPayment'))}</button>`:''}${quick.map(q=>`<button class="chip" data-act="quick" data-v="${q}">${esc(fmt(q*100))}</button>`).join('')}</div>
@@ -6749,7 +6660,7 @@ function viewFlow(){
         </div>${F.walkIn?`<p class="hint">${esc(t('walkInOnlyFull'))}</p>`:''}`; break;
     case 'depAmt': {
       const tot=saleTotal(); const half=Math.floor(tot/200)*100;
-      body=`${who}<div class="amtbox"><span class="val ${F.dep?'':'zero'}" id="amtv">${amtHtml()}</span>${sayBtn(t('depAmtQ'), '', 'say', 'amount')}</div>
+      body=`${who}<div class="amtbox"><span class="val ${F.dep?'':'zero'}" id="amtv">${amtHtml()}</span></div>
         <p class="amtnote">${esc(t('fullPrice'))}: <b>${esc(fmt(tot))}</b></p>
         <div class="chips qrow">${half>0?`<button class="chip" data-act="quick" data-v="${half/100}">${esc(t('half'))} · ${esc(fmt(half))}</button>`:''}${[1000,5000,10000,20000,50000].filter(q=>q*100<tot).map(q=>`<button class="chip" data-act="quick" data-v="${q}">${esc(fmt(q*100))}</button>`).join('')}</div>
         ${keypad('amt')}`;
@@ -6786,7 +6697,7 @@ function viewFlow(){
   return `<section class="flow">
     ${navBar({back:'fback', backLabel: first?t('cancel'):t('back'), title: out?t('moneyOut'):credit?t('newSale'):t('payment'), sub:t('stepOf',idx+1,main.length), right:homeBtn()})}
     <div class="progress ${out?'out':credit?'owe':'in'}" role="progressbar" aria-valuemin="1" aria-valuemax="${main.length}" aria-valuenow="${idx+1}"><i style="width:${Math.round((idx+1)/main.length*100)}%"></i></div>
-    <div class="q"><div><h1>${esc(qText)}</h1>${sk?`<p class="sub">${esc(t(sk))}</p>`:''}</div>${sayBtn(qText,qk)}</div>
+    <div class="q"><div><h1>${esc(qText)}</h1>${sk?`<p class="sub">${esc(t(sk))}</p>`:''}</div></div>
     <div class="fbody">${body}</div>
     ${primary?`<div class="cta">${primary}</div>`:''}
   </section>`;
@@ -6950,7 +6861,7 @@ function setUndo(label, targets){
 /* BAK-1: ask once after the 10th record — after the Cancel window closes, so it never hides Cancel */
 function maybeAskBackup(){
   if(recordCount()>=10 && !S.meta.backupAsked && !S.modal && S.view.v!=='flow' && S.meta.onboarded){
-    S.modal={kind:'backupAsk'}; saveMeta({backupAsked:true}); speak(t('backupAsk'),'backupAsk'); render();
+    S.modal={kind:'backupAsk'}; saveMeta({backupAsked:true}); render();
   }
 }
 async function reverse(target, reason){
@@ -6979,7 +6890,7 @@ function homeGuard(refresh){ try{
   if(!has){ history.pushState({r:1},''); return; }
   if(refresh && S.view.v==='home' && !document.querySelector('.drawer.open')){ S.ignorePop='repush'; history.back(); setTimeout(()=>{ if(S.ignorePop==='repush'){ S.ignorePop=false; if(!(history.state&&history.state.r)) history.pushState({r:1},''); } },700); }
 }catch(e){} }
-function go(view){ stopSpeak(); if(view.v==='owing' && S.meta.owingSeenDay!==today()) saveMeta({owingSeenDay:today()}); S.view=view; if(view.v==='home') S.enterList=true; if(view.v!=='home') pushNav(); render(); window.scrollTo(0,0); }
+function go(view){ if(view.v==='owing' && S.meta.owingSeenDay!==today()) saveMeta({owingSeenDay:today()}); S.view=view; if(view.v==='home') S.enterList=true; if(view.v!=='home') pushNav(); render(); window.scrollTo(0,0); }
 
 const A = {
   hideBal:async()=>{ buzz(6); await saveMeta({hideBal:!S.meta.hideBal}); render(); },
@@ -6987,12 +6898,6 @@ const A = {
   go:(d)=>go({v:d.v}), home:()=>go({v:'home'}), person:(d)=>go({v:'person',id:d.id}),
   scrim:(d,e)=>{ if(e.target.classList.contains('scrim') && S.modal && !['didSend','restore'].includes(S.modal.kind)){ S.modal=null; render(); } },
   closeModal:()=>{ S.modal=null; render(); },
-  say:(d)=>{
-    if(S.speaking && S.speaking===d.sid){ stopSpeak(); return; }
-    const text = d.sid==='amount' && S.F ? (curKobo()?sayAmount(curKobo()):d.text) : d.text;
-    speak(text, d.k, true, d.sid);
-  },
-  toggleVoice:async()=>{ const on=!S.meta.voice; await saveMeta({voice:on}); if(on) speak(t('voiceOn'),'voiceOn',true); else { stopSpeak(); } toast(on?t('voiceOn'):t('voiceOff')); render(); },
   toggleTheme:async()=>{ const dark=document.documentElement.dataset.theme==='dark'; await saveMeta({theme:dark?'light':'dark'}); applyTheme(); render(); },
   goBack:()=>goBack(false),
   guideJump:(d,e)=>{ if(e) e.preventDefault(); const el=document.getElementById('g-step-'+d.n); if(el){ el.scrollIntoView({behavior:'smooth',block:'start'}); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); } },
@@ -7000,14 +6905,14 @@ const A = {
   drawerClose:()=>toggleDrawer(false),
   noop:()=>{},
   owingFilter:(d)=>{ S.owingFilter=d.v; S.oq=''; S.enterList=true; render(); },
-  custToggle:(d)=>{ buzz(6); stopSpeak(); S.openCust = S.openCust===d.pid ? null : d.pid; S.custAll=null; const y=window.scrollY; render(); window.scrollTo(0,y); custReveal(); },
+  custToggle:(d)=>{ buzz(6); S.openCust = S.openCust===d.pid ? null : d.pid; S.custAll=null; const y=window.scrollY; render(); window.scrollTo(0,y); custReveal(); },
   custOpen:(d)=>{ buzz(6); S.openCust=d.pid; S.custAll=null; S.oq=''; const p=L.P[d.pid]; S.owingFilter = p&&p.balance===0 ? 'paid' : 'all'; go({v:'owing'}); custReveal(); },
   custAll:(d)=>{ S.custAll=d.pid; const y=window.scrollY; render(); window.scrollTo(0,y); },
   oqClear:()=>{ S.oq=''; render(); const i=$('#oq'); if(i) i.focus(); },
   shopSec:(d)=>{ buzz(6); go({v:'shop', sec:d.v||''}); },
   owingSort:(d)=>{ S.owingSort=d.v; S.enterList=true; render(); },
   goHome:()=>goHome(),
-  leaveFlow:()=>{ S.modal=null; S.F=null; S.compose=null; stopSpeak(); go({v:'home'}); },
+  leaveFlow:()=>{ S.modal=null; S.F=null; S.compose=null; go({v:'home'}); },
   tab:(d)=>{ buzz(6); if(d.v==='owing') S.enterList=true; const cur=TAB_OF[S.view.v]; if(cur===d.v && S.view.v===d.v){ window.scrollTo({top:0,behavior:'smooth'}); return; } S.F=null; S.compose=null; S.modal=null; go({v:d.v}); },
   setSize:async(d)=>{ await saveMeta({textSize:d.val}); applyTheme(); render(); },
   setHand:async(d)=>{ await saveMeta({hand:d.val}); applyTheme(); render(); toast(d.val==='left'?t('handLeft'):t('handRight')); },
@@ -7016,14 +6921,14 @@ const A = {
   period:(d)=>{ S.period=d.p; render(); },
 
   /* flows */
-  startCredit:(d)=>{ speak(t('newSale'),'newSale'); startFlow('credit', d.pid); },
-  startOut:()=>{ speak(t('moneyOut'),'moneyOut'); startFlow('out'); },
+  startCredit:(d)=>{ startFlow('credit', d.pid); },
+  startOut:()=>{ startFlow('out'); },
   outCat:(d)=>{ S.F.cat=d.k; goStep(d.k==='cOther'?'note':'omethod'); },
   outNoteNext:(d)=>{ if(d.skip) S.F.note=''; goStep('omethod'); },
   outDay:(d)=>{ S.F.outDay=d.d; render(); },
   outSave:(d)=>saveOut(d.m),
   noSpend:async()=>{ await saveMeta({noSpend:today()}); render(); },
-  startPay:(d)=>{ speak(t('payment'),'payment'); startFlow('pay', d.pid); },
+  startPay:(d)=>{ startFlow('pay', d.pid); },
   fback:()=>{ if(S.view.v==='compose'){ const b=S.compose.back; S.compose=null; S.view=b; render(); return; } flowBack(); },
   pickP:(d)=>{ S.F.personId=d.id; S.F.walkIn=false; goStep(S.F.kind==='credit'?'what':'amount'); },
   whoRet:()=>{ const i=$('#fq'); if(i){ i.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>i.focus(),250); } },
@@ -7039,34 +6944,34 @@ const A = {
   goodsPhoto:()=>pickPhoto(u=>{ S.F.photo=u; render(); }),
   whatNext:()=>{
     const F=S.F;
-    if(F.items){ const it=cleanItems(); if(!it.length){ toast(t('needItem')); speak(t('needItem')); return; }
+    if(F.items){ const it=cleanItems(); if(!it.length){ toast(t('needItem')); return; }
       const tot=it.reduce((s,x)=>s+x.qty*x.price,0); F.amt=String(Math.round(tot/100)); F.desc=it.map(x=>x.qty>1?`${x.qty} × ${x.desc}`:x.desc).join(', ').slice(0,120); goStep('deposit'); return; }
     if(!F.desc.trim() && !F.photo){ toast(t('needWhat')); return; } goStep('amount'); },
   itemsOn:()=>{ const F=S.F; F.items=[{desc:F.desc.trim(),qty:'1',price:F.amt||''},{desc:'',qty:'1',price:''}]; render(); },
   itemAdd:()=>{ S.F.items.push({desc:'',qty:'1',price:''}); render(); const r=document.querySelectorAll('.idesc'); if(r.length) r[r.length-1].focus(); },
   itemDel:(d)=>{ const F=S.F; F.items.splice(+d.i,1); if(!F.items.length) F.items=null; render(); },
   key:(d)=>keyPress(d.mode, d.k),
-  quick:(d)=>{ S.F[amtField()]=String(d.v); updAmt(); speak(sayAmount(curKobo())); },
-  fullPay:()=>{ const p=L.P[S.F.personId]; S.F.amt=String(Math.round(p.balance/100)); updAmt(); speak(t('fullPayment')+'. '+sayAmount(p.balance)); },
+  quick:(d)=>{ S.F[amtField()]=String(d.v); updAmt(); },
+  fullPay:()=>{ const p=L.P[S.F.personId]; S.F.amt=String(Math.round(p.balance/100)); updAmt(); },
   amtNext:()=>{
     const F=S.F, k=amtKobo(); if(k<=0) return;
     if(F.kind==='out'){ goStep('cat'); return; }
-    if(F.kind==='pay'){ const p=L.P[F.personId]; if(k>p.balance){ S.modal={kind:'overpay',bal:p.balance}; render(); speak(t('moreThanOwe'),'moreThanOwe'); return; } goStep('method'); }
+    if(F.kind==='pay'){ const p=L.P[F.personId]; if(k>p.balance){ S.modal={kind:'overpay',bal:p.balance}; render(); return; } goStep('method'); }
     else goStep('deposit');
   },
   pickDeposit:(d,e)=>{ const F=S.F;
-    if(F.walkIn && d.v!=='all'){ S.modal={kind:'msg',title:t('walkInOnlyFull')}; render(); speak(t('walkInOnlyFull')); return; }
+    if(F.walkIn && d.v!=='all'){ S.modal={kind:'msg',title:t('walkInOnlyFull')}; render(); return; }
     const el=e&&e.target&&e.target.closest('.paym');
     if(el && !d.go){ document.querySelectorAll('.paym').forEach(x=>x.classList.toggle('on',x===el)); buzz(10);
-      const sent=t({all:'sentAll',part:'sentPart',none:'sentNone'}[d.v]); const h=document.querySelector('.flow .q h1'); if(h){ h.textContent=sent; h.classList.add('done'); } speak(sent, {all:'sentAll',part:'sentPart',none:'sentNone'}[d.v]);
+      const sent=t({all:'sentAll',part:'sentPart',none:'sentNone'}[d.v]); const h=document.querySelector('.flow .q h1'); if(h){ h.textContent=sent; h.classList.add('done'); } 
       setTimeout(()=>{ if(S.F===F && F.step==='deposit') A.pickDeposit({...d,go:1}); }, window.__flashMs!=null?window.__flashMs:650); return; }
     F.payMode=d.v; F.method=null; F.alert=null; F.proof=null;
     if(d.v==='none'){ F.dep=''; goStep('when'); }
     else if(d.v==='all'){ F.dep=String(Math.round(saleTotal()/100)); F.due=null; goStep('method'); }
     else { if(F.dep && depKobo()>=saleTotal()) F.dep=''; goStep('depAmt'); } },
-  depNext:()=>{ const k=depKobo(); if(k<=0) return; if(k>=saleTotal()){ S.modal={kind:'msg',title:t('depTooBig'),btn:t('changeAmount')}; render(); speak(t('depTooBig')); return; } goStep('method'); },
+  depNext:()=>{ const k=depKobo(); if(k<=0) return; if(k>=saleTotal()){ S.modal={kind:'msg',title:t('depTooBig'),btn:t('changeAmount')}; render(); return; } goStep('method'); },
   /* discount sheet (applies before All / Part / Nothing) */
-  discOpen:()=>{ const d=S.F.disc; S.modal={kind:'disc', mode:d?d.mode:'pct', v:d?String(d.v):'', warn:false}; render(); speak(t('discountQ')); },
+  discOpen:()=>{ const d=S.F.disc; S.modal={kind:'disc', mode:d?d.mode:'pct', v:d?String(d.v):'', warn:false}; render(); },
   discMode:(d)=>{ S.modal.mode=d.m; S.modal.v=''; S.modal.warn=false; render(); },
   discPick:(d)=>{ S.modal.v=d.v; S.modal.warn=false; render(); },
   discApply:(d)=>{
@@ -7074,9 +6979,9 @@ const A = {
     if(v<=0){ S.F.disc=null; S.modal=null; render(); return; }
     const disc={mode:m.mode, v:m.mode==='pct'?Math.round(v*10)/10:Math.round(v)};
     const dk=priceBreak(gross,disc,false).dk;
-    if(dk>=gross){ toast(t('discFree')); speak(t('discFree')); return; }
-    if(dk*2>gross && !d.ok){ m.warn=true; render(); speak(t('discBig')); return; }
-    S.F.disc=disc; S.modal=null; render(); speak(t('total')+'. '+sayAmount(saleTotal()));
+    if(dk>=gross){ toast(t('discFree')); return; }
+    if(dk*2>gross && !d.ok){ m.warn=true; render(); return; }
+    S.F.disc=disc; S.modal=null; render(); 
   },
   discRemove:()=>{ S.F.disc=null; S.modal=null; render(); },
   setPhoneWa:async(d)=>{ await saveMeta({phoneWa:d.val==='1'}); render(); },
@@ -7084,10 +6989,10 @@ const A = {
   socDel:async(d)=>{ const l=socialRows().map(x=>({...x})); l.splice(+d.i,1); await saveMeta({bizSocials:l}); render(); },
   setVat:async(d)=>{ await saveMeta({vatOn:d.val==='1'}); render(); },
   setVatIncl:async(d)=>{ await saveMeta({vatIncl:d.val==='1'}); render(); },
-  vatCheck:()=>{ S.modal={kind:'vatcheck', step:'band', a:{}}; render(); speak(t('vq1')); },
+  vatCheck:()=>{ S.modal={kind:'vatcheck', step:'band', a:{}}; render(); },
   vatAns:async(d)=>{ const m=S.modal; const st=m.step; m.a[st]=d.v;
-    if(st==='band'){ m.step='prof'; render(); speak(t('vq2')); return; }
-    if(st==='prof'){ m.step='reg'; render(); speak(t('vq3')); return; }
+    if(st==='band'){ m.step='prof'; render(); return; }
+    if(st==='prof'){ m.step='reg'; render(); return; }
     const a=m.a; let res;
     if(a.reg==='yes') res='reg';
     else if(a.prof==='yes' || a.band==='b3') res='must';
@@ -7095,7 +7000,7 @@ const A = {
     else if(a.band==='b2' || sales12()>=VAT_LIMIT*0.8) res='close';
     else res='exempt';
     m.step='res'; m.res=res; await saveMeta({vatBand:a.band, vatProf:a.prof, vatRegAns:a.reg, vatCheckedAt:today()}); render();
-    const R={exempt:'vrExempt',close:'vrClose',must:'vrMust',unsure:'vrUnsure',reg:'vrReg'}[res]; speak(t(R)); },
+    const R={exempt:'vrExempt',close:'vrClose',must:'vrMust',unsure:'vrUnsure',reg:'vrReg'}[res]; },
   vatTurnOn:async()=>{ S.modal=null; await saveMeta({vatOn:true}); render(); setTimeout(()=>document.getElementById('vtin')?.focus(),200); },
   vatCsv:(d)=>{
     const ym=d.m, rows=[['Date','Ref','Customer','Subtotal','Discount','VAT','Total']];
@@ -7150,7 +7055,7 @@ const A = {
   },
   cancelRec:(d)=>{
     const x=L.debts[d.id]||L.pays[d.id]; if(!x) return;
-    if(L.debts[d.id] && x.apps.length){ S.modal={kind:'msg',title:t('blockedDebt')}; render(); speak(t('blockedDebt')); return; }
+    if(L.debts[d.id] && x.apps.length){ S.modal={kind:'msg',title:t('blockedDebt')}; render(); return; }
     S.modal={kind:'cancelRec',id:d.id,label:`${x.ref||t('payment')} · ${x.desc||''} · ${fmt(x.amount)}`}; render();
   },
   doCancel:async(d)=>{ const id=S.modal.id; S.modal=null; const r=await reverse(id,d.r); if(r==='blocked') S.modal={kind:'msg',title:t('blockedDebt')}; else if(r) toast(t('cancelled')); render(); },
@@ -7177,12 +7082,12 @@ const A = {
   docPdf:()=>{ const m=S.modal; $('#print').innerHTML=`<img src="${m.url}" alt="">`; setTimeout(()=>{ try{ window.print(); }catch(e){ toast(t('cantShare')); } },60); },
 
   /* remind (REM, FUP) */
-  openRemind:()=>{ if(S.meta.fupShown!==today()) saveMeta({fupShown:today()}); speak(t('remind'),'remind'); go({v:'remind'}); },
+  openRemind:()=>{ if(S.meta.fupShown!==today()) saveMeta({fupShown:today()}); go({v:'remind'}); },
   composeFor:(d)=>{
     const p=L.P[d.pid]; if(!p) return;
     if(!p.balance){ toast(t('emptyTitle')); return; }
     const tone=remTone(p); S.compose={personId:p.id, phone:p.phone, lang:S.meta.remLang, tone, msg:reminderText(p,S.meta.remLang,tone), edited:false, back:{...S.view}};
-    go({v:'compose'}); speak(t('msgSub'),'msgSub');
+    go({v:'compose'}); 
   },
   remLang:(d)=>{ const c=S.compose; c.lang=d.l; c.msg=reminderText(L.P[c.personId],d.l,c.tone); c.edited=false; render(); },
   remTone:(d)=>{ const c=S.compose; c.tone=d.v; c.msg=reminderText(L.P[c.personId],c.lang,c.tone); c.edited=false; render(); },
@@ -7213,15 +7118,14 @@ const A = {
   fupSkip:async(d)=>{ await commit([{id:uid('fup'),t:'fup',personId:d.pid,action:'skip',at:Date.now(),day:today()}]); if(S.modal&&S.modal.kind==='dueNow'&&!L.due.length) S.modal=null; render(); },
 
   /* onboarding + settings */
-  pickLang:async(d)=>{ S.meta.lang=d.l; S.meta.remLang=d.l; render(); speak(T[d.l].greet,'greet',true); },
+  pickLang:async(d)=>{ S.meta.lang=d.l; S.meta.remLang=d.l; render(); },
   onb:(d)=>{ if(d.skip) S.meta.shopName=''; S.view={...S.view, onb:d.to}; render(); },
   pickCur:(d)=>{ S.meta.currency=d.c; render(); },
-  finishOnb:async()=>{ await saveMeta({onboarded:true, legalV:LEGAL.v, legalAt:Date.now()}); S.view={v:'home'}; render(); speak(t('emptyBody'),'emptyBody'); },
+  finishOnb:async()=>{ await saveMeta({onboarded:true, legalV:LEGAL.v, legalAt:Date.now()}); S.view={v:'home'}; render(); },
   shopPhoto:()=>pickPhoto(async u=>{ S.meta.shopPhoto=u; if(S.meta.onboarded) await saveMeta({shopPhoto:u}); render(); }),
   setLang:async(d)=>{ await saveMeta({lang:d.val}); document.documentElement.lang=d.val==='pcm'?'pcm':d.val; render(); },
   resetLang:async()=>{ await saveMeta({lang:'en'}); document.documentElement.lang='en'; render(); toast(t('resetDone')); },
   setRemLang:async(d)=>{ await saveMeta({remLang:d.val}); render(); },
-  setVoice:async(d)=>{ await saveMeta({voice:d.val==='1'}); render(); },
   exportBackup:()=>exportBackup(), importBackup:()=>importBackup(), doRestore:()=>doRestore(),
   setPin:()=>{ if(digits(S.meta.shopPhone).length<7){ S.modal={kind:'msg',title:t('needShopPhone')}; render(); return; } S.modal={kind:'pinSet',entry:'',first:null}; render(); },
   removePin:async()=>{ await saveMeta({pinHash:null}); toast(t('saved')); render(); },
@@ -7583,9 +7487,9 @@ function goBack(fromHistory){
   if(S.modal){ S.modal=null; render(); if(fromHistory) pushNav(); return; }
   if(S.view.v==='flow' && S.F){ flowBack(); if(fromHistory && S.view.v!=='home') pushNav(); return; }
   if(S.view.v==='compose'){ A.fback(); if(fromHistory && S.view.v!=='home') pushNav(); return; }
-  if(S.view.v==='legal'){ stopSpeak(); S.view = S.view.doc ? {v:'legal'} : {v:'shop'}; render(); window.scrollTo(0,0); if(fromHistory) pushNav(); return; }
-  if(S.view.v==='shop' && S.view.sec){ stopSpeak(); S.view={v:'shop'}; render(); window.scrollTo(0,0); if(fromHistory) pushNav(); return; }
-  if(S.view.v!=='home'){ stopSpeak(); S.F=null; S.compose=null; S.view={v:'home'}; S.enterList=true; render(); window.scrollTo(0,0); }
+  if(S.view.v==='legal'){ S.view = S.view.doc ? {v:'legal'} : {v:'shop'}; render(); window.scrollTo(0,0); if(fromHistory) pushNav(); return; }
+  if(S.view.v==='shop' && S.view.sec){ S.view={v:'shop'}; render(); window.scrollTo(0,0); if(fromHistory) pushNav(); return; }
+  if(S.view.v!=='home'){ S.F=null; S.compose=null; S.view={v:'home'}; S.enterList=true; render(); window.scrollTo(0,0); }
 }
 function toggleDrawer(force){
   const d=document.querySelector('.drawer'), sc=document.querySelector('.dscrim'), hb=document.querySelector('.home2 [data-act="drawer"]'); if(!d) return;
@@ -7602,7 +7506,7 @@ function goHome(){
   buzz(8);
   const F=S.F;
   if(S.view.v==='flow' && F && (F.hist.length || F.amt || F.desc || F.dep || F.np.phone || F.np.name)){ S.modal={kind:'leave'}; render(); return; }
-  S.F=null; S.compose=null; S.modal=null; stopSpeak(); go({v:'home'});
+  S.F=null; S.compose=null; S.modal=null; go({v:'home'});
 }
 /* Gestures.
    Home: swipe right anywhere opens the menu, swipe left anywhere closes it. The menu follows the finger
@@ -7686,7 +7590,7 @@ async function payDayCheck(force){
   if(!force && (nowHM()<S.meta.dailyTime || S.meta.duePopDay===td)) return;
   if(document.visibilityState==='visible'){
     if(S.view.v==='flow'||S.view.v==='compose'||S.modal) return;
-    await saveMeta({duePopDay:td}); S.modal={kind:'dueNow'}; render(); speak(t('dueTitle')+'. '+t('dueSub'),'dueTitle');
+    await saveMeta({duePopDay:td}); S.modal={kind:'dueNow'}; render(); 
   } else if(notifState()==='on' && S.meta.notifDay!==td){
     try{ const reg=await navigator.serviceWorker.ready; await reg.showNotification('Paychase',{body:t('notifBody'),tag:'remi-payday',icon:'icon-192.png',badge:'icon-192.png',data:{url:'./#due'}}); await saveMeta({notifDay:td}); try{ const c=await caches.open('remi-state'); await c.put('/__notified',new Response(td)); }catch(e){} }catch(e){}
   }
@@ -8377,7 +8281,6 @@ async function refreshMembership(){
   const list=await rpc('my_businesses'); const a=acct();
   const b=(list||[]).find(x=>x.business_id===a.bid);
   if(!b){ await saveMeta({acct:{...a, role:null, removed:true}}); throw new Error('no access'); }
-  isVoiceAdmin();
   await saveMeta({acct:{...a, role:b.role, name:b.display_name||a.name||'', bizName:b.name, plan:b.plan, trialPlan:b.trial_plan, trialUntil:b.trial_until, trialUsed:b.trial_used, periodEnd:b.current_period_end, removed:false}});
 }
 async function pushRecs(){
@@ -8541,7 +8444,7 @@ async function startPlink(payId){
       if(S.modal && S.modal.kind==='plink'){ S.modal.url=res.url; render(); }
     }catch(e){ console.error(e); S.modal={kind:'msg', title:t('linkFail'), body:String(e.message||'')}; render(); return; }
   }
-  clearInterval(plinkPoll); plinkPoll=setInterval(async()=>{ if(!S.modal || S.modal.kind!=='plink'){ clearInterval(plinkPoll); return; } await syncNow(); const z=L.pays[payId]; if(z && z.state==='Confirmed'){ clearInterval(plinkPoll); buzz(40); speak(t('linkPaid')); render(); } }, 5000);
+  clearInterval(plinkPoll); plinkPoll=setInterval(async()=>{ if(!S.modal || S.modal.kind!=='plink'){ clearInterval(plinkPoll); return; } await syncNow(); const z=L.pays[payId]; if(z && z.state==='Confirmed'){ clearInterval(plinkPoll); buzz(40); render(); } }, 5000);
 }
 
 /* ---------- Actions ---------- */
@@ -8613,94 +8516,6 @@ async function authFromLink(){
 }
 /* boot runs at the end of Part 7 */
 
-/* =====================================================================
-   Part 7: natural voice. Real people's recordings play first; the phone's
-   own voice is the fallback. Clips live in Supabase Storage (bucket "voice",
-   public to play, writable only by voice admins), are listed into meta.clips
-   and kept in the offline cache, so they still play with no network.
-   ===================================================================== */
-/* Every prompt the app speaks with a fixed key, in the order a voice artist reads them */
-const VOICE_KEYS = [
-  'newSale','payment','moneyOut','remind',
-  'whoTook','whoPaid','phoneQ','phoneSub','nameQ','nameSub','bizQ','bizSub','sameQ','sameSub',
-  'whatQ','whatSub','howMuch','howMuchSub','howMuchPaid','outHowMuch',
-  'payNowQ','payNowSub','sentAll','sentPart','sentNone','depAmtQ','whenQ','whenBalQ','howPaid','alertQ','alertSub','checkQ',
-  'outWhatQ','outWhatSub','outNoteQ','outHowQ',
-  'fullPayment','total','discountQ','discBig','discFree','depTooBig','moreThanOwe','needItem','walkInOnlyFull','blockedDebt','emptyBody',
-  'dueTitle','msgSub','remindToday','backupAsk','voiceOn','linkPaid',
-  'photoFromQ','takePhoto','fromGallery','shopQ','shopPhotoQ','currencyQ','vq1','vq2','vq3',
-].filter((k,i,a)=>a.indexOf(k)===i && typeof T.en[k]==='string');
-const VOICE_CACHE = 'paychase-voice';
-
-function clipUrl(lang, key){ const n=((S.meta.clips||{})[lang]||{})[key]; return n ? `${CLOUD.url}/storage/v1/object/public/voice/${lang}/${n}` : null; }
-const playable = mime => { try{ const a=document.createElement('audio'); return !!a.canPlayType(String(mime||'').split(';')[0]); }catch(e){ return false; } };
-
-/* List the clips for a language (newest file per prompt wins) and keep them in the offline cache */
-async function loadClips(lang){
-  if(!navigator.onLine) return;
-  try{
-    const r=await fetch(`${CLOUD.url}/storage/v1/object/list/voice`,{method:'POST', headers:{apikey:CLOUD.key, Authorization:'Bearer '+CLOUD.key, 'Content-Type':'application/json'},
-      body:JSON.stringify({prefix:lang+'/', limit:1000, offset:0, sortBy:{column:'updated_at', order:'asc'}})});
-    if(!r.ok) return; const list=await r.json(); const map={};
-    for(const o of list||[]){ if(!o || !o.name || !o.metadata) continue; const mime=o.metadata.mimetype||''; if(!playable(mime)) continue;
-      const key=o.name.replace(/\.[a-z0-9]+$/i,''); map[key]=`${o.name}?v=${Date.parse(o.updated_at||o.created_at||0)||0}`; }
-    const clips={...(S.meta.clips||{}), [lang]:map};
-    if(JSON.stringify(clips)!==JSON.stringify(S.meta.clips||{})) await saveMeta({clips});
-    if('caches' in window){ const c=await caches.open(VOICE_CACHE); for(const k in map){ const u=clipUrl(lang,k); if(!(await c.match(u))) c.add(u).catch(()=>{}); } }
-  }catch(e){ console.warn('voice clips', e); }
-}
-let clipLang=null;
-setInterval(()=>{ if(S.meta && S.meta.onboarded && clipLang!==S.meta.lang){ clipLang=S.meta.lang; loadClips(clipLang); } }, 2000);
-window.addEventListener('online', ()=>{ if(S.meta) loadClips(S.meta.lang); });
-
-/* ---------- Voice studio: record a native speaker straight from a phone ---------- */
-const ST = { lang:null, rec:null, key:null, takes:{}, busy:null };
-async function isVoiceAdmin(){ if(!linked()) return false; try{ const v=await rpc('is_voice_admin'); if(v!==S.meta.voiceAdmin) await saveMeta({voiceAdmin:!!v}); return !!v; }catch(e){ return !!S.meta.voiceAdmin; } }
-function studioMime(){ const opts=['audio/mp4','audio/mp4;codecs=mp4a.40.2','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus']; for(const m of opts){ try{ if(window.MediaRecorder && MediaRecorder.isTypeSupported(m)) return m; }catch(e){} } return ''; }
-const extOf = m => /mp4|aac|m4a/.test(m)?'m4a':/webm/.test(m)?'webm':/ogg/.test(m)?'ogg':'mp3';
-function viewStudio(){
-  const lang=ST.lang||S.meta.lang||'en'; ST.lang=lang; const have=(S.meta.clips||{})[lang]||{};
-  const done=VOICE_KEYS.filter(k=>have[k]).length;
-  const row=k=>{ const tx=(T[lang]&&typeof T[lang][k]==='string')?T[lang][k]:T.en[k]; const take=ST.takes[lang+'/'+k]; const recNow=ST.rec&&ST.key===k;
-    return `<div class="vrow ${have[k]?'ok':''}"><div class="vtx"><b>${esc(tx)}</b><small>${esc(k)}${have[k]?' · ✓':''}</small></div>
-      <div class="vbtns">${have[k]||take?`<button class="vb" data-act="stPlay" data-k="${k}" aria-label="Play">${svg('speaker')}</button>`:''}
-      <button class="vb rec ${recNow?'on':''}" data-act="${recNow?'stStop':'stRec'}" data-k="${k}" aria-label="${recNow?'Stop':'Record'}">${recNow?'■':'●'}</button>
-      ${take?`<button class="vb save" data-act="stSave" data-k="${k}" ${ST.busy===k?'disabled':''}>${ST.busy===k?'…':'Save'}</button>`:''}</div></div>`; };
-  return proPage('Voice studio', `<p class="gsub">Record each line in a quiet room, holding the phone about a hand's width from the mouth. Speak warmly and a little slower than normal. Tap ● to start and ■ to stop, ▶ to listen, then Save. Saved lines play for every Paychase user in that language.</p>
-    <div class="wtools"><div class="seg">${LANGS.map(([c,n])=>`<button class="${lang===c?'on':''}" data-act="stLang" data-v="${c}">${esc(n)}</button>`).join('')}</div></div>
-    <p class="gsub"><b>${done} / ${VOICE_KEYS.length}</b> recorded in ${esc((LANGS.find(x=>x[0]===lang)||[])[1]||lang)}${studioMime()?'':' · this browser cannot record audio'}</p>
-    <div class="vlist">${VOICE_KEYS.map(row).join('')}</div>`, {back:'tab', backLabel:t('myShop')}).replace('data-act="tab"','data-act="tab" data-v="shop"');
-}
-Object.assign(A, {
-  stLang:(d)=>{ ST.lang=d.v; loadClips(d.v).then(()=>render()); render(); },
-  stRec:async(d)=>{
-    if(ST.rec) return; const mime=studioMime(); if(!mime){ toast('This browser cannot record audio'); return; }
-    try{
-      const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true, autoGainControl:true}});
-      const rec=new MediaRecorder(stream,{mimeType:mime, audioBitsPerSecond:64000}); const chunks=[];
-      rec.ondataavailable=e=>{ if(e.data && e.data.size) chunks.push(e.data); };
-      rec.onstop=()=>{ stream.getTracks().forEach(x=>x.stop()); const blob=new Blob(chunks,{type:mime.split(';')[0]}); ST.takes[ST.lang+'/'+d.k]={blob, url:URL.createObjectURL(blob), mime:mime.split(';')[0]}; ST.rec=null; ST.key=null; render(); };
-      ST.rec=rec; ST.key=d.k; rec.start(); render();
-      setTimeout(()=>{ if(ST.rec===rec) rec.stop(); }, 15000);   // a prompt never needs more than 15 seconds
-    }catch(e){ toast('Microphone not allowed'); }
-  },
-  stStop:()=>{ if(ST.rec) ST.rec.stop(); },
-  stPlay:(d)=>{ const take=ST.takes[ST.lang+'/'+d.k]; const src=take?take.url:clipUrl(ST.lang,d.k); if(!src) return; stopSpeak(); const a=new Audio(src); curAudio=a; a.play().catch(()=>toast('Cannot play this clip here')); },
-  stSave:async(d)=>{
-    const take=ST.takes[ST.lang+'/'+d.k]; if(!take || ST.busy) return; ST.busy=d.k; render();
-    try{
-      await ensureToken();
-      const r=await fetch(`${CLOUD.url}/storage/v1/object/voice/${ST.lang}/${d.k}.${extOf(take.mime)}`,{method:'POST', headers:{apikey:CLOUD.key, Authorization:'Bearer '+acct().access, 'Content-Type':take.mime, 'x-upsert':'true', 'cache-control':'3600'}, body:take.blob});
-      if(!r.ok){ const j=await r.json().catch(()=>({})); throw new Error(j.message||j.error||('HTTP '+r.status)); }
-      delete ST.takes[ST.lang+'/'+d.k]; await loadClips(ST.lang); toast('Saved');
-    }catch(e){ toast(String(e.message||e)); }
-    finally{ ST.busy=null; render(); }
-  },
-  goStudio:async()=>{ if(!(await isVoiceAdmin())){ toast('Voice studio is for Paychase voice admins'); return; } go({v:'studio'}); },
-});
-if(location.hash==='#studio') setTimeout(()=>A.goStudio(), 3000);
-
-
 /* ---------- Quick tour: coach marks shown once after set-up or sign-in ----------
    One idea per screen, big text, tap-to-hear, Next / Skip. It never blocks the app for long:
    it lives in its own layer (#tour) so re-renders underneath do not break it. */
@@ -8723,16 +8538,15 @@ function tourTarget(s){
 }
 function tourOpen(){
   if(S.tour) return;
-  S.tour={i:0}; stopSpeak();
+  S.tour={i:0}; 
   if(S.view.v!=='home'){ S.view={v:'home'}; render(); }
   window.scrollTo(0,0);
   tourDraw();
 }
 function tourClose(done){
-  if(!S.tour) return; S.tour=null; stopSpeak();
+  if(!S.tour) return; S.tour=null; 
   const el=document.getElementById('tour'); if(el){ el.classList.add('out'); setTimeout(()=>el.remove(),220); }
   saveMeta({tourDone:true});
-  if(done && allowed('sale') && !L.owing.length) speak(t('emptyBody'),'emptyBody');
 }
 function tourDraw(){
   if(!S.tour) return;
@@ -8750,7 +8564,7 @@ function tourDraw(){
   el.innerHTML=`${r?`<div class="thole" style="${hole}"></div>`:'<div class="tdim"></div>'}
     <div class="tcard ${cardPos==='center'?'mid':''}" style="${cardPos==='center'?'':cardPos}">
       ${s.end?`<div class="tlogo">${logoSvg(52)}</div>`:''}
-      <div class="tc-top"><span class="tstep">${esc(t('stepOf',i+1,steps.length))}</span>${sayBtn(`${t(s.k+'t')}. ${txt}`,'tour'+(i+1))}</div>
+      <div class="tc-top"><span class="tstep">${esc(t('stepOf',i+1,steps.length))}</span></div>
       <h2>${esc(t(s.k+'t'))}</h2><p>${esc(txt)}</p>
       <div class="tdots">${steps.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div>
       <div class="tacts">${s.end
@@ -8761,7 +8575,7 @@ function tourDraw(){
 }
 Object.assign(A, {
   tourStart:()=>{ buzz(6); if(document.querySelector('.drawer.open')) toggleDrawer(false); S.tour=null; tourOpen(); },
-  tourNext:()=>{ if(!S.tour) return; buzz(6); stopSpeak(); S.tour.i++; tourDraw(); },
+  tourNext:()=>{ if(!S.tour) return; buzz(6); S.tour.i++; tourDraw(); },
   tourEnd:()=>tourClose(false),
   tourSale:()=>{ tourClose(true); A.startCredit({}); },
 });
@@ -8789,7 +8603,7 @@ const TOUR_T = {
     tr6t:'Settings', tr6b:'Your business details, bank account, language, backup and PIN.',
     tr7t:'You are ready', tr7b:'Start by recording a sale on credit. You can replay this tour from Settings.',
     gMorning:'Good morning', gAfternoon:'Good afternoon', gEvening:'Good evening', totalOwed:'Total yet to recover',
-    langVoice:'Language & voice', display:'Text & appearance', payDetails:'Payment details', payToSub:'Shown on receipts and reminders so customers know where to pay.',
+    langVoice:'Language', display:'Text & appearance', payDetails:'Payment details', payToSub:'Shown on receipts and reminders so customers know where to pay.',
     bizSect:'Business', appSect:'App', dataSect:'Data & security', helpSect:'Help'},
   pcm:{cItemBought:'Wetin dem buy', cPaymentsMade:'Payments', cNoPayYet:'Dem never pay', cOfPay:a=>`part of ${a}`, cItemsCount:n=>`${n} tins wey dem buy`, cExtraPaid:'Extra money wey dem pay', cExtraSub:'E no join any item. E go count for di next one.', cShowAllItems:n=>`Show all ${n}`, cLeft:'remain', cPaidFor:'Pay for', cTxN:n=>`Transaction ${n}`, cTxCount:n=>n===1?'1 transaction':`${n} transactions`, cSale:'Sale', cFor:r=>`For ${r}`, cBought:'Wetin dem buy', cBalance:'Wetin remain', cMore:'More', cShowAll:n=>`Show all ${n}`, cNoTx:'No sale or payment yet.', cSearch:'Find customer name or phone', cResults:'Wetin I find', cNoPaid:'Nobody don pay finish yet.', fPaidUp:'Don pay finish', sRecent:'Di latest', sAZ:'Name A–Z', moneyToRecover:'Money wey I never collect back', toRecover:'To collect back', homeBg:'Home background', homeBgSub:'Colour wey blur, or plain clean background.', bgColour:'Colour', bgPlain:'Plain', tagline:'Di debt book wey dey help you collect your money.', introT:'Collect di money wey people owe you', introB:'Write every credit sale, record every payment, and send correct reminder when pay day reach.',
     i1t:'Write sale wey dem never pay', i1b:'Who buy, wetin dem buy, and how much remain.', i2t:'Record every payment', i2b:'Di balance go change by itself, e no go ever wrong.', i3t:'Send reminder wey get respect', i3b:'For WhatsApp or SMS. Nothing go send without you.',
@@ -8802,7 +8616,7 @@ const TOUR_T = {
     tr6t:'Settings', tr6b:'Your business details, bank account, language, backup and PIN.',
     tr7t:'You don ready', tr7b:'Start with one credit sale. You fit see dis tour again for Settings.',
     gMorning:'Good morning', gAfternoon:'Good afternoon', gEvening:'Good evening', totalOwed:'All di money wey remain',
-    langVoice:'Language and voice', display:'Text and how e be', payDetails:'Payment details', payToSub:'E go show for receipt and reminder so customer go know where to pay.',
+    langVoice:'Language', display:'Text and how e be', payDetails:'Payment details', payToSub:'E go show for receipt and reminder so customer go know where to pay.',
     bizSect:'Business', appSect:'App', dataSect:'Data and security', helpSect:'Help'},
   ha:{cItemBought:'Abin da aka saya', cPaymentsMade:'Biyan kuɗi', cNoPayYet:'Ba a biya ba tukuna', cOfPay:a=>`wani ɓangare na ${a}`, cItemsCount:n=>`Abubuwa ${n} da aka saya`, cExtraPaid:'Ƙarin kuɗin da aka biya', cExtraSub:'Ba a haɗa shi da wani abu ba.', cShowAllItems:n=>`Nuna duka ${n}`, cLeft:'ya rage', cPaidFor:'An biya don', cTxN:n=>`Ciniki na ${n}`, cTxCount:n=>`Ciniki ${n}`, cSale:'Siyarwa', cFor:r=>`Don ${r}`, cBought:'An saya', cBalance:'Ragowa', cMore:'Ƙari', cShowAll:n=>`Nuna duka ${n}`, cNoTx:'Babu siyarwa ko biya tukuna.', cSearch:'Nemi suna ko lambar waya', cResults:'Sakamakon nema', cNoPaid:'Babu wanda ya biya duka tukuna.', fPaidUp:'An biya duka', sRecent:'Na baya-bayan nan', sAZ:'Suna A–Z', moneyToRecover:'Kuɗin da ban karɓo ba tukuna', toRecover:'Don karɓowa', homeBg:'Bango na gida', homeBgSub:'Launuka masu dushewa, ko bango mai tsabta.', bgColour:'Mai launi', bgPlain:'Fari', tagline:'Littafin bashi da ke taimaka maka ka karɓi kuɗinka.', introT:'Karɓi kuɗin da mutane ke binka', introB:'Rubuta kowace siyarwa ta bashi, rubuta kowane biya, kuma aika tunatarwa mai ladabi a ranar biya.',
     i1t:'Rubuta siyarwa ta bashi', i1b:'Wa ya saya, me, da nawa ya rage.', i2t:'Rubuta kowane biya', i2b:'Ragowar yana gyara kansa, koyaushe daidai.', i3t:'Aika tunatarwa mai ladabi', i3b:'Ta WhatsApp ko SMS. Ba abin da za a aika ba tare da kai ba.',
@@ -8859,9 +8673,9 @@ const TOUR_T = {
 };
 for(const k in TOUR_T) if(T[k]) Object.assign(T[k], TOUR_T[k]);
 /* Quick guide v2 strings */
-Object.assign(T.en,{trQAt:'Start here', trQAb:'New sale, Say it and Payment are always on Home. Tap Say it and just tell Paychase what happened.', tr2b:'Everything else is in the menu: Customers, Broadcast, Money out, Ready for you and more.'});
-if(T.pcm) Object.assign(T.pcm,{trQAt:'Start from here', trQAb:'New sale, Talk am and Payment dey for Home every time. Touch Talk am and tell Paychase wetin happen.'});
-if(T.fr) Object.assign(T.fr,{trQAt:'Commencez ici', trQAb:'Nouvelle vente, Dites-le et Paiement sont toujours sur l’accueil.'});
+Object.assign(T.en,{trQAt:'Start here', trQAb:'New sale and Payment are always on Home, on the orange card.', tr2b:'Everything else is in the menu: Customers, Broadcast, Money out, Ready for you and more.'});
+if(T.pcm) Object.assign(T.pcm,{trQAt:'Start from here', trQAb:'New sale and Payment dey for Home every time, for the orange card.'});
+if(T.fr) Object.assign(T.fr,{trQAt:'Commencez ici', trQAb:'Nouvelle vente et Paiement sont toujours sur l’accueil, sur la carte orange.'});
 Object.assign(T.en,{g1b:'Open the menu and tap New sale. Choose the customer, what they bought and the full price.', g3b:'On pay day, Notifications and a pop-up show you who to remind.', g5b:'When money comes, open the menu and tap Payment. For a transfer, check the alert entered first.', periodL:'Period'});
 if(T.pcm) T.pcm.periodL='Time'; if(T.fr) T.fr.periodL='Période'; if(T.ha) T.ha.periodL='Lokaci'; if(T.yo) T.yo.periodL='Àkókò'; if(T.ig) T.ig.periodL='Oge';
 if(T.en) Object.assign(T.en, {"gHero": "Paychase in two minutes", "gHeroB": "Learn these steps once. After that, Paychase remembers who owes you and when.", "gSecBasics": "The everyday steps", "gSecFind": "Find your way", "gSecMore": "Get paid faster", "gSecSafe": "Keep your records safe", "gShow": "Show me", "gFoot": "You can replay the quick tour any time from Settings → Help.", "f1t": "To recover", "f1b": "Everyone who owes you. Search a name, then tap it to see each item bought and the payments made for it.", "f4t": "Share invoices and receipts", "f4b": "Open a customer, then tap Share invoice under an item, or the share button beside a payment.", "f2t": "Notifications", "f2b": "Pay days, transfer alerts to check, and anything that needs you today.", "f3t": "My business", "f3b": "Money in, money out and the money at hand, for today, this week or this month.", "m1t": "Paystack payment link", "m1b": "When you record a payment, choose Paystack to send a link or QR code. It is marked paid by itself when the money arrives.", "m2t": "Money out", "m2b": "Record what you spend, so the money at hand is always right.", "m3t": "Every sale", "m3b": "See all sales, what was paid on each one and what is still owed.", "s1t": "Back up your records", "s1b": "Settings → Backup. Save a copy often, or sign in so your records stay safe on every device.", "s2t": "Lock with a PIN", "s2b": "Settings → PIN lock keeps your records private if someone else picks up your phone.", "s3t": "Nothing happens without you", "s3b": "Paychase never messages a customer by itself and never says money arrived unless you confirm it."});
@@ -9415,7 +9229,6 @@ function viewBrief(){
         <button class="bmini" data-act="composeFirm" data-pid="${p.id}">${esc(t('remind'))}</button></div>`).join('')}</div>`:''}
     <p class="ghead">${esc(t('bToolsH'))}</p>
     <div class="sgroup">
-      ${allowed('sale')||allowed('pay')?setRow({act:'goSay', icon:'mic', sf:1, c:'#FF3B30', label:t('vSayRow'), sub:t('vSaySub')}):''}
       ${setRow({act:'goReply', icon:'reply', c:'#5856D6', label:t('pkRow'), sub:t('pkRowSub')})}
       ${allowed('pay')?setRow({act:'goAlert', icon:'bank', c:'#007AFF', label:t('arT'), sub:t('arSub')}):''}
       ${allowed('money')?setRow({act:'cashOpen', icon:'cash', c:'#34C759', label:t('ccT'), sub:cc?t('ccDone',fmt(cc.counted)):t('ccSub'), value:cc?'':fmt(cash.expected)}):''}
@@ -9560,9 +9373,9 @@ document.addEventListener('input', e=>{ const k=e.target.dataset.in;
 function shareIn(){ try{ const q=new URLSearchParams(location.search); const x=[q.get('text'),q.get('title')].filter(Boolean).join('\n'); if(!x) return;
     history.replaceState(null,'',location.pathname); const go2=()=>{ if(S.meta&&S.meta.onboarded&&L){ A.goAlert({text:x}); } else setTimeout(go2,400); }; setTimeout(go2,600); }catch(e){} }
 setTimeout(()=>shareIn(),0);
-/* Home-screen shortcuts (long-press the Paychase icon): Say it / New sale open straight there */
-function launchShortcut(){ try{ const q=new URLSearchParams(location.search); const k=q.has('say')?'say':q.has('sale')?'sale':''; if(!k) return;
-    history.replaceState(null,'',location.pathname); const go2=(n)=>{ if(S.meta&&S.meta.onboarded&&L&&!S.locked){ if(k==='say'){ A.goSay(); setTimeout(()=>{ if(S.view.v==='say') micStart(true); },500); } else if(allowed('sale')) A.startCredit({}); } else if(n<150) setTimeout(()=>go2(n+1),400); }; setTimeout(()=>go2(0),600); }catch(e){} }
+/* Home-screen shortcut (long-press the Paychase icon): New sale opens straight there */
+function launchShortcut(){ try{ const q=new URLSearchParams(location.search); const k=q.has('sale')?'sale':''; if(!k) return;
+    history.replaceState(null,'',location.pathname); const go2=(n)=>{ if(S.meta&&S.meta.onboarded&&L&&!S.locked){ if(allowed('sale')) A.startCredit({}); } else if(n<150) setTimeout(()=>go2(n+1),400); }; setTimeout(()=>go2(0),600); }catch(e){} }
 setTimeout(()=>launchShortcut(),0);
 
 /* ---------- Strings ---------- */
@@ -9839,46 +9652,6 @@ function applyDraft(d){
   render();
 }
 
-/* ---------- "Say it" screen ---------- */
-const SR_LANG={en:'en-NG', pcm:'en-NG', ha:'ha-NG', yo:'yo-NG', ig:'ig-NG', fr:'fr-FR'};
-function hasSR(){ return !!(window.SpeechRecognition||window.webkitSpeechRecognition); }
-function draftRows(d){
-  const p=d.customer_id&&L.P[d.customer_id];
-  const row=(l,v,cls='')=>`<div class="srow2 static"><span class="sl2">${esc(l)}</span><span class="sv ${cls}">${v}</span></div>`;
-  const who=p?`${esc(personLabel(p))} <small class="vtag">${esc(t('vSaved'))}</small>`:(d.customer_name?`${esc(d.customer_name)} <small class="vtag new">${esc(t('vNew'))}</small>`:`<span class="miss">${esc(t('vMissing'))}</span>`);
-  const fix=(d.kind==='sale'||d.kind==='payment')?`<div class="srow2 static col vfix">${d.heard?`<small class="vheard">${esc(t('vHeardAs',d.heard))}</small>`:''}<span class="vfixq">${esc(p?t('vNotRight'):t('vIsIt'))}</span>
-      <div class="vchips">${(d.alts||[]).filter(id=>L.P[id]).map(id=>`<button data-act="vPickCust" data-id="${id}">${esc(personLabel(L.P[id]))}</button>`).join('')}<button class="more" data-act="vChooseCust">${esc(t('vChoose'))}</button>${p&&d.heardNew?`<button data-act="vPickCust" data-id="">${esc(t('vNewNamed',d.heardNew))}</button>`:''}</div></div>`:'';
-  const N=v=>v==null?`<span class="miss">${esc(t('vMissing'))}</span>`:esc(fmt(Math.round(v)*100));
-  if(d.kind==='payment') return row(t('vType'),esc(t('payment')))+row(t('vWho'),who)+fix+row(t('arAmtL'),N(d.paid_naira),'num okc')+row(t('vHow'),esc(d.method==='Transfer'?t('transfer'):d.method==='Other'?t('other'):t('cash')));
-  if(d.kind==='sale'){ const bal=d.total_naira!=null&&d.paid_naira!=null?Math.max(0,d.total_naira-d.paid_naira):null;
-    return row(t('vType'),esc(t('newSale')))+row(t('vWho'),who)+fix+row(t('vWhat'),d.description?esc(d.description):`<span class="miss">${esc(t('vMissing'))}</span>`)
-      +((d.items||[]).filter(i=>i.desc).map(i=>row('  · '+(i.qty>1?i.qty+' × ':'')+i.desc, i.price_naira?esc(fmt(Math.round(i.price_naira*(i.qty||1))*100)):'')).join(''))
-      +row(t('fullPrice'),N(d.total_naira),'num')+row(t('vPaidNow'),N(d.paid_naira),'num')+(bal?row(t('cBalance'),esc(fmt(bal*100)),'num owe'):'')+(bal?row(t('payBy'),d.due_date?esc(fmtDate(d.due_date,true)):esc(t('noDate'))):''); }
-  return row(t('vType'),`<span class="miss">${esc(t('vUnknown'))}</span>`);
-}
-function viewSay(){
-  const V=S.V=S.V||{text:'', draft:null, listening:false};
-  const d=V.draft;
-  return `<section class="page nodock saypg ssec">
-    ${navBar({back:'sayBack', backLabel:t('back'), title:t('vT'), hide:true})}${largeTitle(t('vT'))}
-    <p class="csub">${esc(t('vSub'))}</p>
-    <div class="vmicwrap"><button class="vmic ${V.listening?'on':''}" data-act="${V.listening||V.wantListen?'micStop':'micStart'}" aria-label="${esc(V.listening?t('vStop'):t('vStart'))}">${V.listening?'<span class="vstop"></span>':sfIcon('mic')}</button>
-      <p class="vhint ${V.err?'err':''}">${esc(V.err?t('vErr_'+(['not-allowed','service-not-allowed','network','no-speech','nostart','audio-capture'].includes(V.err)?V.err.replace(/-/g,''):'other')):V.busy?t('vReading'):V.listening?t('vListening'):(hasSR()||cloudListen())?t('vTap'):t('vNoSR'))}</p>
-      ${cloudListen()?`<span class="vcloud">${esc(t('vCloudOn'))}</span>`:''}</div>
-    <div class="card vbox"><textarea id="vtext" class="inp" rows="3" placeholder="${esc(t('vPh'))}" data-in="vtext">${esc(V.text)}</textarea>
-      <button class="btn block" data-act="vRead" ${V.text.trim()?'':'disabled'}>${sfIcon('spark')}${esc(V.busy?t('vReading'):t('vRead'))}</button></div>
-    ${d?`<p class="ghead">${esc(t('vUnderstood'))} <span class="dmode">${esc(d.basic?t('vBasic'):t('vSmart'))}</span></p>${d.cleaned&&d.cleaned!==V.text.trim()?`<p class="vclean">“${esc(d.cleaned)}”</p>`:''}
-      <div class="sgroup">${draftRows(d)}</div>
-      ${V.pick?`<p class="ghead">${esc(t('vChoose'))}</p><label class="osearch">${svg('search')}<input type="search" placeholder="${esc(t('custSearch'))}" value="${esc(V.pq||'')}" data-in="vpq" autocomplete="off" data-autofocus></label><div class="sgroup" id="vplist">${vPickRows()}</div>`:''}
-      ${d.unclear?`<p class="gfoot warnc">${esc(t('vUnclear'))}</p>`:''}
-      ${d.kind==='unknown'?'':`<div class="bcgo"><button class="btn block" data-act="vApply">${svg('check')}${esc(t('vApply'))}</button><p class="gfoot" style="margin:8px 4px 0">${esc(t('vApplyNote'))}</p></div>`}`
-    :`<p class="ghead">${esc(t('vExamples'))}</p><div class="sgroup vex">${['vEx1','vEx2','vEx3'].map(k=>`<button class="srow2" data-act="vExample" data-k="${k}"><span class="sl2">“${esc(t(k))}”</span></button>`).join('')}</div>`}
-    ${!canSmart()?`<p class="gfoot">${esc(t(typeof linked==='function'&&linked()?'vSmartPro':'vSmartSign'))}</p>`:S.smartOff?`<p class="gfoot">${esc(t('vSmartSoon'))}</p>`:''}
-  </section>`;
-}
-
-function vPickRows(){ const q=(S.V.pq||'').trim(); const list=customers().filter(p=>!q||matches(p,q)).sort((a,b)=>b.lastAct-a.lastAct).slice(0,40);
-  return list.map(p=>`<button class="crow3" data-act="vPickCust" data-id="${p.id}"><span class="avs">${avatar(p)}</span><span class="cl3"><b>${esc(personLabel(p))}</b><small>${esc(p.phone||'')}</small></span>${svg('chev','dchev')}</button>`).join('')||`<p class="cempty">${esc(t('noMatch'))}</p>`; }
 /* ---------- Promise keeper ---------- */
 function promisesOf(p){ return [...S.recs.values()].filter(r=>r.t==='promise' && r.personId===p.id).sort((a,b)=>b.at-a.at); }
 function brokenPromises(){
@@ -9911,126 +9684,8 @@ function viewReply(){
   </section>`;
 }
 
-/* ---------- Listening ----------
-   Browsers stop listening after each pause and some phones never fire again after the first
-   session. So: one short session at a time, restarted automatically until the owner taps Stop
-   (or two silent sessions in a row), the old session always aborted first, the animation only
-   on when the phone really started, and a clear message if the microphone did not start.
-   When cloud listening is switched on (Pro + keys), the audio itself is recorded and sent for
-   transcription that knows Nigerian accents and the customers' names. */
-let REC=null, MREC=null;
-/* v62 engine. What went wrong before on Android: each tap (and each restart) made a new recogniser
-   while the phone's speech service was still closing the last one, 120 ms later. The service
-   then hears less and less, and in the end never starts. Now:
-   • one engine at a time: a new session never starts until the last one has fully ended
-     (onend), with a 450 ms gap so the phone can release the microphone;
-   • the spoken reply ("I heard a new sale") is silenced and finished before listening starts;
-   • a stuck engine is reset once on its own before any error is shown;
-   • every tap starts a fresh recording (the old text no longer piles up);
-   • leaving the page or the app always releases the microphone. */
-function micUI(){ const b=document.querySelector('.vmic'); const h=document.querySelector('.vhint'); const V=S.V; if(!V) return;
-  if(b){ b.classList.toggle('on', !!V.listening); b.dataset.act=V.listening||V.wantListen?'micStop':'micStart'; }
-  if(h) h.textContent = V.err ? t('vErr_'+(['not-allowed','service-not-allowed','network','no-speech','nostart','audio-capture'].includes(V.err)?V.err.replace(/-/g,''):'other')) : V.busy ? t('vReading') : V.listening ? t('vListening') : V.wantListen ? t('vStarting') : (hasSR()||cloudListen()?t('vTap'):t('vNoSR'));
-  const el=$('#vtext'); if(el && (V.listening||V.wantListen)) el.value=V.text; const r=document.querySelector('[data-act="vRead"]'); if(r) r.disabled=!V.text.trim(); }
-const ENG={busy:false, endedAt:0, next:null, noPhrases:false, guard:null};
-function engFree(fn){ /* run fn once the previous session has fully ended */
-  const go=()=>{ const wait=Math.max(0, 450-(Date.now()-ENG.endedAt)); setTimeout(fn, wait); };
-  if(!ENG.busy) return go();
-  ENG.next=go; clearTimeout(ENG.guard);
-  ENG.guard=setTimeout(()=>{ if(ENG.busy){ ENG.busy=false; ENG.endedAt=Date.now(); REC=null; const n=ENG.next; ENG.next=null; n&&n(); } }, 2500);
-}
-function engEnded(){ ENG.busy=false; ENG.endedAt=Date.now(); clearTimeout(ENG.guard); const n=ENG.next; ENG.next=null; if(n) n(); }
-function ttsQuiet(fn){ stopSpeak(); let k=0; const tick=()=>{ const busy='speechSynthesis' in window && (speechSynthesis.speaking||speechSynthesis.pending); if(busy && k++<10){ try{ speechSynthesis.cancel(); }catch(e){} return setTimeout(tick,100); } setTimeout(fn, busy||k?250:0); }; tick(); }
-function micStart(auto){
-  const V=S.V; if(!V) return; V.err=''; V.draft=null; V.alts=[]; V.text=''; V.auto=!!auto;
-  if(cloudListen()) return recStart();
-  const SRc=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SRc){ const x=$('#vtext'); if(x) x.focus(); return; }
-  V.wantListen=true; V.silent=0; V.finals=[]; V.started=Date.now(); V.retried=false; V.run=(V.run||0)+1; buzz(12); micUI();
-  if(REC){ const old=REC; old.__dead=true; try{ old.abort(); }catch(e){} }
-  const run=V.run; ttsQuiet(()=>engFree(()=>{ if(S.V===V && V.wantListen && V.run===run) srSession(SRc); }));
-}
-function srSession(SRc){
-  const V=S.V; if(!V||!V.wantListen) return; const run=V.run;
-  let r; try{ r=new SRc(); }catch(e){ V.err='nostart'; V.wantListen=false; render(); return; }
-  REC=r; let got=false, sess='', inter='', started=false;
-  r.lang=SR_LANG[S.meta.lang]||'en-NG'; r.interimResults=true; r.continuous=false; r.maxAlternatives=5;
-  if(!ENG.noPhrases){ try{ if(window.SpeechRecognitionPhrase && 'phrases' in r) r.phrases=customers().map(p=>p.name).filter(Boolean).slice(0,80).map(n=>new SpeechRecognitionPhrase(n,5)); }catch(e){ ENG.noPhrases=true; } }
-  const live=()=>REC===r && !r.__dead && S.V===V && V.run===run;
-  r.onstart=()=>{ started=true; if(!live()) return; V.listening=true; micUI(); };
-  r.onresult=e=>{ if(!live()) return; sess=''; inter=''; for(let i=0;i<e.results.length;i++){ const x=e.results[i][0].transcript; if(e.results[i].isFinal){ sess+=x+' '; for(let k=1;k<e.results[i].length;k++) V.alts.push(e.results[i][k].transcript); } else inter+=x; }
-    got=true; V.text=[...V.finals, sess.trim(), inter.trim()].filter(Boolean).join(' '); micUI(); };
-  r.onerror=e=>{ const er=e&&e.error; if(er==='phrases-not-supported'){ ENG.noPhrases=true; r.__retry=true; return; } if(!live()) return;
-    if(['not-allowed','service-not-allowed','audio-capture'].includes(er)){ V.wantListen=false; V.err=er; }
-    else if(er==='network'){ V.err='network'; } /* no-speech and aborted are normal between sentences */ };
-  r.onend=()=>{ clearTimeout(r.__wd); const was=live(); if(REC===r) REC=null; if(!r.__ended){ r.__ended=true; engEnded(); }
-    if(!was) return; V.listening=false;
-    if(r.__retry){ return engFree(()=>{ if(S.V===V && V.wantListen && V.run===run) srSession(SRc); }); }
-    const add=(sess||inter).trim(); if(add) V.finals.push(add); V.text=V.finals.join(' ');
-    if(got) V.silent=0; else if(started) V.silent++;
-    const keep=V.wantListen && V.silent<(V.finals.length?1:2) && Date.now()-V.started<90000 && V.err!=='network' && !V.err;
-    if(keep){ micUI(); engFree(()=>{ if(S.V===V && V.wantListen && V.run===run) srSession(SRc); }); return; }
-    V.wantListen=false; if(!V.text.trim() && !V.err && !V.auto) V.err='no-speech'; render(); if(V.text.trim() && !V.draft) A.vRead(); };
-  ENG.busy=true;
-  try{ r.start(); }catch(e){ ENG.busy=false; REC=null; return stuck(SRc, V, run); }
-  /* Watchdog: the phone never said it started → reset once by itself, then say so */
-  r.__wd=setTimeout(()=>{ if(REC===r && !started){ r.__dead=true; try{ r.abort(); }catch(e){} REC=null; r.__ended=true; engEnded(); stuck(SRc, V, run); } }, 5000);
-}
-function stuck(SRc, V, run){
-  if(S.V!==V || V.run!==run || !V.wantListen) return;
-  if(!V.retried && !V.text){ V.retried=true; ENG.endedAt=Date.now()+400; return engFree(()=>{ if(S.V===V && V.wantListen && V.run===run) srSession(SRc); }); }
-  V.wantListen=false; V.listening=false; if(!V.text.trim()) V.err=V.auto?'':'nostart'; render(); if(V.text.trim()) A.vRead();
-}
-function micStop(){ const V=S.V; const was=!!(V&&(V.wantListen||V.listening)); if(V) V.wantListen=false; if(!was && !MREC && !REC) return; if(MREC){ try{ MREC.stop(); }catch(e){} return; }
-  if(REC && V && V.listening){ try{ REC.stop(); }catch(e){} return; }
-  /* tapped Stop before the phone started listening: cancel the start and free the button */
-  if(V){ V.run=(V.run||0)+1; V.listening=false; } if(REC){ const r=REC; r.__dead=true; try{ r.abort(); }catch(e){} }
-  if(V && V.text.trim() && !V.draft && !V.busy) A.vRead(); else micUI(); }
-function micRelease(){ const V=S.V; if(V){ V.wantListen=false; V.listening=false; V.run=(V.run||0)+1; } if(MREC){ try{ MREC.stop(); }catch(e){} } if(REC){ const r=REC; r.__dead=true; try{ r.abort(); }catch(e){} } }
-document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') micRelease(); });
-
-/* Cloud listening: record the audio, transcribe with names as hints, then understand it */
-function cloudListen(){ return canSmart() && navigator.onLine && S.cloudSTT===true && !!(navigator.mediaDevices&&window.MediaRecorder); }
-async function cloudProbe(){ if(!canSmart() || S.cloudSTT!=null) return; try{ const r=await api('/functions/v1/listen',{method:'POST', body:{business_id:acct().bid, ping:true}}); S.cloudSTT=!!(r&&r.ok&&r.stt); S.cloudAI=!!(r&&r.ai); }catch(e){ S.cloudSTT=false; } }
-async function recStart(){
-  const V=S.V; let stream;
-  try{ stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true, channelCount:1}}); }catch(e){ V.err='not-allowed'; render(); return; }
-  const mime=['audio/webm;codecs=opus','audio/ogg;codecs=opus','audio/mp4','audio/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'';
-  const chunks=[]; const mr=new MediaRecorder(stream, mime?{mimeType:mime, audioBitsPerSecond:32000}:{}); MREC=mr;
-  mr.ondataavailable=e=>{ if(e.data&&e.data.size) chunks.push(e.data); };
-  mr.onstart=()=>{ V.listening=true; V.wantListen=true; micUI(); };
-  mr.onstop=async()=>{ MREC=null; stream.getTracks().forEach(t2=>t2.stop()); V.listening=false; V.wantListen=false; V.busy=true; render();
-    try{ const blob=new Blob(chunks,{type:mr.mimeType||mime||'audio/webm'}); if(blob.size<1500){ V.busy=false; V.err='no-speech'; render(); return; }
-      const b64=await new Promise((res,rej)=>{ const fr=new FileReader(); fr.onload=()=>res(String(fr.result).split(',')[1]); fr.onerror=rej; fr.readAsDataURL(blob); });
-      const owing=new Set(L.owing.map(p=>p.id));
-      const cs=customers().sort((a,b)=>b.lastAct-a.lastAct).slice(0,300).map(p=>({id:p.id, name:personLabel(p), owes:owing.has(p.id)?fmt(p.balance):''}));
-      const r=await api('/functions/v1/listen',{method:'POST', body:{business_id:acct().bid, audio:b64, mime:blob.type, lang:S.meta.lang, today:today(), customers:cs}});
-      if(r && r.ok){ V.text=(r.transcript||'').trim(); let d=r.draft; if(d){ if(d.customer_id && !L.P[d.customer_id]) d.customer_id=null; if(!d.customer_id){ const ms=customerMatches([d.customer_name||'', V.text],3); d.alts=ms.map(m=>m.p.id); if(d.customer_name) d.heardNew=d.customer_name; } else d.alts=customerMatches([V.text],3).map(m=>m.p.id).filter(id=>id!==d.customer_id); }
-        V.draft = d || ruleDraft(V.text,'any'); }
-      else { V.err='network'; }
-    }catch(e){ console.warn(e); V.err='network'; }
-    V.busy=false; render(); if(V.draft && V.draft.kind!=='unknown') speak(V.draft.kind==='payment'?t('vHeardPay'):t('vHeardSale')); };
-  mr.start(250); setTimeout(()=>{ if(MREC===mr) micStop(); }, 90000);
-}
-
 /* ---------- Actions ---------- */
 Object.assign(A, {
-  goSay:()=>{ buzz(6); if(document.querySelector('.drawer.open')) toggleDrawer(false); S.V={text:'', draft:null, listening:false, alts:[]}; go({v:'say'}); cloudProbe(); },
-  sayBack:()=>{ micRelease(); goBack(); },
-  micStart:()=>micStart(false),
-  micStop:()=>micStop(),
-  vExample:(d)=>{ S.V.text=t(d.k); A.vRead(); },
-  vRead:async()=>{ const V=S.V; if(!V.text.trim()) return; A.micStop(); V.busy=true; render(); V.draft=await readText(V.text,'any'); V.busy=false; render();
-    if(V.draft && V.draft.kind!=='unknown') speak(V.draft.kind==='payment'?t('vHeardPay'):t('vHeardSale')); },
-  vChooseCust:()=>{ S.V.pick=!S.V.pick; S.V.pq=''; render(); },
-  vPickCust:async(d)=>{ const V=S.V, dr=V&&V.draft; if(!dr) return;
-    if(!d.id){ dr.customer_id=null; dr.customer_name=dr.heardNew; dr.heard=''; V.pick=false; render(); return; }
-    const p=L.P[d.id]; if(!p) return;
-    /* Learn: next time the same misheard word points to this customer */
-    const heard=(dr.heard||dr.heardNew||'').toLowerCase().trim();
-    if(heard && heard.length>=3 && !nameKeys(p).includes(deacc(heard))){ const old=(p.info&&p.info.heard)||[]; if(!old.includes(heard)) await saveCinfo(p.id,{heard:[heard,...old].slice(0,6)}); }
-    dr.customer_id=p.id; dr.customer_name=personLabel(p); dr.heard=''; dr.alts=(dr.alts||[]).filter(x=>x!==p.id); V.pick=false; render(); toast(t('vLearned',personLabel(p))); },
-  vApply:()=>{ const d=S.V&&S.V.draft; if(!d) return; applyDraft(d); },
   goReply:(d)=>{ buzz(6); S.RP={text:(d&&d.text)||'', pid:(d&&d.pid)||null, draft:null, q:''}; if(S.RP.text && !S.RP.pid){ const s=findCustomer(S.RP.text); if(s&&s.balance) S.RP.pid=s.id; } go({v:'reply'}); if(S.RP.text && S.RP.pid) A.pkRead(); },
   pkPaste:async()=>{ try{ const x=await navigator.clipboard.readText(); if(x){ S.RP.text=x; if(!S.RP.pid){ const s=findCustomer(x); if(s&&s.balance) S.RP.pid=s.id; } render(); } }catch(e){ toast(t('arPasteNo')); } },
   pkWho:(d)=>{ S.RP.pid=d.id||null; S.RP.draft=null; render(); if(S.RP.pid && S.RP.text.trim()) A.pkRead(); },

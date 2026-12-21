@@ -116,7 +116,6 @@ async function refreshMembership(){
   const list=await rpc('my_businesses'); const a=acct();
   const b=(list||[]).find(x=>x.business_id===a.bid);
   if(!b){ await saveMeta({acct:{...a, role:null, removed:true}}); throw new Error('no access'); }
-  isVoiceAdmin();
   await saveMeta({acct:{...a, role:b.role, name:b.display_name||a.name||'', bizName:b.name, plan:b.plan, trialPlan:b.trial_plan, trialUntil:b.trial_until, trialUsed:b.trial_used, periodEnd:b.current_period_end, removed:false}});
 }
 async function pushRecs(){
@@ -280,7 +279,7 @@ async function startPlink(payId){
       if(S.modal && S.modal.kind==='plink'){ S.modal.url=res.url; render(); }
     }catch(e){ console.error(e); S.modal={kind:'msg', title:t('linkFail'), body:String(e.message||'')}; render(); return; }
   }
-  clearInterval(plinkPoll); plinkPoll=setInterval(async()=>{ if(!S.modal || S.modal.kind!=='plink'){ clearInterval(plinkPoll); return; } await syncNow(); const z=L.pays[payId]; if(z && z.state==='Confirmed'){ clearInterval(plinkPoll); buzz(40); speak(t('linkPaid')); render(); } }, 5000);
+  clearInterval(plinkPoll); plinkPoll=setInterval(async()=>{ if(!S.modal || S.modal.kind!=='plink'){ clearInterval(plinkPoll); return; } await syncNow(); const z=L.pays[payId]; if(z && z.state==='Confirmed'){ clearInterval(plinkPoll); buzz(40); render(); } }, 5000);
 }
 
 /* ---------- Actions ---------- */

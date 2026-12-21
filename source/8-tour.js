@@ -20,16 +20,15 @@ function tourTarget(s){
 }
 function tourOpen(){
   if(S.tour) return;
-  S.tour={i:0}; stopSpeak();
+  S.tour={i:0}; 
   if(S.view.v!=='home'){ S.view={v:'home'}; render(); }
   window.scrollTo(0,0);
   tourDraw();
 }
 function tourClose(done){
-  if(!S.tour) return; S.tour=null; stopSpeak();
+  if(!S.tour) return; S.tour=null; 
   const el=document.getElementById('tour'); if(el){ el.classList.add('out'); setTimeout(()=>el.remove(),220); }
   saveMeta({tourDone:true});
-  if(done && allowed('sale') && !L.owing.length) speak(t('emptyBody'),'emptyBody');
 }
 function tourDraw(){
   if(!S.tour) return;
@@ -47,7 +46,7 @@ function tourDraw(){
   el.innerHTML=`${r?`<div class="thole" style="${hole}"></div>`:'<div class="tdim"></div>'}
     <div class="tcard ${cardPos==='center'?'mid':''}" style="${cardPos==='center'?'':cardPos}">
       ${s.end?`<div class="tlogo">${logoSvg(52)}</div>`:''}
-      <div class="tc-top"><span class="tstep">${esc(t('stepOf',i+1,steps.length))}</span>${sayBtn(`${t(s.k+'t')}. ${txt}`,'tour'+(i+1))}</div>
+      <div class="tc-top"><span class="tstep">${esc(t('stepOf',i+1,steps.length))}</span></div>
       <h2>${esc(t(s.k+'t'))}</h2><p>${esc(txt)}</p>
       <div class="tdots">${steps.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div>
       <div class="tacts">${s.end
@@ -58,7 +57,7 @@ function tourDraw(){
 }
 Object.assign(A, {
   tourStart:()=>{ buzz(6); if(document.querySelector('.drawer.open')) toggleDrawer(false); S.tour=null; tourOpen(); },
-  tourNext:()=>{ if(!S.tour) return; buzz(6); stopSpeak(); S.tour.i++; tourDraw(); },
+  tourNext:()=>{ if(!S.tour) return; buzz(6); S.tour.i++; tourDraw(); },
   tourEnd:()=>tourClose(false),
   tourSale:()=>{ tourClose(true); A.startCredit({}); },
 });
@@ -86,7 +85,7 @@ const TOUR_T = {
     tr6t:'Settings', tr6b:'Your business details, bank account, language, backup and PIN.',
     tr7t:'You are ready', tr7b:'Start by recording a sale on credit. You can replay this tour from Settings.',
     gMorning:'Good morning', gAfternoon:'Good afternoon', gEvening:'Good evening', totalOwed:'Total yet to recover',
-    langVoice:'Language & voice', display:'Text & appearance', payDetails:'Payment details', payToSub:'Shown on receipts and reminders so customers know where to pay.',
+    langVoice:'Language', display:'Text & appearance', payDetails:'Payment details', payToSub:'Shown on receipts and reminders so customers know where to pay.',
     bizSect:'Business', appSect:'App', dataSect:'Data & security', helpSect:'Help'},
   pcm:{cItemBought:'Wetin dem buy', cPaymentsMade:'Payments', cNoPayYet:'Dem never pay', cOfPay:a=>`part of ${a}`, cItemsCount:n=>`${n} tins wey dem buy`, cExtraPaid:'Extra money wey dem pay', cExtraSub:'E no join any item. E go count for di next one.', cShowAllItems:n=>`Show all ${n}`, cLeft:'remain', cPaidFor:'Pay for', cTxN:n=>`Transaction ${n}`, cTxCount:n=>n===1?'1 transaction':`${n} transactions`, cSale:'Sale', cFor:r=>`For ${r}`, cBought:'Wetin dem buy', cBalance:'Wetin remain', cMore:'More', cShowAll:n=>`Show all ${n}`, cNoTx:'No sale or payment yet.', cSearch:'Find customer name or phone', cResults:'Wetin I find', cNoPaid:'Nobody don pay finish yet.', fPaidUp:'Don pay finish', sRecent:'Di latest', sAZ:'Name A–Z', moneyToRecover:'Money wey I never collect back', toRecover:'To collect back', homeBg:'Home background', homeBgSub:'Colour wey blur, or plain clean background.', bgColour:'Colour', bgPlain:'Plain', tagline:'Di debt book wey dey help you collect your money.', introT:'Collect di money wey people owe you', introB:'Write every credit sale, record every payment, and send correct reminder when pay day reach.',
     i1t:'Write sale wey dem never pay', i1b:'Who buy, wetin dem buy, and how much remain.', i2t:'Record every payment', i2b:'Di balance go change by itself, e no go ever wrong.', i3t:'Send reminder wey get respect', i3b:'For WhatsApp or SMS. Nothing go send without you.',
@@ -99,7 +98,7 @@ const TOUR_T = {
     tr6t:'Settings', tr6b:'Your business details, bank account, language, backup and PIN.',
     tr7t:'You don ready', tr7b:'Start with one credit sale. You fit see dis tour again for Settings.',
     gMorning:'Good morning', gAfternoon:'Good afternoon', gEvening:'Good evening', totalOwed:'All di money wey remain',
-    langVoice:'Language and voice', display:'Text and how e be', payDetails:'Payment details', payToSub:'E go show for receipt and reminder so customer go know where to pay.',
+    langVoice:'Language', display:'Text and how e be', payDetails:'Payment details', payToSub:'E go show for receipt and reminder so customer go know where to pay.',
     bizSect:'Business', appSect:'App', dataSect:'Data and security', helpSect:'Help'},
   ha:{cItemBought:'Abin da aka saya', cPaymentsMade:'Biyan kuɗi', cNoPayYet:'Ba a biya ba tukuna', cOfPay:a=>`wani ɓangare na ${a}`, cItemsCount:n=>`Abubuwa ${n} da aka saya`, cExtraPaid:'Ƙarin kuɗin da aka biya', cExtraSub:'Ba a haɗa shi da wani abu ba.', cShowAllItems:n=>`Nuna duka ${n}`, cLeft:'ya rage', cPaidFor:'An biya don', cTxN:n=>`Ciniki na ${n}`, cTxCount:n=>`Ciniki ${n}`, cSale:'Siyarwa', cFor:r=>`Don ${r}`, cBought:'An saya', cBalance:'Ragowa', cMore:'Ƙari', cShowAll:n=>`Nuna duka ${n}`, cNoTx:'Babu siyarwa ko biya tukuna.', cSearch:'Nemi suna ko lambar waya', cResults:'Sakamakon nema', cNoPaid:'Babu wanda ya biya duka tukuna.', fPaidUp:'An biya duka', sRecent:'Na baya-bayan nan', sAZ:'Suna A–Z', moneyToRecover:'Kuɗin da ban karɓo ba tukuna', toRecover:'Don karɓowa', homeBg:'Bango na gida', homeBgSub:'Launuka masu dushewa, ko bango mai tsabta.', bgColour:'Mai launi', bgPlain:'Fari', tagline:'Littafin bashi da ke taimaka maka ka karɓi kuɗinka.', introT:'Karɓi kuɗin da mutane ke binka', introB:'Rubuta kowace siyarwa ta bashi, rubuta kowane biya, kuma aika tunatarwa mai ladabi a ranar biya.',
     i1t:'Rubuta siyarwa ta bashi', i1b:'Wa ya saya, me, da nawa ya rage.', i2t:'Rubuta kowane biya', i2b:'Ragowar yana gyara kansa, koyaushe daidai.', i3t:'Aika tunatarwa mai ladabi', i3b:'Ta WhatsApp ko SMS. Ba abin da za a aika ba tare da kai ba.',
@@ -156,9 +155,9 @@ const TOUR_T = {
 };
 for(const k in TOUR_T) if(T[k]) Object.assign(T[k], TOUR_T[k]);
 /* Quick guide v2 strings */
-Object.assign(T.en,{trQAt:'Start here', trQAb:'New sale, Say it and Payment are always on Home. Tap Say it and just tell Paychase what happened.', tr2b:'Everything else is in the menu: Customers, Broadcast, Money out, Ready for you and more.'});
-if(T.pcm) Object.assign(T.pcm,{trQAt:'Start from here', trQAb:'New sale, Talk am and Payment dey for Home every time. Touch Talk am and tell Paychase wetin happen.'});
-if(T.fr) Object.assign(T.fr,{trQAt:'Commencez ici', trQAb:'Nouvelle vente, Dites-le et Paiement sont toujours sur l’accueil.'});
+Object.assign(T.en,{trQAt:'Start here', trQAb:'New sale and Payment are always on Home, on the orange card.', tr2b:'Everything else is in the menu: Customers, Broadcast, Money out, Ready for you and more.'});
+if(T.pcm) Object.assign(T.pcm,{trQAt:'Start from here', trQAb:'New sale and Payment dey for Home every time, for the orange card.'});
+if(T.fr) Object.assign(T.fr,{trQAt:'Commencez ici', trQAb:'Nouvelle vente et Paiement sont toujours sur l’accueil, sur la carte orange.'});
 Object.assign(T.en,{g1b:'Open the menu and tap New sale. Choose the customer, what they bought and the full price.', g3b:'On pay day, Notifications and a pop-up show you who to remind.', g5b:'When money comes, open the menu and tap Payment. For a transfer, check the alert entered first.', periodL:'Period'});
 if(T.pcm) T.pcm.periodL='Time'; if(T.fr) T.fr.periodL='Période'; if(T.ha) T.ha.periodL='Lokaci'; if(T.yo) T.yo.periodL='Àkókò'; if(T.ig) T.ig.periodL='Oge';
 if(T.en) Object.assign(T.en, {"gHero": "Paychase in two minutes", "gHeroB": "Learn these steps once. After that, Paychase remembers who owes you and when.", "gSecBasics": "The everyday steps", "gSecFind": "Find your way", "gSecMore": "Get paid faster", "gSecSafe": "Keep your records safe", "gShow": "Show me", "gFoot": "You can replay the quick tour any time from Settings → Help.", "f1t": "To recover", "f1b": "Everyone who owes you. Search a name, then tap it to see each item bought and the payments made for it.", "f4t": "Share invoices and receipts", "f4b": "Open a customer, then tap Share invoice under an item, or the share button beside a payment.", "f2t": "Notifications", "f2b": "Pay days, transfer alerts to check, and anything that needs you today.", "f3t": "My business", "f3b": "Money in, money out and the money at hand, for today, this week or this month.", "m1t": "Paystack payment link", "m1b": "When you record a payment, choose Paystack to send a link or QR code. It is marked paid by itself when the money arrives.", "m2t": "Money out", "m2b": "Record what you spend, so the money at hand is always right.", "m3t": "Every sale", "m3b": "See all sales, what was paid on each one and what is still owed.", "s1t": "Back up your records", "s1b": "Settings → Backup. Save a copy often, or sign in so your records stay safe on every device.", "s2t": "Lock with a PIN", "s2b": "Settings → PIN lock keeps your records private if someone else picks up your phone.", "s3t": "Nothing happens without you", "s3b": "Paychase never messages a customer by itself and never says money arrived unless you confirm it."});

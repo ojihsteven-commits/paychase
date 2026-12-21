@@ -83,7 +83,7 @@ const T = {
     tipPay:'Record money a customer paid you. It comes off what they owe.',
     tipRemind:'Send a polite WhatsApp or SMS reminder. The number shows who is due today.',
     tipMoney:'See credit given, money paid and what is still owed.',
-    tipShop:'Shop details, language, voice, look, backup and PIN.',
+    tipShop:'Shop details, language, look, backup and PIN.',
     tipNumber:'Add or change this customer’s phone number. The old number stays in the history.',
     pickDay:'Pick a day', pickDaySub:'The day they promised', useDay:'Use this day', tomorrow:'Tomorrow',
     dueTitle:'Pay day', dueSub:'These customers promised to pay. Check each message, then send it yourself.',
@@ -224,7 +224,7 @@ const T = {
     tipPay:'Write money wey customer don pay you. E go comot from wetin dem owe.',
     tipRemind:'Send better WhatsApp or SMS reminder. The number na people wey dem time reach today.',
     tipMoney:'See credit wey you give, money wey dem don pay, and wetin remain.',
-    tipShop:'Your shop details, language, voice, how e go look, backup and PIN.',
+    tipShop:'Your shop details, language, how e go look, backup and PIN.',
     tipNumber:'Add or change this customer number. The old number go still dey for history.',
     pickDay:'Choose the day', pickDaySub:'The day wey dem promise', useDay:'Use this day', tomorrow:'Tomorrow',
     dueTitle:'Pay day don reach', dueSub:'These people promise to pay. Check the message, then send am yourself.',
@@ -361,7 +361,7 @@ const T = {
     tipPay:'Rubuta kuɗin da abokin ciniki ya biya. Zai rage bashinsa.',
     tipRemind:'Aika tunatarwa mai ladabi ta WhatsApp ko SMS. Lambar tana nuna wanda ranarsa ta yi yau.',
     tipMoney:'Duba bashin da ka bayar, kuɗin da aka biya da sauran bashi.',
-    tipShop:'Bayanan shago, harshe, murya, kamanni, ajiya da PIN.',
+    tipShop:'Bayanan shago, harshe, kamanni, ajiya da PIN.',
     tipNumber:'Saka ko canza lambar wayar wannan abokin ciniki. Tsohuwar lamba za ta zauna a tarihi.',
     pickDay:'Zaɓi rana', pickDaySub:'Ranar da ya yi alkawari', useDay:'Yi amfani da wannan rana', tomorrow:'Gobe',
     dueTitle:'Ranar biya', dueSub:'Waɗannan sun yi alkawarin biya. Duba kowane saƙo, sannan ka aika da kanka.',
@@ -498,7 +498,7 @@ const T = {
     tipPay:'Enregistrez l’argent qu’un client vous a payé. Il est déduit de ce qu’il doit.',
     tipRemind:'Envoyez une relance polie par WhatsApp ou SMS. Le chiffre indique qui doit payer aujourd’hui.',
     tipMoney:'Voir le crédit accordé, l’argent reçu et le reste dû.',
-    tipShop:'Infos de la boutique, langue, voix, apparence, sauvegarde et code.',
+    tipShop:'Infos de la boutique, langue, apparence, sauvegarde et code.',
     tipNumber:'Ajouter ou changer le numéro de ce client. L’ancien numéro reste dans l’historique.',
     pickDay:'Choisir un jour', pickDaySub:'Le jour promis', useDay:'Utiliser ce jour', tomorrow:'Demain',
     dueTitle:'Jour de paiement', dueSub:'Ces clients ont promis de payer. Vérifiez chaque message, puis envoyez-le vous-même.',
@@ -1066,10 +1066,6 @@ function fmt(kobo){
   return c==='CFA' ? `${s} CFA` : `${c}${s}`;
 }
 function fmtParts(kobo){ const n=Math.round(kobo)/100; return {cur:S.meta.currency||'₦', n:n.toLocaleString(numLoc(),{maximumFractionDigits:2}).replace(/\u202f/g,'\u00a0')}; }
-function sayAmount(kobo){
-  const n=Math.round(kobo)/100;
-  return `${n.toLocaleString(numLoc())} ${t('say'+(CUR_KEY[S.meta.currency]||'Naira'))}`;
-}
 
 /* ---------- Storage: IndexedDB, one atomic transaction per save ---------- */
 const DB = {
@@ -1253,80 +1249,6 @@ function recordCount(){ let n=0; for(const r of S.recs.values()) if(r.t==='debt'
 function personLabel(p){ if(p.walkin) return t('walkIn'); return p.name || p.biz || p.phone || p.desc || '—'; }
 function personSub(p){ return [p.name&&p.biz?p.biz:'', p.phone].filter(Boolean).join(' · ') || p.desc || ''; }
 
-/* ---------- Voice: recorded file first (voice/<lang>/<key>.mp3), device voice as fallback ---------- */
-let speakTimer=null, curAudio=null;
-const NOVOICE=new Set();
-function markSpeaking(){
-  document.querySelectorAll('.say').forEach(b=>{ const on=!!S.speaking && b.dataset.sid===S.speaking;
-    b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); b.setAttribute('aria-label',on?t('stop'):t('hear')); });
-}
-/* Recorded MP3s are only tried for keys listed here (none ship yet). Trying missing files made the
-   phone wait for a network error first, and by then the browser no longer counted the tap, so it stayed silent. */
-const VOICE_FILES = new Set();
-let voices=[];
-function loadVoices(){ try{ voices=speechSynthesis.getVoices()||[]; }catch(e){ voices=[]; } }
-if('speechSynthesis' in window){ loadVoices(); try{ speechSynthesis.addEventListener('voiceschanged', loadVoices); }catch(e){ speechSynthesis.onvoiceschanged=loadVoices; } }
-/* Pick a real installed voice: exact language, then same language family, then English, then the default.
-   Asking for a voice the phone does not have (for example en-NG) made some phones say nothing. */
-/* Among voices of the right language, prefer the natural-sounding ones phones ship:
-   iPhone "Enhanced"/"Premium" downloads, Android "Google" network voices, Edge "Natural/Neural". */
-const voiceScore = v => (/premium/i.test(v.name)?6:0)+(/enhanced|natural|neural/i.test(v.name)?5:0)+(/google/i.test(v.name)?3:0)+(/siri/i.test(v.name)?4:0)-(/compact|eloquence|espeak/i.test(v.name)?4:0)-(/bad news|bells|boing|bubbles|cellos|jester|organ|trinoids|whisper|zarvox|albert|fred|junior|ralph|kathy|superstar|wobble|bahh/i.test(v.name)?20:0);
-function pickVoice(langOverride){
-  if(!voices.length) loadVoices();
-  const lang=langOverride||S.meta.lang;
-  const want=({ha:['ha-NG','ha'], yo:['yo-NG','yo'], ig:['ig-NG','ig'], fr:['fr-FR','fr-CA','fr'], pcm:['en-NG','en-GB','en'], en:['en-NG','en-GB','en-US','en']})[lang]||['en'];
-  const norm=v=>String(v.lang||'').replace('_','-').toLowerCase();
-  for(const w of want){ const lw=w.toLowerCase(); const xs=voices.filter(v=>norm(v)===lw || norm(v).startsWith(lw+'-')); if(xs.length) return xs.sort((a,b)=>voiceScore(b)-voiceScore(a))[0]; }
-  if(['yo','ig','ha'].includes(lang)) return null;   // no voice for this language on the phone: speak() falls back to Pidgin
-  const en=voices.filter(v=>norm(v).startsWith('en')).sort((a,b)=>voiceScore(b)-voiceScore(a));
-  return en[0] || voices.find(v=>v.default) || voices[0] || null;
-}
-function stopSpeak(){
-  try{ if('speechSynthesis' in window && (speechSynthesis.speaking || speechSynthesis.pending)){ speechSynthesis.cancel(); lastCancel=Date.now(); } }catch(e){}
-  if(curAudio){ try{ curAudio.pause(); }catch(e){} curAudio=null; }
-  clearTimeout(speakTimer); S.speaking=null; markSpeaking();
-}
-let ttsKeep=null, lastCancel=0;
-function tts(text, done, langOverride){
-  try{
-    if(!('speechSynthesis' in window)) return done();
-    const ss=speechSynthesis;
-    const u=new SpeechSynthesisUtterance(String(text).replace(/<[^>]+>/g,''));
-    const v=pickVoice(langOverride); u.lang=v&&v.lang ? String(v.lang).replace('_','-') : (({ha:'ha-NG', fr:'fr-FR'})[langOverride||S.meta.lang]||'en-GB'); if(v){ try{ u.voice=v; }catch(e){} }
-    u.rate=/premium|enhanced|natural|neural|google|siri/i.test(v&&v.name||'')?.98:.9; u.pitch=1; u.volume=1; u.onend=done; u.onerror=done;
-    ttsKeep=u;                                  // keep a reference: some browsers drop un-referenced utterances mid-sentence
-    let busy=ss.speaking||ss.pending;
-    if(busy){ ss.cancel(); lastCancel=Date.now(); }
-    busy = Date.now()-lastCancel < 120;
-    try{ ss.resume(); }catch(e){}               // Chrome can get stuck in "paused" after the tab sleeps
-    if(busy) setTimeout(()=>{ try{ ss.speak(u); }catch(e){ done(); } }, 80);   // Chrome ignores speak() straight after cancel()
-    else ss.speak(u);
-  }catch(e){ done(); }
-}
-/* iPhone/Safari only allows speech that starts inside a tap: unlock it on the very first touch */
-function unlockVoice(){
-  try{ if('speechSynthesis' in window && !window.__voiceUnlocked){ window.__voiceUnlocked=true; const u=new SpeechSynthesisUtterance(' '); u.volume=0; speechSynthesis.speak(u); loadVoices(); } }catch(e){}
-}
-['pointerdown','touchstart','keydown'].forEach(ev=>document.addEventListener(ev, unlockVoice, {once:true, capture:true, passive:true}));
-/* Recorded file first when one exists, otherwise the phone's own voice.
-   The matching speaker button glows while speaking; tapping it again stops. */
-function speak(text, key, force, sid){
-  if(!force && !S.meta.voice) return;
-  stopSpeak();
-  const mine = sid || sayId(String(text), key); S.speaking=mine; markSpeaking();
-  const done=()=>{ if(S.speaking===mine){ clearTimeout(speakTimer); S.speaking=null; curAudio=null; markSpeaking(); } };
-  speakTimer=setTimeout(done, Math.min(25000, 1500+String(text).length*80));
-  const lang=S.meta.lang, vk=`${lang}/${key}`;
-  /* No phone voice for Yoruba, Igbo or Hausa: read the Pidgin wording instead of mangling the text */
-  const say=()=>{ if(['yo','ig','ha'].includes(lang) && !pickVoice(lang)){ const p=key&&T.pcm[key]; if(typeof p==='string') return tts(p, done, 'pcm'); return tts(text, done, 'en'); } tts(text, done); };
-  const src = key && typeof clipUrl==='function' ? clipUrl(lang,key) : null;   // recorded human voice (Part 7)
-  if(src && !NOVOICE.has(vk)){
-    try{ const a=new Audio(src); curAudio=a; let fell=false;
-      const fb=()=>{ if(!fell && S.speaking===mine){ fell=true; NOVOICE.add(vk); curAudio=null; say(); } };
-      a.onended=done; a.onerror=fb; a.play().catch(fb); return; }catch(e){}
-  }
-  say();
-}
 function buzz(ms=10){ try{ if(navigator.vibrate) navigator.vibrate(ms); }catch(e){} }
 function applyTheme(){
   const m=S.meta.theme||'system';
@@ -1351,7 +1273,7 @@ function compressImage(file, max=900, q=.72){
 }
 /* Photos: ask "camera or gallery" with two big buttons, then open the right picker from that tap */
 let photoCb=null;
-function pickPhoto(cb){ photoCb=cb; S.modal={kind:'photoSrc', back:S.modal}; render(); speak(t('photoFromQ'),'photoFromQ'); }
+function pickPhoto(cb){ photoCb=cb; S.modal={kind:'photoSrc', back:S.modal}; render(); }
 function openPicker(camera){
   const cb=photoCb; const back=S.modal&&S.modal.back; S.modal=back||null; render();
   const i=document.createElement('input'); i.type='file'; i.accept='image/*'; if(camera) i.setAttribute('capture','environment');

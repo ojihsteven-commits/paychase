@@ -33,14 +33,13 @@ function startFlow(kind, personId){
   if(kind==='out') S.F.step='amount';
   if(p && (kind==='credit' || p.balance>0)){ S.F.personId=personId; S.F.step = kind==='credit'?'what':'amount'; }
   if(kind==='pay' && !L.owing.length){ S.F=null; S.modal={kind:'msg', title:t('emptyTitle'), body:t('emptyBody')}; render(); return; }
-  S.view={v:'flow'}; pushNav(); render(); sayStep();
+  S.view={v:'flow'}; pushNav(); render(); 
 }
-function goStep(step){ S.F.hist.push(S.F.step); S.F.step=step; render(); window.scrollTo(0,0); sayStep(); buzz(); }
-function sayStep(){ const q=qFor(S.F.step); if(q) speak(t(q[0]), q[0]); }
+function goStep(step){ S.F.hist.push(S.F.step); S.F.step=step; render(); window.scrollTo(0,0); buzz(); }
 function flowBack(){
   const F=S.F; if(!F) return;
   if(F.hist.length){ F.step=F.hist.pop(); render(); return; }
-  S.view=F.ret; S.F=null; stopSpeak(); render();
+  S.view=F.ret; S.F=null; render();
 }
 
 function viewFlow(){
@@ -58,7 +57,6 @@ function viewFlow(){
       body= credit ? `<div class="wtiles">
           <button class="wtile ret" data-act="whoRet"><span class="wic">${sfIcon('contacts')}</span><b>${esc(t('wRet'))}</b><small>${esc(t('wRetSub',customers().length))}</small></button>
           <button class="wtile new" data-act="np"><span class="wic">${svg('addPerson')}</span><b>${esc(t('wNew'))}</b><small>${esc(t('wNewSub'))}</small></button></div>
-        <button class="wquick wsay" data-act="goSay">${sfIcon('mic')}<span><b>${esc(t('vSayRow'))}</b><small>${esc(t('vSaySub'))}</small></span>${svg('chev','dchev')}</button>
         <p class="ghead">${esc(t('wRetList'))}</p>
         <label class="osearch">${svg('search')}<span class="sr">${esc(t('custSearch'))}</span><input id="fq" type="search" autocomplete="off" placeholder="${esc(t('custSearch'))}" value="${esc(F.q)}" data-in="fq"></label>
         <div class="sgroup" id="flist">${whoCards()}</div>
@@ -103,7 +101,7 @@ function viewFlow(){
       primary=`<button class="btn grow" data-act="whatNext">${esc(t('next'))}</button>`; break; }
     case 'amount': {
       const quick=[500,1000,2000,5000,10000,20000];
-      body=`${who}<div class="amtbox"><span class="val ${F.amt?'':'zero'}" id="amtv">${amtHtml()}</span>${sayBtn(t('howMuch'), '', 'say', 'amount')}</div>
+      body=`${who}<div class="amtbox"><span class="val ${F.amt?'':'zero'}" id="amtv">${amtHtml()}</span></div>
         ${!credit&&fp?`<p class="amtnote">${esc(t('owesNow'))}: <b>${esc(fmt(fp.balance))}</b></p>`:''}
         ${out?`<p class="amtnote">${esc(t('moneyOut'))}</p>`:''}
         <div class="chips qrow">${!credit&&fp?`<button class="chip on" data-act="fullPay">${esc(t('fullPayment'))}</button>`:''}${quick.map(q=>`<button class="chip" data-act="quick" data-v="${q}">${esc(fmt(q*100))}</button>`).join('')}</div>
@@ -117,7 +115,7 @@ function viewFlow(){
         </div>${F.walkIn?`<p class="hint">${esc(t('walkInOnlyFull'))}</p>`:''}`; break;
     case 'depAmt': {
       const tot=saleTotal(); const half=Math.floor(tot/200)*100;
-      body=`${who}<div class="amtbox"><span class="val ${F.dep?'':'zero'}" id="amtv">${amtHtml()}</span>${sayBtn(t('depAmtQ'), '', 'say', 'amount')}</div>
+      body=`${who}<div class="amtbox"><span class="val ${F.dep?'':'zero'}" id="amtv">${amtHtml()}</span></div>
         <p class="amtnote">${esc(t('fullPrice'))}: <b>${esc(fmt(tot))}</b></p>
         <div class="chips qrow">${half>0?`<button class="chip" data-act="quick" data-v="${half/100}">${esc(t('half'))} · ${esc(fmt(half))}</button>`:''}${[1000,5000,10000,20000,50000].filter(q=>q*100<tot).map(q=>`<button class="chip" data-act="quick" data-v="${q}">${esc(fmt(q*100))}</button>`).join('')}</div>
         ${keypad('amt')}`;
@@ -154,7 +152,7 @@ function viewFlow(){
   return `<section class="flow">
     ${navBar({back:'fback', backLabel: first?t('cancel'):t('back'), title: out?t('moneyOut'):credit?t('newSale'):t('payment'), sub:t('stepOf',idx+1,main.length), right:homeBtn()})}
     <div class="progress ${out?'out':credit?'owe':'in'}" role="progressbar" aria-valuemin="1" aria-valuemax="${main.length}" aria-valuenow="${idx+1}"><i style="width:${Math.round((idx+1)/main.length*100)}%"></i></div>
-    <div class="q"><div><h1>${esc(qText)}</h1>${sk?`<p class="sub">${esc(t(sk))}</p>`:''}</div>${sayBtn(qText,qk)}</div>
+    <div class="q"><div><h1>${esc(qText)}</h1>${sk?`<p class="sub">${esc(t(sk))}</p>`:''}</div></div>
     <div class="fbody">${body}</div>
     ${primary?`<div class="cta">${primary}</div>`:''}
   </section>`;
@@ -318,7 +316,7 @@ function setUndo(label, targets){
 /* BAK-1: ask once after the 10th record — after the Cancel window closes, so it never hides Cancel */
 function maybeAskBackup(){
   if(recordCount()>=10 && !S.meta.backupAsked && !S.modal && S.view.v!=='flow' && S.meta.onboarded){
-    S.modal={kind:'backupAsk'}; saveMeta({backupAsked:true}); speak(t('backupAsk'),'backupAsk'); render();
+    S.modal={kind:'backupAsk'}; saveMeta({backupAsked:true}); render();
   }
 }
 async function reverse(target, reason){

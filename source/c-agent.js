@@ -56,7 +56,6 @@ function viewBrief(){
         <button class="bmini" data-act="composeFirm" data-pid="${p.id}">${esc(t('remind'))}</button></div>`).join('')}</div>`:''}
     <p class="ghead">${esc(t('bToolsH'))}</p>
     <div class="sgroup">
-      ${allowed('sale')||allowed('pay')?setRow({act:'goSay', icon:'mic', sf:1, c:'#FF3B30', label:t('vSayRow'), sub:t('vSaySub')}):''}
       ${setRow({act:'goReply', icon:'reply', c:'#5856D6', label:t('pkRow'), sub:t('pkRowSub')})}
       ${allowed('pay')?setRow({act:'goAlert', icon:'bank', c:'#007AFF', label:t('arT'), sub:t('arSub')}):''}
       ${allowed('money')?setRow({act:'cashOpen', icon:'cash', c:'#34C759', label:t('ccT'), sub:cc?t('ccDone',fmt(cc.counted)):t('ccSub'), value:cc?'':fmt(cash.expected)}):''}
@@ -201,9 +200,9 @@ document.addEventListener('input', e=>{ const k=e.target.dataset.in;
 function shareIn(){ try{ const q=new URLSearchParams(location.search); const x=[q.get('text'),q.get('title')].filter(Boolean).join('\n'); if(!x) return;
     history.replaceState(null,'',location.pathname); const go2=()=>{ if(S.meta&&S.meta.onboarded&&L){ A.goAlert({text:x}); } else setTimeout(go2,400); }; setTimeout(go2,600); }catch(e){} }
 setTimeout(()=>shareIn(),0);
-/* Home-screen shortcuts (long-press the Paychase icon): Say it / New sale open straight there */
-function launchShortcut(){ try{ const q=new URLSearchParams(location.search); const k=q.has('say')?'say':q.has('sale')?'sale':''; if(!k) return;
-    history.replaceState(null,'',location.pathname); const go2=(n)=>{ if(S.meta&&S.meta.onboarded&&L&&!S.locked){ if(k==='say'){ A.goSay(); setTimeout(()=>{ if(S.view.v==='say') micStart(true); },500); } else if(allowed('sale')) A.startCredit({}); } else if(n<150) setTimeout(()=>go2(n+1),400); }; setTimeout(()=>go2(0),600); }catch(e){} }
+/* Home-screen shortcut (long-press the Paychase icon): New sale opens straight there */
+function launchShortcut(){ try{ const q=new URLSearchParams(location.search); const k=q.has('sale')?'sale':''; if(!k) return;
+    history.replaceState(null,'',location.pathname); const go2=(n)=>{ if(S.meta&&S.meta.onboarded&&L&&!S.locked){ if(allowed('sale')) A.startCredit({}); } else if(n<150) setTimeout(()=>go2(n+1),400); }; setTimeout(()=>go2(0),600); }catch(e){} }
 setTimeout(()=>launchShortcut(),0);
 
 /* ---------- Strings ---------- */

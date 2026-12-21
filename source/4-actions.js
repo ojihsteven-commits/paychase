@@ -15,7 +15,7 @@ function homeGuard(refresh){ try{
   if(!has){ history.pushState({r:1},''); return; }
   if(refresh && S.view.v==='home' && !document.querySelector('.drawer.open')){ S.ignorePop='repush'; history.back(); setTimeout(()=>{ if(S.ignorePop==='repush'){ S.ignorePop=false; if(!(history.state&&history.state.r)) history.pushState({r:1},''); } },700); }
 }catch(e){} }
-function go(view){ stopSpeak(); if(view.v==='owing' && S.meta.owingSeenDay!==today()) saveMeta({owingSeenDay:today()}); S.view=view; if(view.v==='home') S.enterList=true; if(view.v!=='home') pushNav(); render(); window.scrollTo(0,0); }
+function go(view){ if(view.v==='owing' && S.meta.owingSeenDay!==today()) saveMeta({owingSeenDay:today()}); S.view=view; if(view.v==='home') S.enterList=true; if(view.v!=='home') pushNav(); render(); window.scrollTo(0,0); }
 
 const A = {
   hideBal:async()=>{ buzz(6); await saveMeta({hideBal:!S.meta.hideBal}); render(); },
@@ -23,12 +23,6 @@ const A = {
   go:(d)=>go({v:d.v}), home:()=>go({v:'home'}), person:(d)=>go({v:'person',id:d.id}),
   scrim:(d,e)=>{ if(e.target.classList.contains('scrim') && S.modal && !['didSend','restore'].includes(S.modal.kind)){ S.modal=null; render(); } },
   closeModal:()=>{ S.modal=null; render(); },
-  say:(d)=>{
-    if(S.speaking && S.speaking===d.sid){ stopSpeak(); return; }
-    const text = d.sid==='amount' && S.F ? (curKobo()?sayAmount(curKobo()):d.text) : d.text;
-    speak(text, d.k, true, d.sid);
-  },
-  toggleVoice:async()=>{ const on=!S.meta.voice; await saveMeta({voice:on}); if(on) speak(t('voiceOn'),'voiceOn',true); else { stopSpeak(); } toast(on?t('voiceOn'):t('voiceOff')); render(); },
   toggleTheme:async()=>{ const dark=document.documentElement.dataset.theme==='dark'; await saveMeta({theme:dark?'light':'dark'}); applyTheme(); render(); },
   goBack:()=>goBack(false),
   guideJump:(d,e)=>{ if(e) e.preventDefault(); const el=document.getElementById('g-step-'+d.n); if(el){ el.scrollIntoView({behavior:'smooth',block:'start'}); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); } },
@@ -36,14 +30,14 @@ const A = {
   drawerClose:()=>toggleDrawer(false),
   noop:()=>{},
   owingFilter:(d)=>{ S.owingFilter=d.v; S.oq=''; S.enterList=true; render(); },
-  custToggle:(d)=>{ buzz(6); stopSpeak(); S.openCust = S.openCust===d.pid ? null : d.pid; S.custAll=null; const y=window.scrollY; render(); window.scrollTo(0,y); custReveal(); },
+  custToggle:(d)=>{ buzz(6); S.openCust = S.openCust===d.pid ? null : d.pid; S.custAll=null; const y=window.scrollY; render(); window.scrollTo(0,y); custReveal(); },
   custOpen:(d)=>{ buzz(6); S.openCust=d.pid; S.custAll=null; S.oq=''; const p=L.P[d.pid]; S.owingFilter = p&&p.balance===0 ? 'paid' : 'all'; go({v:'owing'}); custReveal(); },
   custAll:(d)=>{ S.custAll=d.pid; const y=window.scrollY; render(); window.scrollTo(0,y); },
   oqClear:()=>{ S.oq=''; render(); const i=$('#oq'); if(i) i.focus(); },
   shopSec:(d)=>{ buzz(6); go({v:'shop', sec:d.v||''}); },
   owingSort:(d)=>{ S.owingSort=d.v; S.enterList=true; render(); },
   goHome:()=>goHome(),
-  leaveFlow:()=>{ S.modal=null; S.F=null; S.compose=null; stopSpeak(); go({v:'home'}); },
+  leaveFlow:()=>{ S.modal=null; S.F=null; S.compose=null; go({v:'home'}); },
   tab:(d)=>{ buzz(6); if(d.v==='owing') S.enterList=true; const cur=TAB_OF[S.view.v]; if(cur===d.v && S.view.v===d.v){ window.scrollTo({top:0,behavior:'smooth'}); return; } S.F=null; S.compose=null; S.modal=null; go({v:d.v}); },
   setSize:async(d)=>{ await saveMeta({textSize:d.val}); applyTheme(); render(); },
   setHand:async(d)=>{ await saveMeta({hand:d.val}); applyTheme(); render(); toast(d.val==='left'?t('handLeft'):t('handRight')); },
@@ -52,14 +46,14 @@ const A = {
   period:(d)=>{ S.period=d.p; render(); },
 
   /* flows */
-  startCredit:(d)=>{ speak(t('newSale'),'newSale'); startFlow('credit', d.pid); },
-  startOut:()=>{ speak(t('moneyOut'),'moneyOut'); startFlow('out'); },
+  startCredit:(d)=>{ startFlow('credit', d.pid); },
+  startOut:()=>{ startFlow('out'); },
   outCat:(d)=>{ S.F.cat=d.k; goStep(d.k==='cOther'?'note':'omethod'); },
   outNoteNext:(d)=>{ if(d.skip) S.F.note=''; goStep('omethod'); },
   outDay:(d)=>{ S.F.outDay=d.d; render(); },
   outSave:(d)=>saveOut(d.m),
   noSpend:async()=>{ await saveMeta({noSpend:today()}); render(); },
-  startPay:(d)=>{ speak(t('payment'),'payment'); startFlow('pay', d.pid); },
+  startPay:(d)=>{ startFlow('pay', d.pid); },
   fback:()=>{ if(S.view.v==='compose'){ const b=S.compose.back; S.compose=null; S.view=b; render(); return; } flowBack(); },
   pickP:(d)=>{ S.F.personId=d.id; S.F.walkIn=false; goStep(S.F.kind==='credit'?'what':'amount'); },
   whoRet:()=>{ const i=$('#fq'); if(i){ i.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>i.focus(),250); } },
@@ -75,34 +69,34 @@ const A = {
   goodsPhoto:()=>pickPhoto(u=>{ S.F.photo=u; render(); }),
   whatNext:()=>{
     const F=S.F;
-    if(F.items){ const it=cleanItems(); if(!it.length){ toast(t('needItem')); speak(t('needItem')); return; }
+    if(F.items){ const it=cleanItems(); if(!it.length){ toast(t('needItem')); return; }
       const tot=it.reduce((s,x)=>s+x.qty*x.price,0); F.amt=String(Math.round(tot/100)); F.desc=it.map(x=>x.qty>1?`${x.qty} × ${x.desc}`:x.desc).join(', ').slice(0,120); goStep('deposit'); return; }
     if(!F.desc.trim() && !F.photo){ toast(t('needWhat')); return; } goStep('amount'); },
   itemsOn:()=>{ const F=S.F; F.items=[{desc:F.desc.trim(),qty:'1',price:F.amt||''},{desc:'',qty:'1',price:''}]; render(); },
   itemAdd:()=>{ S.F.items.push({desc:'',qty:'1',price:''}); render(); const r=document.querySelectorAll('.idesc'); if(r.length) r[r.length-1].focus(); },
   itemDel:(d)=>{ const F=S.F; F.items.splice(+d.i,1); if(!F.items.length) F.items=null; render(); },
   key:(d)=>keyPress(d.mode, d.k),
-  quick:(d)=>{ S.F[amtField()]=String(d.v); updAmt(); speak(sayAmount(curKobo())); },
-  fullPay:()=>{ const p=L.P[S.F.personId]; S.F.amt=String(Math.round(p.balance/100)); updAmt(); speak(t('fullPayment')+'. '+sayAmount(p.balance)); },
+  quick:(d)=>{ S.F[amtField()]=String(d.v); updAmt(); },
+  fullPay:()=>{ const p=L.P[S.F.personId]; S.F.amt=String(Math.round(p.balance/100)); updAmt(); },
   amtNext:()=>{
     const F=S.F, k=amtKobo(); if(k<=0) return;
     if(F.kind==='out'){ goStep('cat'); return; }
-    if(F.kind==='pay'){ const p=L.P[F.personId]; if(k>p.balance){ S.modal={kind:'overpay',bal:p.balance}; render(); speak(t('moreThanOwe'),'moreThanOwe'); return; } goStep('method'); }
+    if(F.kind==='pay'){ const p=L.P[F.personId]; if(k>p.balance){ S.modal={kind:'overpay',bal:p.balance}; render(); return; } goStep('method'); }
     else goStep('deposit');
   },
   pickDeposit:(d,e)=>{ const F=S.F;
-    if(F.walkIn && d.v!=='all'){ S.modal={kind:'msg',title:t('walkInOnlyFull')}; render(); speak(t('walkInOnlyFull')); return; }
+    if(F.walkIn && d.v!=='all'){ S.modal={kind:'msg',title:t('walkInOnlyFull')}; render(); return; }
     const el=e&&e.target&&e.target.closest('.paym');
     if(el && !d.go){ document.querySelectorAll('.paym').forEach(x=>x.classList.toggle('on',x===el)); buzz(10);
-      const sent=t({all:'sentAll',part:'sentPart',none:'sentNone'}[d.v]); const h=document.querySelector('.flow .q h1'); if(h){ h.textContent=sent; h.classList.add('done'); } speak(sent, {all:'sentAll',part:'sentPart',none:'sentNone'}[d.v]);
+      const sent=t({all:'sentAll',part:'sentPart',none:'sentNone'}[d.v]); const h=document.querySelector('.flow .q h1'); if(h){ h.textContent=sent; h.classList.add('done'); } 
       setTimeout(()=>{ if(S.F===F && F.step==='deposit') A.pickDeposit({...d,go:1}); }, window.__flashMs!=null?window.__flashMs:650); return; }
     F.payMode=d.v; F.method=null; F.alert=null; F.proof=null;
     if(d.v==='none'){ F.dep=''; goStep('when'); }
     else if(d.v==='all'){ F.dep=String(Math.round(saleTotal()/100)); F.due=null; goStep('method'); }
     else { if(F.dep && depKobo()>=saleTotal()) F.dep=''; goStep('depAmt'); } },
-  depNext:()=>{ const k=depKobo(); if(k<=0) return; if(k>=saleTotal()){ S.modal={kind:'msg',title:t('depTooBig'),btn:t('changeAmount')}; render(); speak(t('depTooBig')); return; } goStep('method'); },
+  depNext:()=>{ const k=depKobo(); if(k<=0) return; if(k>=saleTotal()){ S.modal={kind:'msg',title:t('depTooBig'),btn:t('changeAmount')}; render(); return; } goStep('method'); },
   /* discount sheet (applies before All / Part / Nothing) */
-  discOpen:()=>{ const d=S.F.disc; S.modal={kind:'disc', mode:d?d.mode:'pct', v:d?String(d.v):'', warn:false}; render(); speak(t('discountQ')); },
+  discOpen:()=>{ const d=S.F.disc; S.modal={kind:'disc', mode:d?d.mode:'pct', v:d?String(d.v):'', warn:false}; render(); },
   discMode:(d)=>{ S.modal.mode=d.m; S.modal.v=''; S.modal.warn=false; render(); },
   discPick:(d)=>{ S.modal.v=d.v; S.modal.warn=false; render(); },
   discApply:(d)=>{
@@ -110,9 +104,9 @@ const A = {
     if(v<=0){ S.F.disc=null; S.modal=null; render(); return; }
     const disc={mode:m.mode, v:m.mode==='pct'?Math.round(v*10)/10:Math.round(v)};
     const dk=priceBreak(gross,disc,false).dk;
-    if(dk>=gross){ toast(t('discFree')); speak(t('discFree')); return; }
-    if(dk*2>gross && !d.ok){ m.warn=true; render(); speak(t('discBig')); return; }
-    S.F.disc=disc; S.modal=null; render(); speak(t('total')+'. '+sayAmount(saleTotal()));
+    if(dk>=gross){ toast(t('discFree')); return; }
+    if(dk*2>gross && !d.ok){ m.warn=true; render(); return; }
+    S.F.disc=disc; S.modal=null; render(); 
   },
   discRemove:()=>{ S.F.disc=null; S.modal=null; render(); },
   setPhoneWa:async(d)=>{ await saveMeta({phoneWa:d.val==='1'}); render(); },
@@ -120,10 +114,10 @@ const A = {
   socDel:async(d)=>{ const l=socialRows().map(x=>({...x})); l.splice(+d.i,1); await saveMeta({bizSocials:l}); render(); },
   setVat:async(d)=>{ await saveMeta({vatOn:d.val==='1'}); render(); },
   setVatIncl:async(d)=>{ await saveMeta({vatIncl:d.val==='1'}); render(); },
-  vatCheck:()=>{ S.modal={kind:'vatcheck', step:'band', a:{}}; render(); speak(t('vq1')); },
+  vatCheck:()=>{ S.modal={kind:'vatcheck', step:'band', a:{}}; render(); },
   vatAns:async(d)=>{ const m=S.modal; const st=m.step; m.a[st]=d.v;
-    if(st==='band'){ m.step='prof'; render(); speak(t('vq2')); return; }
-    if(st==='prof'){ m.step='reg'; render(); speak(t('vq3')); return; }
+    if(st==='band'){ m.step='prof'; render(); return; }
+    if(st==='prof'){ m.step='reg'; render(); return; }
     const a=m.a; let res;
     if(a.reg==='yes') res='reg';
     else if(a.prof==='yes' || a.band==='b3') res='must';
@@ -131,7 +125,7 @@ const A = {
     else if(a.band==='b2' || sales12()>=VAT_LIMIT*0.8) res='close';
     else res='exempt';
     m.step='res'; m.res=res; await saveMeta({vatBand:a.band, vatProf:a.prof, vatRegAns:a.reg, vatCheckedAt:today()}); render();
-    const R={exempt:'vrExempt',close:'vrClose',must:'vrMust',unsure:'vrUnsure',reg:'vrReg'}[res]; speak(t(R)); },
+    const R={exempt:'vrExempt',close:'vrClose',must:'vrMust',unsure:'vrUnsure',reg:'vrReg'}[res]; },
   vatTurnOn:async()=>{ S.modal=null; await saveMeta({vatOn:true}); render(); setTimeout(()=>document.getElementById('vtin')?.focus(),200); },
   vatCsv:(d)=>{
     const ym=d.m, rows=[['Date','Ref','Customer','Subtotal','Discount','VAT','Total']];
@@ -186,7 +180,7 @@ const A = {
   },
   cancelRec:(d)=>{
     const x=L.debts[d.id]||L.pays[d.id]; if(!x) return;
-    if(L.debts[d.id] && x.apps.length){ S.modal={kind:'msg',title:t('blockedDebt')}; render(); speak(t('blockedDebt')); return; }
+    if(L.debts[d.id] && x.apps.length){ S.modal={kind:'msg',title:t('blockedDebt')}; render(); return; }
     S.modal={kind:'cancelRec',id:d.id,label:`${x.ref||t('payment')} · ${x.desc||''} · ${fmt(x.amount)}`}; render();
   },
   doCancel:async(d)=>{ const id=S.modal.id; S.modal=null; const r=await reverse(id,d.r); if(r==='blocked') S.modal={kind:'msg',title:t('blockedDebt')}; else if(r) toast(t('cancelled')); render(); },
@@ -213,12 +207,12 @@ const A = {
   docPdf:()=>{ const m=S.modal; $('#print').innerHTML=`<img src="${m.url}" alt="">`; setTimeout(()=>{ try{ window.print(); }catch(e){ toast(t('cantShare')); } },60); },
 
   /* remind (REM, FUP) */
-  openRemind:()=>{ if(S.meta.fupShown!==today()) saveMeta({fupShown:today()}); speak(t('remind'),'remind'); go({v:'remind'}); },
+  openRemind:()=>{ if(S.meta.fupShown!==today()) saveMeta({fupShown:today()}); go({v:'remind'}); },
   composeFor:(d)=>{
     const p=L.P[d.pid]; if(!p) return;
     if(!p.balance){ toast(t('emptyTitle')); return; }
     const tone=remTone(p); S.compose={personId:p.id, phone:p.phone, lang:S.meta.remLang, tone, msg:reminderText(p,S.meta.remLang,tone), edited:false, back:{...S.view}};
-    go({v:'compose'}); speak(t('msgSub'),'msgSub');
+    go({v:'compose'}); 
   },
   remLang:(d)=>{ const c=S.compose; c.lang=d.l; c.msg=reminderText(L.P[c.personId],d.l,c.tone); c.edited=false; render(); },
   remTone:(d)=>{ const c=S.compose; c.tone=d.v; c.msg=reminderText(L.P[c.personId],c.lang,c.tone); c.edited=false; render(); },
@@ -249,15 +243,14 @@ const A = {
   fupSkip:async(d)=>{ await commit([{id:uid('fup'),t:'fup',personId:d.pid,action:'skip',at:Date.now(),day:today()}]); if(S.modal&&S.modal.kind==='dueNow'&&!L.due.length) S.modal=null; render(); },
 
   /* onboarding + settings */
-  pickLang:async(d)=>{ S.meta.lang=d.l; S.meta.remLang=d.l; render(); speak(T[d.l].greet,'greet',true); },
+  pickLang:async(d)=>{ S.meta.lang=d.l; S.meta.remLang=d.l; render(); },
   onb:(d)=>{ if(d.skip) S.meta.shopName=''; S.view={...S.view, onb:d.to}; render(); },
   pickCur:(d)=>{ S.meta.currency=d.c; render(); },
-  finishOnb:async()=>{ await saveMeta({onboarded:true, legalV:LEGAL.v, legalAt:Date.now()}); S.view={v:'home'}; render(); speak(t('emptyBody'),'emptyBody'); },
+  finishOnb:async()=>{ await saveMeta({onboarded:true, legalV:LEGAL.v, legalAt:Date.now()}); S.view={v:'home'}; render(); },
   shopPhoto:()=>pickPhoto(async u=>{ S.meta.shopPhoto=u; if(S.meta.onboarded) await saveMeta({shopPhoto:u}); render(); }),
   setLang:async(d)=>{ await saveMeta({lang:d.val}); document.documentElement.lang=d.val==='pcm'?'pcm':d.val; render(); },
   resetLang:async()=>{ await saveMeta({lang:'en'}); document.documentElement.lang='en'; render(); toast(t('resetDone')); },
   setRemLang:async(d)=>{ await saveMeta({remLang:d.val}); render(); },
-  setVoice:async(d)=>{ await saveMeta({voice:d.val==='1'}); render(); },
   exportBackup:()=>exportBackup(), importBackup:()=>importBackup(), doRestore:()=>doRestore(),
   setPin:()=>{ if(digits(S.meta.shopPhone).length<7){ S.modal={kind:'msg',title:t('needShopPhone')}; render(); return; } S.modal={kind:'pinSet',entry:'',first:null}; render(); },
   removePin:async()=>{ await saveMeta({pinHash:null}); toast(t('saved')); render(); },
@@ -619,9 +612,9 @@ function goBack(fromHistory){
   if(S.modal){ S.modal=null; render(); if(fromHistory) pushNav(); return; }
   if(S.view.v==='flow' && S.F){ flowBack(); if(fromHistory && S.view.v!=='home') pushNav(); return; }
   if(S.view.v==='compose'){ A.fback(); if(fromHistory && S.view.v!=='home') pushNav(); return; }
-  if(S.view.v==='legal'){ stopSpeak(); S.view = S.view.doc ? {v:'legal'} : {v:'shop'}; render(); window.scrollTo(0,0); if(fromHistory) pushNav(); return; }
-  if(S.view.v==='shop' && S.view.sec){ stopSpeak(); S.view={v:'shop'}; render(); window.scrollTo(0,0); if(fromHistory) pushNav(); return; }
-  if(S.view.v!=='home'){ stopSpeak(); S.F=null; S.compose=null; S.view={v:'home'}; S.enterList=true; render(); window.scrollTo(0,0); }
+  if(S.view.v==='legal'){ S.view = S.view.doc ? {v:'legal'} : {v:'shop'}; render(); window.scrollTo(0,0); if(fromHistory) pushNav(); return; }
+  if(S.view.v==='shop' && S.view.sec){ S.view={v:'shop'}; render(); window.scrollTo(0,0); if(fromHistory) pushNav(); return; }
+  if(S.view.v!=='home'){ S.F=null; S.compose=null; S.view={v:'home'}; S.enterList=true; render(); window.scrollTo(0,0); }
 }
 function toggleDrawer(force){
   const d=document.querySelector('.drawer'), sc=document.querySelector('.dscrim'), hb=document.querySelector('.home2 [data-act="drawer"]'); if(!d) return;
@@ -638,7 +631,7 @@ function goHome(){
   buzz(8);
   const F=S.F;
   if(S.view.v==='flow' && F && (F.hist.length || F.amt || F.desc || F.dep || F.np.phone || F.np.name)){ S.modal={kind:'leave'}; render(); return; }
-  S.F=null; S.compose=null; S.modal=null; stopSpeak(); go({v:'home'});
+  S.F=null; S.compose=null; S.modal=null; go({v:'home'});
 }
 /* Gestures.
    Home: swipe right anywhere opens the menu, swipe left anywhere closes it. The menu follows the finger
@@ -722,7 +715,7 @@ async function payDayCheck(force){
   if(!force && (nowHM()<S.meta.dailyTime || S.meta.duePopDay===td)) return;
   if(document.visibilityState==='visible'){
     if(S.view.v==='flow'||S.view.v==='compose'||S.modal) return;
-    await saveMeta({duePopDay:td}); S.modal={kind:'dueNow'}; render(); speak(t('dueTitle')+'. '+t('dueSub'),'dueTitle');
+    await saveMeta({duePopDay:td}); S.modal={kind:'dueNow'}; render(); 
   } else if(notifState()==='on' && S.meta.notifDay!==td){
     try{ const reg=await navigator.serviceWorker.ready; await reg.showNotification('Paychase',{body:t('notifBody'),tag:'remi-payday',icon:'icon-192.png',badge:'icon-192.png',data:{url:'./#due'}}); await saveMeta({notifDay:td}); try{ const c=await caches.open('remi-state'); await c.put('/__notified',new Response(td)); }catch(e){} }catch(e){}
   }
