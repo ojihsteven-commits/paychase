@@ -441,8 +441,8 @@ function viewSide(){
   return `<aside class="side" aria-label="${esc(t('menu'))}">
     <div class="sbrand">${S.meta.shopPhoto?`<span class="av"><img src="${S.meta.shopPhoto}" alt=""></span>`:`<span class="av shopico">${svg('shop')}</span>`}<b>${esc(S.meta.shopName||'Paychase')}</b></div>
     <nav>
-      ${it('tab','data-v="home"','home',t('home'),v==='home'||v==='person')}
-      ${it('tab','data-v="owing"','ledger',t('toRecover'),v==='owing',badge(L.owing.length))}
+      ${it('tab','data-v="home"','home',t('home'),v==='home')}
+      ${it('tab','data-v="owing"','ledger',t('toRecover'),v==='owing'||v==='person',badge(L.owing.length))}
       ${it('tab','data-v="inbox"','bell',t('notes'),v==='inbox',badge(n))}
       ${allowed('money')?it('tab','data-v="money"','chart',t('myMoney'),v==='money'):''}
       <h4>${esc(t('sideRecord'))}</h4>
@@ -461,25 +461,6 @@ function viewSide(){
       ${it('tab','data-v="shop"','gear',t('myShop'),v==='shop')}
       ${it('go','data-v="guide"','map',t('guide'),v==='guide')}
     </nav></aside>`;
-}
-
-/* ---------- Desktop home: the phone home on the left, a today panel on the right ---------- */
-function homePanel(){
-  const td=today(); let sales=0, inn=0, out=0;
-  for(const d of Object.values(L.debts)) if(!d.rev && d.day===td) sales+=d.amount;
-  for(const y of Object.values(L.pays)) if(!y.rev && y.state==='Confirmed' && (y.stateAt?dayOf(y.stateAt):y.day)===td) inn+=y.amount;
-  for(const e of Object.values(L.exps||{})) if(!e.rev && e.day===td) out+=e.amount;
-  const latest=Object.values(L.debts).filter(d=>!d.rev).sort((a,b)=>b.at-a.at).slice(0,6);
-  const low=can('stock')?Object.values(L.items||{}).filter(i=>i.low):[]; const oq=Object.values(L.quotes||{}).filter(q=>q.status==='open').length;
-  const stat=(k,v,c)=>`<div class="h3stat"><small>${esc(t(k))}</small><b class="num ${c}">${esc(fmt(v))}</b></div>`;
-  return `<aside class="hpanel h3panel">
-    <h2 class="h3head">${esc(t('todayL'))}<small>${esc(fmtDate(td,true))}</small></h2>
-    <div class="h3stats">${stat('salesToday',sales,'')}${stat('collectedToday',inn,'in')}${stat('spentToday',out,'out')}</div>
-    ${low.length||oq?`<div class="h3grp" style="margin-top:12px">${low.length?`<button class="h3row" data-act="wgo" data-v="stock" data-f="stock"><span class="h3ic warn">${svg('warn')}</span><span class="h3t"><b>${esc(t('noteLow',low.length))}</b><small>${esc(low.slice(0,3).map(i=>i.name).join(', '))}</small></span>${svg('chev','dchev')}</button>`:''}
-      ${oq?`<button class="h3row" data-act="wgo" data-v="quotes" data-f="quotes"><span class="h3ic doc">${sfIcon('doc')}</span><span class="h3t"><b>${esc(t('openQuotes',oq))}</b></span>${svg('chev','dchev')}</button>`:''}</div>`:''}
-    ${latest.length?`<div class="h3headrow"><h2 class="h3head">${esc(t('latestSales'))}</h2>${can('sales')?`<button class="h3link" data-act="wgo" data-v="sales" data-f="sales">${esc(t('seeAll'))}</button>`:''}</div>
-    <div class="h3grp">${latest.map(d=>{ const p=L.P[d.personId]; return `<button class="h3row" data-act="${p&&!p.walkin?'person':'noop'}" data-id="${p?p.id:''}"><span class="h3t"><b>${esc(p?personLabel(p):'')}</b><small>${esc(shortDay(d.day))} · ${esc(d.ref||'')}</small></span><span class="h3r"><span class="num">${esc(fmt(d.amount))}</span>${d.bal>0?`<small class="ow">${esc(t('stillOwing'))} ${esc(fmt(d.bal))}</small>`:`<small>${esc(t('paid'))}</small>`}</span></button>`; }).join('')}</div>`:''}
-  </aside>`;
 }
 
 /* ---------- Actions ---------- */

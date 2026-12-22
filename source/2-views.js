@@ -15,13 +15,13 @@ function render(){
   else if(!S.meta.onboarded) h=viewOnb();
   else switch(S.view.v){
     case 'flow': h=viewFlow(); break;
-    case 'person': h=L.P[S.view.id]?viewPerson():viewHome(); break;
+    case 'person': h=L.P[S.view.id]?(isDesk()?deskOwing():viewPerson()):viewHome(); break;
     case 'money': h=viewMoney(); break;
     case 'remind': h=viewRemind(); break;
     case 'compose': h=viewCompose(); break;
     case 'shop': h=allowed('bizEdit')?viewShop():viewShop().replace(/<!--biz-->[\s\S]*<!--\/biz-->/,''); break;
     case 'inbox': h=viewInbox(); break;
-    case 'owing': h=viewOwing(); break;
+    case 'owing': h=isDesk()?deskOwing():viewOwing(); break;
     case 'guide': h=viewGuide(); break;
     case 'plans': h=viewPlans(); break; case 'hub': h=viewHub(); break; case 'catalogue': h=viewCatalogue(); break; case 'item': h=viewItem(); break;
     case 'quotes': h=viewQuotes(); break; case 'quoteNew': h=viewQuoteNew(); break; case 'quote': h=viewQuote(); break; case 'sales': h=viewSales(); break; case 'stock': h=viewStock(); break;
@@ -29,10 +29,13 @@ function render(){
     case 'brief': h=viewBrief(); break; case 'alertr': h=viewAlert(); break;
     case 'legal': h=viewLegal(); break; case 'customers': h=viewCustomers(); break; case 'cust': h=L.P[S.view.id]?viewCust():viewCustomers(); break; case 'bcast': h=viewBcast(); break;
     case 'account': h=viewAccount(); break; case 'team': h=viewTeam(); break; case 'staff': h=viewStaff(); break;
-    default: h=`<div class="hgrid">${viewHome()}${homePanel()}</div>`;
+    default: h=isDesk()?deskHome():viewHome();
   }
+  const kl=$('#dkl'), kd=$('#dkd'), ks=[kl?kl.scrollTop:0, kd?kd.scrollTop:0, kd?kd.dataset.pid:''];
   app().innerHTML = h + (S.locked?'':viewUndo()) + (S.locked?'':viewTabBar()) + viewSide() + viewModal();
   if(typeof homeGuard==='function'){ const arrived=S.view.v==='home' && S.lastV!=='home'; setTimeout(()=>homeGuard(arrived),0); } S.lastV=S.view.v;
+  if(kl && $('#dkl')){ $('#dkl').scrollTop=ks[0]; if($('#dkd').dataset.pid===ks[2]) $('#dkd').scrollTop=ks[1]; }
+  app().classList.toggle('desk', isDesk() && !S.locked && !!S.meta.onboarded && !!document.querySelector('#app>.dk'));
   app().classList.toggle('wide', WIDE.has(S.view.v)); app().classList.toggle('homewide', !S.locked && S.meta.onboarded && !WIDE.has(S.view.v) && !['flow','person','money','remind','compose','shop','inbox','owing','guide'].includes(S.view.v)); document.body.classList.toggle('hasside', !!(S.meta.onboarded && !S.locked));
   const af=app().querySelector('[data-autofocus]'); if(af){ try{ af.focus({preventScroll:true}); }catch(e){} }
   postRender();
@@ -206,7 +209,7 @@ function custList(){
 }
 function custListHtml(){
   const list=custList();
-  return list.length?list.map(custRow).join(''):`<li class="cempty">${esc(S.oq?t('noMatch'):(S.owingFilter==='paid'?t('cNoPaid'):(L.owing.length?t('nobodyHere'):t('allPaidUp'))))}</li>`;
+  return list.length?list.map(isDesk()?deskRow:custRow).join(''):`<li class="cempty">${esc(S.oq?t('noMatch'):(S.owingFilter==='paid'?t('cNoPaid'):(L.owing.length?t('nobodyHere'):t('allPaidUp'))))}</li>`;
 }
 function viewOwing(){
   const all=L.owing.map(p=>({p, i:owingInfo(p)}));
@@ -820,7 +823,8 @@ function viewOnb(){
   if(st==='lang') return `<section class="onb">${brand}
     <div class="onbwhy"><b>${esc(t('tagline'))}</b><span>${esc(t('introB'))}</span>
       <ul>${[['goods','owe','i1t'],['cashIn','in','i2t'],['remind','rem','i3t']].map(([ic,c,k])=>`<li><span class="isic ${c}">${sfIcon(ic)}</span>${esc(t(k))}</li>`).join('')}</ul><small class="onbby">${esc(t('madeBy'))}</small></div>
-    <div class="langs">${LANGS.map(([k])=>`<button class="lang ${m.lang===k?'on':''}" data-act="pickLang" data-l="${k}"><span>${esc(T[k].langName)}<small>${esc(T[k].langSub||T.en.langSub)}</small></span>${svg('speaker')}</button>`).join('')}</div>
+    ${isDesk()?`<button class="linkbtn" data-act="onbSignIn">${esc(t('dkHave'))}</button>`:''}
+    <div class="langs">${LANGS.map(([k])=>`<button class="lang ${m.lang===k?'on':''}" data-act="pickLang" data-l="${k}"><span>${esc(T[k].langName)}</span></button>`).join('')}</div>
     <div class="fbody"></div>
     ${legalLine()}
     <div class="cta"><button class="btn grow" data-act="onb" data-to="shop">${esc(t('next'))}</button></div></section>`;

@@ -8,7 +8,7 @@
 /* Hausa strings are a DRAFT for layout only — replace with native-speaker wording before pilot (PRD §4.1). */
 const T = {
   en: {
-    langName:'English', langSub:'Tap to hear',
+    langName:'English',
     greet:'Welcome to Paychase. I will help you remember who owes you, and get your money back.',
     credit:'Credit', payment:'Payment', remind:'Remind',
     stillOwing:'Still owing', creditGiven:'Credit given', paid:'Paid', myMoney:'My money', myShop:'Settings',
@@ -149,7 +149,7 @@ const T = {
     toneL:'Tone', toneGentle:'Gentle', toneFirm:'Firm', smsShort:'SMS sends a shorter version of this message.',
   },
   pcm: {
-    langName:'Naijá Pidgin', langSub:'Touch am make you hear',
+    langName:'Naijá Pidgin',
     greet:'Welcome to Paychase. I go help you remember who dey owe you, and help you collect your money.',
     credit:'Credit', payment:'Dem pay me', remind:'Remind dem',
     stillOwing:'Dem still dey owe', creditGiven:'Credit wey I give', paid:'Dem don pay', myMoney:'My money', myShop:'Settings',
@@ -286,7 +286,7 @@ const T = {
     toneL:'How e go sound', toneGentle:'Soft', toneFirm:'Strong', smsShort:'SMS go send short version of this message.',
   },
   ha: { /* DRAFT — every string needs native-speaker review before the pilot (PRD §4.1) */
-    langName:'Hausa', langSub:'Taɓa don ji',
+    langName:'Hausa',
     greet:'Barka da zuwa Paychase. Zan taimaka maka ka tuna masu bin ka bashi, ka karɓi kuɗinka.',
     credit:'Bashi', payment:'An biya', remind:'Tunatarwa',
     stillOwing:'Sauran bashi', creditGiven:'Bashin da na bayar', paid:'An biya', myMoney:'Kuɗina', myShop:'Saituna',
@@ -423,7 +423,7 @@ const T = {
     toneL:'Salo', toneGentle:'A hankali', toneFirm:'Da ƙarfi', smsShort:'SMS zai aika gajeren saƙo.',
   },
   fr: {
-    langName:'Français', langSub:'Touchez pour écouter',
+    langName:'Français',
     greet:'Bienvenue sur Paychase. Je vous aide à vous souvenir de qui vous doit de l’argent, et à le récupérer.',
     credit:'Crédit', payment:'Paiement', remind:'Relancer',
     stillOwing:'Reste dû', creditGiven:'Crédit accordé', paid:'Payé', myMoney:'Mon argent', myShop:'Réglages',
@@ -561,7 +561,7 @@ const T = {
   },
   yo: {
 
-    langName:'Yorùbá', langSub:'Tẹ̀ láti gbọ́',
+    langName:'Yorùbá',
     greet:'Ẹ kú àbọ̀ sí Paychase. Màá ràn ọ́ lọ́wọ́ láti rántí àwọn tó jẹ ọ́ lówó, kí owó rẹ lè padà dé.',
     credit:'Àwìn', payment:'Owó tí wọ́n san', remind:'Ránnilétí',
     stillOwing:'Owó tó ṣì kù', creditGiven:'Gbogbo ọjà tí a tà', paid:'Wọ́n ti san', myMoney:'Iṣẹ́ mi', myShop:'Ètò',
@@ -723,7 +723,7 @@ const T = {
   },
   ig: {
 
-    langName:'Igbo', langSub:'Pịa ka ị nụ',
+    langName:'Igbo',
     greet:'Nnọọ na Paychase. A ga m enyere gị aka icheta ndị ji gị ụgwọ, ka ego gị lọghachite.',
     credit:'Ụgwọ', payment:'Ego a kwụrụ', remind:'Chetara',
     stillOwing:'Ego fọdụrụ', creditGiven:'Ngụkọta ihe e rere', paid:'Akwụọla', myMoney:'Azụmahịa m', myShop:'Ntọala',

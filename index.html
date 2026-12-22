@@ -1978,6 +1978,77 @@ button.cshare:active{background:var(--band3)}
   70%{width:11px;background:#E8622F;transform:translateX(0)}78%{width:7px}86%{width:11px;background:#E8622F}94%{width:6px}}
 .h4edge.hid i{animation:none}
 @media (prefers-reduced-motion:reduce){.h4edge i{animation:none}}
+
+/* =====================================================================
+   Part 16: Desktop (1100px and wider)
+   ===================================================================== */
+#app.desk{max-width:none!important;background:transparent;box-shadow:none}
+.dk{--dkc:#fff;--dkl:rgba(30,20,10,.09);--dko:#C2541E;--dkr:#D32F26;--dkg:#1E7A4D;--dkh:rgba(30,20,10,.045);font-family:var(--f-ui);color:var(--ink);background:#F3F1F2;min-height:100dvh}
+:root[data-theme="dark"] .dk{--dkc:#2A2F38;--dkl:rgba(255,255,255,.09);--dko:#FFB27A;--dkr:#FF7B70;--dkg:#8EDB95;--dkh:rgba(255,255,255,.05);background:#1E2229}
+.dk h1,.dk h2,.dk p{margin:0;font-family:var(--f-ui)}
+.dk .num{font-variant-numeric:tabular-nums;font-family:var(--f-ui)}
+.dk button:focus-visible{outline:2px solid var(--tint);outline-offset:2px}
+.dk .av{flex:none;width:38px;height:38px;font-size:14px;box-shadow:none}
+.dk-home{padding:26px 32px 48px}
+.dk-home>*{max-width:1280px;margin-left:auto;margin-right:auto}
+.dk-top{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:22px}
+.dk-top h1{font-size:26px;font-weight:700;letter-spacing:-.02em}
+.dk-top p{margin-top:3px;font-size:15px;color:var(--lbl2)} .dk #hclock{color:var(--dko);font-weight:600}
+.dk-acts{display:flex;gap:8px;flex:none}
+.dk-b{height:34px;padding:0 14px;border-radius:9px;background:var(--dkh);color:var(--ink);font:600 14px var(--f-ui);white-space:nowrap}
+.dk-b.lg{height:42px;padding:0 20px;font-size:15px;border-radius:11px;background:var(--dkc)}
+.dk-b.main{background:#C2541E;color:#fff}
+.dk-b:hover{filter:brightness(.96)} .dk-b.main:hover{filter:brightness(1.08)}
+.dk-kpis{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:14px;margin-bottom:18px} .dk-kpis.one{grid-template-columns:1fr}
+.dk-main,.dk-kpi{position:relative;border-radius:18px;padding:18px 20px;text-align:left;display:flex;flex-direction:column}
+.dk-main{color:#fff;background:linear-gradient(120deg,#C9471C,#D9652B 60%,#E58A3C)}
+.dk-main small,.dk-main>span{font-size:15px;font-weight:500} .dk-main b{font-size:40px;font-weight:700;letter-spacing:-.025em;line-height:1.2;margin:4px 0} .dk-main b i{font-style:normal;font-size:25px;margin-right:2px}
+.dk-hit{position:absolute;inset:0;border-radius:18px} .dk-main .h4eye{z-index:1}
+.dk-kpi{background:var(--dkc);color:var(--ink);justify-content:space-between} .dk-kpi small{font-size:15px;color:var(--lbl2)} .dk-kpi b{font-size:25px;font-weight:700;letter-spacing:-.015em}
+.dk-kpi:hover,.dk-li:hover,.dk-row:hover{background:color-mix(in srgb,var(--dkc) 94%,var(--ink))}
+.dk-cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.dk-card{background:var(--dkc);border-radius:18px;overflow:hidden;margin-bottom:18px}
+.dk-h{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 12px} .dk-h h2,.dk-h2 h2{font-size:17px;font-weight:650} .dk-h>span{font-size:14px;color:var(--lbl2)}
+.dk-task,.dk-li{display:flex;align-items:center;gap:14px;width:100%;padding:11px 20px;text-align:left;border-top:1px solid var(--dkl);background:none;color:var(--ink)}
+.dk-tt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px} .dk-tt b{font-size:15.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis} .dk-tt small{font-size:13.5px;color:var(--lbl2)}
+.dk-li .dk-tt>*,.dk-row .dk-tt>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dk-ta{display:flex;gap:6px;flex:none}
+.dk-ic{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff} .dk-ic .sf{width:20px;height:20px}
+.dk-ic.g{background:#2A9D5C}.dk-ic.b{background:#2F78D0}.dk-ic.r{background:#D9443C}.dk-ic.o{background:#D9652B}.dk-ic.p{background:#5A5BD6}
+.dk-r{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px} .dk-r b{font-size:15.5px;font-weight:600} .dk-r small{font-size:13.5px;color:var(--lbl2)}
+.dk .in,.dk .ok,.dk .dk-r small.ok{color:var(--dkg)} .dk .ow,.dk .dk-r small.ow{color:var(--dko)} .dk .lt,.dk .dk-r small.lt{color:var(--dkr);font-weight:600}
+.dk-age{padding:0 20px 14px} .dk-none{padding:18px 20px;color:var(--lbl2);font-size:15px}
+.dk-link{font:600 14px var(--f-ui);color:var(--dko);padding:4px 0} .dk-link.q{color:var(--lbl2);font-weight:500} .dk-link:hover{text-decoration:underline}
+.dk-more{width:100%;padding:13px;border-top:1px solid var(--dkl);font:600 14.5px var(--f-ui);color:var(--dko);text-align:center}
+.dk-sign{display:flex;align-items:center;gap:14px;background:var(--dkc);border-radius:18px;padding:16px 20px;margin-bottom:18px}
+.dk-intro .h3headrow{margin:0} .dk-intro .h3head{margin:4px 4px 12px} .dk-intro .h3grp{margin:0;border-radius:18px;background:var(--dkc);--h3orange:#D9652B;--h3green:#2A9D5C;--h3blue:#2F78D0} .dk-intro .h3intro .h3ic.rem{background:#2F78D0}
+
+.dk-split{display:grid;grid-template-columns:clamp(330px,30vw,420px) minmax(0,1fr);height:100dvh;min-height:0;overflow:hidden}
+.dk-list,.dk-detail{overflow-y:auto;overscroll-behavior:contain}
+.dk-list{background:var(--dkc);border-right:1px solid var(--dkl)}
+.dk-lh{position:sticky;top:0;z-index:2;background:var(--dkc);padding:22px 18px 12px;border-bottom:1px solid var(--dkl)}
+.dk-lh h1{font-size:17px;font-weight:650} .dk-lh>b{display:block;font-size:30px;font-weight:700;letter-spacing:-.02em;margin-top:4px} .dk-lh>p{font-size:14px;color:var(--lbl2)}
+.dk-lh .osearch{margin:14px 0 10px;background:var(--dkh);min-height:42px} .dk-lh .pfilter{margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px} .dk-lh .pbtn{background:var(--dkh)}
+.dk-list ul{list-style:none;margin:0;padding:6px 8px 24px}
+.dk-row{display:flex;align-items:center;gap:12px;width:100%;padding:10px;border-radius:12px;text-align:left;color:var(--ink);background:none}
+.dk-row.on,.dk-row.on:hover{background:rgba(217,101,43,.14)}
+.dk-detail{padding:26px 32px 60px} .dk-detail>*{max-width:900px;margin-left:auto;margin-right:auto}
+.dk-ch{display:flex;align-items:center;gap:16px;flex-wrap:wrap} .dk-ch .av{width:60px;height:60px;font-size:21px} .dk-ch h1{font-size:25px;font-weight:700;letter-spacing:-.02em;overflow-wrap:anywhere} .dk-ch p{font-size:14.5px;color:var(--lbl2);margin-top:2px} .dk-ch .dk-tt{min-width:200px}
+.dk-stats{display:grid;grid-template-columns:repeat(4,1fr);background:var(--dkc);border-radius:18px;margin-top:20px} .dk-stats>div{padding:15px 18px;min-width:0} .dk-stats>div+div{border-left:1px solid var(--dkl)} .dk-stats small{display:block;font-size:14px;color:var(--lbl2)} .dk-stats b{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.dk-h2{display:flex;align-items:baseline;justify-content:space-between;padding:26px 4px 10px} .dk-h2 span{display:flex;gap:18px}
+.dk-item{background:var(--dkc);border-radius:18px;margin-bottom:12px;overflow:hidden}
+.dk-ih{display:flex;gap:16px;padding:15px 20px 12px} .dk-ih .dk-r b{font-size:17px}
+.dk-its{display:flex;flex-wrap:wrap;gap:4px 20px;padding:0 20px 12px;font-size:14px;color:var(--lbl2)} .dk-its b{font-weight:600;color:var(--ink)}
+.dk-np{padding:9px 20px;border-top:1px solid var(--dkl);font-size:14px;color:var(--lbl2)}
+.dk-if{display:flex;gap:18px;padding:8px 20px;border-top:1px solid var(--dkl)} .dk-ph{display:block;max-height:120px;border-radius:10px;margin:0 20px 12px}
+.dk-ev>div{display:grid;grid-template-columns:110px 1fr auto;gap:12px;padding:10px 20px;font-size:14px} .dk-ev>div+div{border-top:1px solid var(--dkl)} .dk-ev span:first-child{color:var(--lbl2)}
+.dk-b.soft{background:rgba(217,101,43,.14);color:var(--dko)}
+.dk-la .dk-link{display:inline-block;margin-left:12px}
+.dk-lh .pbtn{font-size:13.5px;padding:0 9px;gap:4px;min-height:34px} .dk-lh .pbtn svg{width:14px;height:14px}
+.dk-pay{display:flex;align-items:center;gap:18px;padding:10px 20px;border-top:1px solid var(--dkl)} .dk-pay .dk-tt b{font-size:14.5px} .dk-pay>b{min-width:92px;text-align:right;font-size:15px;font-weight:600} .dk-pay .dk-ph{margin:6px 0 0}
+.dk-la{display:flex;gap:14px;flex:none}
+@media (max-width:1379px){ .dk-home .dk-task{flex-wrap:wrap} .dk-home .dk-task .dk-tt{min-width:180px} .dk-home .dk-task .dk-ta{margin-left:50px;flex-basis:calc(100% - 50px)} .dk-stats b{font-size:17px} .dk-stats>div{padding:13px 14px} .dk-home{padding:22px 24px 40px} .dk-detail{padding:22px 22px 50px} }
+.lang:nth-child(5){background:#5A5BD6;color:#fff} .lang:nth-child(6){background:#3C4452;color:#fff}
 </style>
 </head><body><div id="app"></div><div id="toast" aria-live="polite"></div><div id="print"></div>
 <script>//---------------------------------------------------------------------
@@ -4288,7 +4359,7 @@ var qrcode = function() {
 /* Hausa strings are a DRAFT for layout only — replace with native-speaker wording before pilot (PRD §4.1). */
 const T = {
   en: {
-    langName:'English', langSub:'Tap to hear',
+    langName:'English',
     greet:'Welcome to Paychase. I will help you remember who owes you, and get your money back.',
     credit:'Credit', payment:'Payment', remind:'Remind',
     stillOwing:'Still owing', creditGiven:'Credit given', paid:'Paid', myMoney:'My money', myShop:'Settings',
@@ -4429,7 +4500,7 @@ const T = {
     toneL:'Tone', toneGentle:'Gentle', toneFirm:'Firm', smsShort:'SMS sends a shorter version of this message.',
   },
   pcm: {
-    langName:'Naijá Pidgin', langSub:'Touch am make you hear',
+    langName:'Naijá Pidgin',
     greet:'Welcome to Paychase. I go help you remember who dey owe you, and help you collect your money.',
     credit:'Credit', payment:'Dem pay me', remind:'Remind dem',
     stillOwing:'Dem still dey owe', creditGiven:'Credit wey I give', paid:'Dem don pay', myMoney:'My money', myShop:'Settings',
@@ -4566,7 +4637,7 @@ const T = {
     toneL:'How e go sound', toneGentle:'Soft', toneFirm:'Strong', smsShort:'SMS go send short version of this message.',
   },
   ha: { /* DRAFT — every string needs native-speaker review before the pilot (PRD §4.1) */
-    langName:'Hausa', langSub:'Taɓa don ji',
+    langName:'Hausa',
     greet:'Barka da zuwa Paychase. Zan taimaka maka ka tuna masu bin ka bashi, ka karɓi kuɗinka.',
     credit:'Bashi', payment:'An biya', remind:'Tunatarwa',
     stillOwing:'Sauran bashi', creditGiven:'Bashin da na bayar', paid:'An biya', myMoney:'Kuɗina', myShop:'Saituna',
@@ -4703,7 +4774,7 @@ const T = {
     toneL:'Salo', toneGentle:'A hankali', toneFirm:'Da ƙarfi', smsShort:'SMS zai aika gajeren saƙo.',
   },
   fr: {
-    langName:'Français', langSub:'Touchez pour écouter',
+    langName:'Français',
     greet:'Bienvenue sur Paychase. Je vous aide à vous souvenir de qui vous doit de l’argent, et à le récupérer.',
     credit:'Crédit', payment:'Paiement', remind:'Relancer',
     stillOwing:'Reste dû', creditGiven:'Crédit accordé', paid:'Payé', myMoney:'Mon argent', myShop:'Réglages',
@@ -4841,7 +4912,7 @@ const T = {
   },
   yo: {
 
-    langName:'Yorùbá', langSub:'Tẹ̀ láti gbọ́',
+    langName:'Yorùbá',
     greet:'Ẹ kú àbọ̀ sí Paychase. Màá ràn ọ́ lọ́wọ́ láti rántí àwọn tó jẹ ọ́ lówó, kí owó rẹ lè padà dé.',
     credit:'Àwìn', payment:'Owó tí wọ́n san', remind:'Ránnilétí',
     stillOwing:'Owó tó ṣì kù', creditGiven:'Gbogbo ọjà tí a tà', paid:'Wọ́n ti san', myMoney:'Iṣẹ́ mi', myShop:'Ètò',
@@ -5003,7 +5074,7 @@ const T = {
   },
   ig: {
 
-    langName:'Igbo', langSub:'Pịa ka ị nụ',
+    langName:'Igbo',
     greet:'Nnọọ na Paychase. A ga m enyere gị aka icheta ndị ji gị ụgwọ, ka ego gị lọghachite.',
     credit:'Ụgwọ', payment:'Ego a kwụrụ', remind:'Chetara',
     stillOwing:'Ego fọdụrụ', creditGiven:'Ngụkọta ihe e rere', paid:'Akwụọla', myMoney:'Azụmahịa m', myShop:'Ntọala',
@@ -5622,13 +5693,13 @@ function render(){
   else if(!S.meta.onboarded) h=viewOnb();
   else switch(S.view.v){
     case 'flow': h=viewFlow(); break;
-    case 'person': h=L.P[S.view.id]?viewPerson():viewHome(); break;
+    case 'person': h=L.P[S.view.id]?(isDesk()?deskOwing():viewPerson()):viewHome(); break;
     case 'money': h=viewMoney(); break;
     case 'remind': h=viewRemind(); break;
     case 'compose': h=viewCompose(); break;
     case 'shop': h=allowed('bizEdit')?viewShop():viewShop().replace(/<!--biz-->[\s\S]*<!--\/biz-->/,''); break;
     case 'inbox': h=viewInbox(); break;
-    case 'owing': h=viewOwing(); break;
+    case 'owing': h=isDesk()?deskOwing():viewOwing(); break;
     case 'guide': h=viewGuide(); break;
     case 'plans': h=viewPlans(); break; case 'hub': h=viewHub(); break; case 'catalogue': h=viewCatalogue(); break; case 'item': h=viewItem(); break;
     case 'quotes': h=viewQuotes(); break; case 'quoteNew': h=viewQuoteNew(); break; case 'quote': h=viewQuote(); break; case 'sales': h=viewSales(); break; case 'stock': h=viewStock(); break;
@@ -5636,10 +5707,13 @@ function render(){
     case 'brief': h=viewBrief(); break; case 'alertr': h=viewAlert(); break;
     case 'legal': h=viewLegal(); break; case 'customers': h=viewCustomers(); break; case 'cust': h=L.P[S.view.id]?viewCust():viewCustomers(); break; case 'bcast': h=viewBcast(); break;
     case 'account': h=viewAccount(); break; case 'team': h=viewTeam(); break; case 'staff': h=viewStaff(); break;
-    default: h=`<div class="hgrid">${viewHome()}${homePanel()}</div>`;
+    default: h=isDesk()?deskHome():viewHome();
   }
+  const kl=$('#dkl'), kd=$('#dkd'), ks=[kl?kl.scrollTop:0, kd?kd.scrollTop:0, kd?kd.dataset.pid:''];
   app().innerHTML = h + (S.locked?'':viewUndo()) + (S.locked?'':viewTabBar()) + viewSide() + viewModal();
   if(typeof homeGuard==='function'){ const arrived=S.view.v==='home' && S.lastV!=='home'; setTimeout(()=>homeGuard(arrived),0); } S.lastV=S.view.v;
+  if(kl && $('#dkl')){ $('#dkl').scrollTop=ks[0]; if($('#dkd').dataset.pid===ks[2]) $('#dkd').scrollTop=ks[1]; }
+  app().classList.toggle('desk', isDesk() && !S.locked && !!S.meta.onboarded && !!document.querySelector('#app>.dk'));
   app().classList.toggle('wide', WIDE.has(S.view.v)); app().classList.toggle('homewide', !S.locked && S.meta.onboarded && !WIDE.has(S.view.v) && !['flow','person','money','remind','compose','shop','inbox','owing','guide'].includes(S.view.v)); document.body.classList.toggle('hasside', !!(S.meta.onboarded && !S.locked));
   const af=app().querySelector('[data-autofocus]'); if(af){ try{ af.focus({preventScroll:true}); }catch(e){} }
   postRender();
@@ -5813,7 +5887,7 @@ function custList(){
 }
 function custListHtml(){
   const list=custList();
-  return list.length?list.map(custRow).join(''):`<li class="cempty">${esc(S.oq?t('noMatch'):(S.owingFilter==='paid'?t('cNoPaid'):(L.owing.length?t('nobodyHere'):t('allPaidUp'))))}</li>`;
+  return list.length?list.map(isDesk()?deskRow:custRow).join(''):`<li class="cempty">${esc(S.oq?t('noMatch'):(S.owingFilter==='paid'?t('cNoPaid'):(L.owing.length?t('nobodyHere'):t('allPaidUp'))))}</li>`;
 }
 function viewOwing(){
   const all=L.owing.map(p=>({p, i:owingInfo(p)}));
@@ -6427,7 +6501,8 @@ function viewOnb(){
   if(st==='lang') return `<section class="onb">${brand}
     <div class="onbwhy"><b>${esc(t('tagline'))}</b><span>${esc(t('introB'))}</span>
       <ul>${[['goods','owe','i1t'],['cashIn','in','i2t'],['remind','rem','i3t']].map(([ic,c,k])=>`<li><span class="isic ${c}">${sfIcon(ic)}</span>${esc(t(k))}</li>`).join('')}</ul><small class="onbby">${esc(t('madeBy'))}</small></div>
-    <div class="langs">${LANGS.map(([k])=>`<button class="lang ${m.lang===k?'on':''}" data-act="pickLang" data-l="${k}"><span>${esc(T[k].langName)}<small>${esc(T[k].langSub||T.en.langSub)}</small></span>${svg('speaker')}</button>`).join('')}</div>
+    ${isDesk()?`<button class="linkbtn" data-act="onbSignIn">${esc(t('dkHave'))}</button>`:''}
+    <div class="langs">${LANGS.map(([k])=>`<button class="lang ${m.lang===k?'on':''}" data-act="pickLang" data-l="${k}"><span>${esc(T[k].langName)}</span></button>`).join('')}</div>
     <div class="fbody"></div>
     ${legalLine()}
     <div class="cta"><button class="btn grow" data-act="onb" data-to="shop">${esc(t('next'))}</button></div></section>`;
@@ -6906,7 +6981,7 @@ const A = {
   noop:()=>{},
   owingFilter:(d)=>{ S.owingFilter=d.v; S.oq=''; S.enterList=true; render(); },
   custToggle:(d)=>{ buzz(6); S.openCust = S.openCust===d.pid ? null : d.pid; S.custAll=null; const y=window.scrollY; render(); window.scrollTo(0,y); custReveal(); },
-  custOpen:(d)=>{ buzz(6); S.openCust=d.pid; S.custAll=null; S.oq=''; const p=L.P[d.pid]; S.owingFilter = p&&p.balance===0 ? 'paid' : 'all'; go({v:'owing'}); custReveal(); },
+  custOpen:(d)=>{ if(isDesk() && L.P[d.pid]) return deskGo(d.pid); buzz(6); S.openCust=d.pid; S.custAll=null; S.oq=''; const p=L.P[d.pid]; S.owingFilter = p&&p.balance===0 ? 'paid' : 'all'; go({v:'owing'}); custReveal(); },
   custAll:(d)=>{ S.custAll=d.pid; const y=window.scrollY; render(); window.scrollTo(0,y); },
   oqClear:()=>{ S.oq=''; render(); const i=$('#oq'); if(i) i.focus(); },
   shopSec:(d)=>{ buzz(6); go({v:'shop', sec:d.v||''}); },
@@ -8070,8 +8145,8 @@ function viewSide(){
   return `<aside class="side" aria-label="${esc(t('menu'))}">
     <div class="sbrand">${S.meta.shopPhoto?`<span class="av"><img src="${S.meta.shopPhoto}" alt=""></span>`:`<span class="av shopico">${svg('shop')}</span>`}<b>${esc(S.meta.shopName||'Paychase')}</b></div>
     <nav>
-      ${it('tab','data-v="home"','home',t('home'),v==='home'||v==='person')}
-      ${it('tab','data-v="owing"','ledger',t('toRecover'),v==='owing',badge(L.owing.length))}
+      ${it('tab','data-v="home"','home',t('home'),v==='home')}
+      ${it('tab','data-v="owing"','ledger',t('toRecover'),v==='owing'||v==='person',badge(L.owing.length))}
       ${it('tab','data-v="inbox"','bell',t('notes'),v==='inbox',badge(n))}
       ${allowed('money')?it('tab','data-v="money"','chart',t('myMoney'),v==='money'):''}
       <h4>${esc(t('sideRecord'))}</h4>
@@ -8090,25 +8165,6 @@ function viewSide(){
       ${it('tab','data-v="shop"','gear',t('myShop'),v==='shop')}
       ${it('go','data-v="guide"','map',t('guide'),v==='guide')}
     </nav></aside>`;
-}
-
-/* ---------- Desktop home: the phone home on the left, a today panel on the right ---------- */
-function homePanel(){
-  const td=today(); let sales=0, inn=0, out=0;
-  for(const d of Object.values(L.debts)) if(!d.rev && d.day===td) sales+=d.amount;
-  for(const y of Object.values(L.pays)) if(!y.rev && y.state==='Confirmed' && (y.stateAt?dayOf(y.stateAt):y.day)===td) inn+=y.amount;
-  for(const e of Object.values(L.exps||{})) if(!e.rev && e.day===td) out+=e.amount;
-  const latest=Object.values(L.debts).filter(d=>!d.rev).sort((a,b)=>b.at-a.at).slice(0,6);
-  const low=can('stock')?Object.values(L.items||{}).filter(i=>i.low):[]; const oq=Object.values(L.quotes||{}).filter(q=>q.status==='open').length;
-  const stat=(k,v,c)=>`<div class="h3stat"><small>${esc(t(k))}</small><b class="num ${c}">${esc(fmt(v))}</b></div>`;
-  return `<aside class="hpanel h3panel">
-    <h2 class="h3head">${esc(t('todayL'))}<small>${esc(fmtDate(td,true))}</small></h2>
-    <div class="h3stats">${stat('salesToday',sales,'')}${stat('collectedToday',inn,'in')}${stat('spentToday',out,'out')}</div>
-    ${low.length||oq?`<div class="h3grp" style="margin-top:12px">${low.length?`<button class="h3row" data-act="wgo" data-v="stock" data-f="stock"><span class="h3ic warn">${svg('warn')}</span><span class="h3t"><b>${esc(t('noteLow',low.length))}</b><small>${esc(low.slice(0,3).map(i=>i.name).join(', '))}</small></span>${svg('chev','dchev')}</button>`:''}
-      ${oq?`<button class="h3row" data-act="wgo" data-v="quotes" data-f="quotes"><span class="h3ic doc">${sfIcon('doc')}</span><span class="h3t"><b>${esc(t('openQuotes',oq))}</b></span>${svg('chev','dchev')}</button>`:''}</div>`:''}
-    ${latest.length?`<div class="h3headrow"><h2 class="h3head">${esc(t('latestSales'))}</h2>${can('sales')?`<button class="h3link" data-act="wgo" data-v="sales" data-f="sales">${esc(t('seeAll'))}</button>`:''}</div>
-    <div class="h3grp">${latest.map(d=>{ const p=L.P[d.personId]; return `<button class="h3row" data-act="${p&&!p.walkin?'person':'noop'}" data-id="${p?p.id:''}"><span class="h3t"><b>${esc(p?personLabel(p):'')}</b><small>${esc(shortDay(d.day))} · ${esc(d.ref||'')}</small></span><span class="h3r"><span class="num">${esc(fmt(d.amount))}</span>${d.bal>0?`<small class="ow">${esc(t('stillOwing'))} ${esc(fmt(d.bal))}</small>`:`<small>${esc(t('paid'))}</small>`}</span></button>`; }).join('')}</div>`:''}
-  </aside>`;
 }
 
 /* ---------- Actions ---------- */
@@ -8521,7 +8577,7 @@ async function authFromLink(){
    it lives in its own layer (#tour) so re-renders underneath do not break it. */
 function tourSteps(){
   const st=[
-    {sel:'.h4card.c1', k:'tr1'},
+    {sel:'.h4card.c1,.dk-main', k:'tr1'},
     {sel:'#hqa', k:'trQA'},
     {sel:'.h4av', k:'tr2', alt:'.side'},
     {sel:'.tabbar [data-v="owing"]', k:'tr3', alt:'.side [data-v="owing"]'},
@@ -9725,6 +9781,169 @@ const VOICE_T = {
   ig:{vT:'Kwuo ya', vRead:'Ghọta ya', vApply:'Ọ dị mma — lelee ma chekwaa', pkT:'Onye ahịa zara', bPromH:'Ha mebiri nkwa', vSayRow:'Kwuo ahịa ma ọ bụ ịkwụ ụgwọ'},
 };
 for(const k in VOICE_T) if(T[k]) Object.assign(T[k], VOICE_T[k]);
+
+/* =====================================================================
+   Part 16: Desktop (1100px and wider). Same records and money rules as the
+   phone, laid out for sitting down to review and chase.
+   • Home: figures across the top, what needs you, who owes you.
+   • To recover: customer list on the left, the chosen customer on the right.
+   The phone and tablet layouts are untouched.
+   ===================================================================== */
+const DESK_MQ=window.matchMedia?matchMedia('(min-width:1100px)'):null;
+function isDesk(){ return !!(DESK_MQ && DESK_MQ.matches); }
+const DESK_VIEWS=new Set(['home','owing','person']);
+if(DESK_MQ){ try{ DESK_MQ.addEventListener('change',()=>{ if(L && S.meta && !S.locked && DESK_VIEWS.has(S.view.v)) render(); }); }catch(e){} }
+function deskAmt(n){ return S.meta.hideBal?'••••••':fmt(n); }
+
+/* ---------- Home ---------- */
+function deskTask(o){ return `<div class="dk-task"><span class="dk-ic ${o.cls}">${sfIcon(o.icon)||''}</span>
+  <span class="dk-tt"><b>${esc(o.title)}</b><small>${o.sub}</small></span><span class="dk-ta">${o.acts}</span></div>`; }
+function deskTasks(){
+  const td=today(), b=(label,act,data,main)=>`<button class="dk-b ${main===2?'main':main?'soft':''}" data-act="${act}" ${data||''}>${esc(label)}</button>`;
+  const rows=notes().items.map(n=>{
+    if(n.kind==='alert'){ const m=n.y.method==='Transfer'?t('transfer'):n.y.method==='Paystack'?t('waitingPaystack'):t('other');
+      return deskTask({cls:'g',icon:'cashIn',title:t('noteAlert',personLabel(n.p)),sub:`${esc(m)} · <span class="num">${esc(deskAmt(n.y.amount))}</span> · ${esc(fmtDate(n.y.day))}`,
+        acts:b(t('itArrived'),'arrived',`data-id="${n.y.id}"`,2)+b(t('itDidNot'),'notcome',`data-id="${n.y.id}"`)}); }
+    if(n.kind==='due') return deskTask({cls:'b',icon:'remind',title:personLabel(n.p),sub:`${esc(n.first===td?t('promisedToday'):t('promisedLate',fmtDate(n.first)))} · <span class="num">${esc(deskAmt(n.p.balance))}</span>`,
+        acts:n.p.phone?b(t('reviewSend'),'dueSend',`data-pid="${n.p.id}"`,1)+b(t('later'),'fupLater',`data-pid="${n.p.id}"`)+b(t('skipToday'),'fupSkip',`data-pid="${n.p.id}"`):b(t('addNumber'),'changeNumber',`data-id="${n.p.id}"`,1)});
+    if(n.kind==='spend') return deskTask({cls:'r',icon:'wallOut',title:t('noteSpend'),sub:esc(t('noteSpendSub')),acts:b(t('moneyOut'),'startOut','',1)+b(t('noSpendToday'),'noSpend')});
+    if(n.kind==='vat') return deskTask({cls:'o',icon:'doc',title:n.title,sub:esc(n.sub),acts:b(t('open_'),'tab',`data-v="${n.tab||'shop'}"`,1)});
+    return deskTask({cls:'p',icon:'doc',title:t('noteBackup'),sub:esc(t('noteBackupSub',S.meta.lastBackup?fmtDate(S.meta.lastBackup,true):'')),acts:b(t('saveBackup'),'exportBackup','',1)});
+  });
+  const oq=Object.values(L.quotes||{}).filter(q=>q.status==='open').length;
+  if(oq && can('quotes')) rows.push(deskTask({cls:'b',icon:'doc',title:t('openQuotes',oq),sub:'',acts:b(t('open_'),'wgo','data-v="quotes" data-f="quotes"',1)}));
+  return rows;
+}
+function deskAging(){
+  const g={late:0,soon:0,later:0,nodate:0}; for(const p of L.owing) g[owingInfo(p).group]+=p.balance;
+  const lab={late:'fLate',soon:'fSoon',later:'fLater',nodate:'fNoDate'}; if(!L.owing.length) return '';
+  return `<div class="dk-age"><div class="ostack2" aria-hidden="true">${Object.keys(g).map(k=>g[k]?`<i class="g-${k}" style="flex:${g[k]}"></i>`:'').join('')}</div>
+    <div class="olegend">${Object.keys(g).map(k=>g[k]?`<span class="g-${k}"><i></i>${esc(t(lab[k]))} <b class="num">${esc(deskAmt(g[k]))}</b></span>`:'').join('')}</div></div>`;
+}
+/* The computer keeps its own notebook until the owner signs in: say so instead of looking empty */
+function deskSignIn(){ if((acct()||{}).bid || recordCount()>0) return '';
+  return `<div class="dk-sign"><span class="dk-ic o">${sfIcon('phone')}</span><span class="dk-tt"><b>${esc(t('dkSignT'))}</b><small>${esc(t('dkSignB'))}</small></span><button class="dk-b main" data-act="go" data-v="account">${esc(t('dkSignGo'))}</button></div>`; }
+function deskHome(){
+  const owing=L.owing, late=owing.filter(p=>p.late).length, d=homeToday(), mon=allowed('money');
+  const cur=S.meta.currency||'₦', cfa=cur==='CFA', hide=!!S.meta.hideBal, nm=(S.meta.shopName||'').trim();
+  const big=hide?'<span class="h4dots">••••••</span>':`${cfa?'':`<i>${esc(cur)}</i>`}<span id="totn">${esc(fmtParts(S.shownTotal==null?0:S.shownTotal).n)}</span>${cfa?' <i>CFA</i>':''}`;
+  const kpi=(k,v,data)=>`<button class="dk-kpi" ${data}><small>${esc(t(k))}</small><b class="num">${esc(deskAmt(v))}</b></button>`;
+  const tasks=deskTasks();
+  const top=owing.map(p=>({p,i:owingInfo(p)})).sort((a,b)=>b.i.days-a.i.days||b.p.balance-a.p.balance).slice(0,8);
+  const pays=Object.values(L.pays).filter(y=>!y.rev&&y.state==='Confirmed'&&L.P[y.personId]).sort((a,b)=>(b.stateAt||b.at)-(a.stateAt||a.at)).slice(0,6);
+  return `<section class="dk dk-home">
+    <header class="dk-top"><div><h1>${esc(greet())}${nm?`, ${esc(nm)}`:''}</h1><p><span id="hdate">${esc(dateLine())}</span> · <span id="hclock">${esc(nowHM())}</span></p></div>
+      <div class="dk-acts" id="hqa">${allowed('out')?`<button class="dk-b lg" data-act="startOut">${esc(t('moneyOut'))}</button>`:''}${allowed('pay')&&owing.length?`<button class="dk-b lg" data-act="startPay">${esc(t('payment'))}</button>`:''}${allowed('sale')?`<button class="dk-b lg main" data-act="startCredit">${esc(t('newSale'))}</button>`:''}</div></header>
+    ${deskSignIn()}
+    <div class="dk-kpis ${mon?'':'one'}"><div class="dk-main"><button class="dk-hit" data-act="go" data-v="owing" aria-label="${esc(t('toRecover'))}"></button><small>${esc(t('moneyToRecover'))}</small><b class="num">${big}</b>
+        <span>${owing.length?`${esc(t('hCust',owing.length))}${late?` · ${esc(t('lateN',late))}`:''}`:esc(t('hNone'))}</span>
+        <button class="h4eye" data-act="hideBal" aria-label="${esc(hide?t('hShow'):t('hHide'))}">${hide?I4.eye:I4.eyeOff}</button></div>
+      ${mon?kpi('collectedToday',d.inn,'data-act="tab" data-v="money"')+kpi('spentToday',d.out,'data-act="tab" data-v="money"')+kpi('salesToday',d.sales,'data-act="wgo" data-v="sales" data-f="sales"'):''}</div>
+    <div class="dk-cols"><div>
+      <section class="dk-card"><div class="dk-h"><h2>${esc(t('hNeeds'))}</h2>${tasks.length?`<span>${tasks.length}</span>`:''}</div>
+        ${tasks.length?tasks.slice(0,8).join('')+(tasks.length>8?`<button class="dk-more" data-act="tab" data-v="inbox">${esc(t('seeAll'))}</button>`:''):`<p class="dk-none">${esc(t('upToDateSub'))}</p>`}</section>
+      ${pays.length?`<section class="dk-card"><div class="dk-h"><h2>${esc(t('dkPays'))}</h2></div>${pays.map(y=>{ const p=L.P[y.personId]; const m={Cash:t('cash'),Transfer:t('transfer'),Other:t('other'),Paystack:t('paystackL')}[y.method]||y.method;
+        return `<button class="dk-li" data-act="${p.walkin?'noop':'deskPick'}" data-pid="${p.id}">${avatar(p)}<span class="dk-tt"><b>${esc(personLabel(p))}</b><small>${esc(m)}${y.rc?' · '+esc(y.rc):''}</small></span><span class="dk-r"><b class="num in">+${esc(deskAmt(y.amount))}</b><small>${esc(shortDay(y.stateAt?dayOf(y.stateAt):y.day))}</small></span></button>`; }).join('')}</section>`:''}
+    </div><div>
+      ${owing.length?`<section class="dk-card"><div class="dk-h"><h2>${esc(t('hWhoOwes'))}</h2><button class="dk-link" data-act="go" data-v="owing">${esc(t('seeAll'))}</button></div>${deskAging()}
+        ${top.map(({p,i})=>`<button class="dk-li" data-act="deskPick" data-pid="${p.id}">${avatar(p)}<span class="dk-tt"><b>${esc(personLabel(p))}</b><small>${esc((lastDebt(p)||{}).desc||personSub(p))}</small></span><span class="dk-r"><b class="num">${esc(deskAmt(p.balance))}</b><small class="${i.late?'lt':''}">${esc(i.late?t('daysLate',i.days):i.firstDue?t('dueOn',fmtDate(i.firstDue)):t('noDate'))}</small></span></button>`).join('')}</section>`
+      :`<div class="dk-intro">${introCard()}</div>`}
+    </div></div></section>`;
+}
+
+/* ---------- To recover: list on the left, customer on the right ---------- */
+function deskRow(p){
+  const i=owingInfo(p), on=S.openCust===p.id; const ld=lastDebt(p)||p.debts.filter(d=>!d.rev).sort((a,b)=>b.at-a.at)[0];
+  const st=p.balance===0?t('stPaid'):i.late?t('daysLate',i.days):i.firstDue?t('dueOn',fmtDate(i.firstDue)):t('noDate');
+  return `<li id="cr-${p.id}"><button class="dk-row ${on?'on':''}" data-act="deskPick" data-pid="${p.id}" aria-current="${on}">${avatar(p)}<span class="dk-tt"><b>${esc(personLabel(p))}</b><small>${esc(ld?(ld.desc||t('newSale')):personSub(p))}</small></span><span class="dk-r"><b class="num">${esc(fmt(p.balance))}</b><small class="${i.late?'lt':''}">${esc(st)}</small></span></button></li>`;
+}
+const deskKey=()=>(S.owingFilter||'all')+'|'+(S.owingPer||'all');
+function deskSel(list){
+  if(S.deskFk!==deskKey()){ S.deskFk=deskKey(); S.deskKeep=null; }
+  if(S.view.v==='person' && L.P[S.view.id]) return S.view.id;
+  if(S.openCust && L.P[S.openCust] && (S.oq || S.deskKeep===S.openCust || list.some(p=>p.id===S.openCust))) return S.openCust;
+  return list[0]?list[0].id:null;
+}
+function deskOwing(){
+  let list=custList();
+  if(S.view.v==='person' && !list.some(p=>p.id===S.view.id)){ S.oq=''; S.owingPer='all'; S.owingFilter=L.P[S.view.id].balance===0?'paid':'all'; S.deskFk=deskKey(); list=custList(); }
+  S.openCust=deskSel(list);
+  const p=S.openCust&&L.P[S.openCust];
+  const f=S.owingFilter||'all', inf=L.owing.map(x=>owingInfo(x).group), cnt=g=>g==='all'?inf.length:inf.filter(x=>x===g).length;
+  const paidN=Object.values(L.P).filter(x=>x.balance===0 && x.debts.some(d=>!d.rev)).length;
+  const label={all:'fAll',late:'fLate',soon:'fSoon',later:'fLater',nodate:'fNoDate',paid:'fPaidUp'}, fp=fmtParts(L.owing.reduce((a,x)=>a+x.balance,0));
+  return `<section class="dk dk-split">
+    <div class="dk-list" id="dkl"><div class="dk-lh"><h1>${esc(t('toRecover'))}</h1><b class="num">${esc(fp.cur)}${esc(fp.n)}</b>
+        <p>${esc(t('owingSum',inf.length,cnt('late')))}</p>
+        <label class="osearch">${svg('search')}<span class="sr">${esc(t('cSearch'))}</span><input id="oq" type="search" autocomplete="off" placeholder="${esc(t('cSearch'))}" value="${esc(S.oq||'')}" data-in="oq"></label>
+        <div class="pfilter ofbtns">
+          ${filterBtn('owingFilterV', S.oq?'all':f, Object.keys(label).map(g=>{ const n=g==='paid'?paidN:cnt(g); return [g,`${t(label[g])} (${n})`,`${t(label[g])} · ${n}`]; }),'filter',t('filterL'))}
+          ${filterBtn('owingPerV', S.owingPer||'all', PERIODS.map(([k,l])=>[k,t(l),k==='all'?t('allTime'):t(l)]),'calendar',t('periodSold'))}
+          ${filterBtn('owingSortV', S.owingSort||'recent', [['recent','sRecent'],['big','sBig'],['late','sLate'],['old','sOld'],['az','sAZ']].map(([k,l])=>[k,t(l)]),'sort',t('sortL'))}</div></div>
+      <ul id="olist">${custListHtml()}</ul></div>
+    <div class="dk-detail" id="dkd" data-pid="${p?p.id:''}">${p?deskCust(p):`<p class="dk-none">${esc(L.owing.length?t('nobodyHere'):t('allPaidUp'))}</p>`}</div></section>`;
+}
+function deskCust(p){
+  const i=owingInfo(p), sales=p.debts.filter(d=>!d.rev).sort((a,b)=>b.at-a.at), pays=p.pays.filter(y=>!y.rev&&y.state!=='Rejected');
+  const bought=sales.reduce((a,d)=>a+d.amount,0), paid=pays.filter(y=>y.state==='Confirmed').reduce((a,y)=>a+y.amount,0);
+  const mName=y=>({Cash:t('cash'),Transfer:t('transfer'),Other:t('other'),Paystack:t('paystackL')}[y.method]||y.method);
+  const lk=(act,data,label,cls='')=>`<button class="dk-link ${cls}" data-act="${act}" ${data}>${esc(label)}</button>`;
+  const photo=id=>id&&S.media.get(id)?`<img class="dk-ph" src="${S.media.get(id)}" alt="">`:'';
+  /* An item and the payments towards it share one reference and stay together */
+  const pay=(n,y,amt,ref)=>`<div class="dk-pay ${y.state==='Waiting'?'wait':''}"><span class="dk-tt"><b>${ref?`<span class="cref2">${esc(ref)}</span> · `:''}${esc(t('cTxN',n))}</b><small>${esc(fmtDate(y.day))} · ${esc(fmtTime(y.at))} · ${esc(mName(y))}${y.rc&&y.state==='Confirmed'?' · '+esc(y.rc):''}${amt<y.amount?' · '+esc(t('cOfPay',fmt(y.amount))):''}${y.state==='Waiting'?' · '+esc(t('waiting')):''}</small>${photo(y.proofId)}</span>
+      <span class="dk-la">${y.state==='Waiting'?lk('arrived',`data-id="${y.id}"`,t('itArrived'))+lk('notcome',`data-id="${y.id}"`,t('itDidNot'),'q'):lk('shareDoc',`data-id="${y.id}"`,t('shareReceipt'))}${lk('cancelRec',`data-id="${y.id}"`,t('cancelThis'),'q')}</span><b class="num ${y.state==='Confirmed'?'in':''}">+${esc(fmt(amt))}</b></div>`;
+  const lim=S.custAll===p.id?sales.length:10;
+  const item=d=>{ let n=0; const st=d.bal===0?t('stPaid'):d.paidAmt?`${fmt(d.bal)} ${t('cLeft')}`:t('stOwing');
+    const tx=d.apps.map(a=>({a,y:L.pays[a.payId]})).filter(x=>x.y).sort((a,b)=>a.y.at-b.y.at).map(x=>pay(++n,x.y,x.a.amount,d.ref)).join('')+pays.filter(y=>y.state==='Waiting'&&y.forDebt===d.id).map(y=>pay(++n,y,y.amount,d.ref)).join('');
+    const late=d.bal>0&&d.due&&d.due<today();
+    return `<section class="dk-item"><div class="dk-ih"><div class="dk-tt"><b>${esc(d.desc||t('newSale'))}</b><small><span class="cref2">${esc(d.ref)}</span> · ${esc(fmtDate(d.day,true))} · ${esc(fmtTime(d.at))}${d.bal>0?` · <span class="${late?'lt':''}">${esc(t('payBy'))}: ${esc(d.due?fmtDate(d.due):t('noDateShort'))}</span>`:''}</small></div><span class="dk-r"><b class="num">${esc(fmt(d.amount))}</b><small class="${d.bal===0?'ok':'ow'}">${esc(st)}</small></span></div>
+      ${d.items&&d.items.length?`<div class="dk-its">${d.items.map(x=>`<span>${x.qty>1?x.qty+' × ':''}${esc(x.desc)} <b class="num">${esc(fmt(x.price*x.qty))}</b></span>`).join('')}</div>`:''}${photo(d.photoId)}
+      ${tx?tx:`<p class="dk-np">${esc(t('cNoPayYet'))}</p>`}
+      <div class="dk-if">${lk('shareDoc',`data-id="${d.id}"`,t('shareInvoice'))}${d.bal>0?lk('promiseFor',`data-pid="${p.id}" data-debt="${d.id}"`,t('changePayDay')):''}${lk('cancelRec',`data-id="${d.id}"`,t('cancelThis'),'q')}</div></section>`; };
+  const loose=[]; for(const y of pays){ const used=y.apps.reduce((a,x)=>a+x.amount,0); if(y.state==='Confirmed'&&y.amount-used>0) loose.push([y,y.amount-used]); if(y.state==='Waiting'&&!(y.forDebt&&L.debts[y.forDebt])) loose.push([y,y.amount]); }
+  /* Everything that is not an item or a payment: reminders, promises, numbers, cancellations */
+  const ev=[]; for(const r of p.rems) ev.push([r.at,r.day,t('reminderVia',r.channel),fmt(r.total)]);
+  for(const r of (p.promises||[])) ev.push([r.at,r.day,t('promised',r.due?fmtDate(r.due,true):t('noDate')),'']);
+  for(const y of p.pays) if(!y.rev&&y.state==='Rejected') ev.push([y.at,y.day,`${t('payment')} · ${t('rejected')}`,fmt(y.amount)]);
+  for(const x of [...p.debts,...p.pays]) if(x.rev) ev.push([x.rev.at,x.rev.day,`${t('cancelledRec',x.ref||t('payment'))} · ${({wrongAmount:t('rWrongAmount'),wrongPerson:t('rWrongPerson'),mistake:t('rMistake'),undo:t('rUndo')})[x.rev.reason]||x.rev.reason}`,fmt(x.amount)]);
+  p.phones.forEach((h,k)=>ev.push([h.at,h.day,k?t('numberChanged',p.phones[k-1].number,h.number):t('numberAdded',h.number),'']));
+  ev.sort((a,b)=>b[0]-a[0]);
+  const st=(k,v,c='')=>`<div><small>${esc(t(k))}</small><b class="num ${c}">${esc(v)}</b></div>`;
+  return `<header class="dk-ch">${avatar(p,true)}<div class="dk-tt"><h1>${esc(personLabel(p))}</h1><p>${esc([p.name?p.biz:'',p.phone,p.desc].filter(Boolean).join(' · ')||t('noPhone'))}</p><p>${p.lastRem?`${esc(t('lastReminded'))}: ${esc(fmtDate(p.lastRem.day))}`:esc(t('neverReminded'))}</p></div>
+      <div class="dk-acts">${allowed('sale')?`<button class="dk-b lg" data-act="startCredit" data-pid="${p.id}">${esc(t('newSale'))}</button>`:''}${allowed('pay')?`<button class="dk-b lg ${p.phone&&p.balance>0?'':'main'}" data-act="startPay" data-pid="${p.id}">${esc(t('payment'))}</button>`:''}${p.balance>0?(p.phone?`<button class="dk-b lg main" data-act="composeFor" data-pid="${p.id}">${esc(t('remind'))}</button>`:`<button class="dk-b lg main" data-act="changeNumber" data-id="${p.id}">${esc(t('addNumber'))}</button>`):''}</div></header>
+    <div class="dk-stats">${st('cBalance',fmt(p.balance),p.balance?'ow':'')}${st('cBought',fmt(bought))}${st('paid',fmt(paid))}${st('payBy',i.firstDue?(i.late?t('daysLate',i.days):fmtDate(i.firstDue)):t('noDateShort'),i.late?'lt':'')}</div>
+    <div class="dk-h2"><h2>${esc(t('dkItems'))}</h2><span>${p.walkin?'':lk('cust2',`data-id="${p.id}"`,t('dkCard'))}${p.phone&&!p.walkin?lk('changeNumber',`data-id="${p.id}"`,t('changeNumber')):''}</span></div>
+    ${sales.slice(0,lim).map(item).join('')||`<p class="dk-none">${esc(t('cNoTx'))}</p>`}
+    ${sales.length>lim?`<button class="dk-more" data-act="custAll" data-pid="${p.id}">${esc(t('cShowAllItems',sales.length))}</button>`:''}
+    ${loose.length?`<section class="dk-item"><div class="dk-ih"><div class="dk-tt"><b>${esc(t('cExtraPaid'))}</b><small>${esc(t('cExtraSub'))}</small></div></div>${loose.map(([y,a],k)=>pay(k+1,y,a,'')).join('')}</section>`:''}
+    ${ev.length?`<div class="dk-h2"><h2>${esc(t('dkHist'))}</h2></div><section class="dk-item dk-ev">${ev.map(e=>`<div><span>${esc(fmtDate(e[1]))}</span><span>${esc(e[2])}</span><b class="num">${esc(e[3])}</b></div>`).join('')}</section>`:''}`;
+}
+function deskGo(pid){ S.deskKeep=S.openCust=pid; S.custAll=null; if(S.view.v==='owing'){ render(); } else { S.oq=''; S.owingPer='all'; const p=L.P[pid]; S.owingFilter=p&&p.balance===0?'paid':'all'; S.deskFk=deskKey(); go({v:'owing'}); }
+  document.getElementById('cr-'+pid)?.scrollIntoView({block:'nearest'}); }
+Object.assign(A,{
+  deskPick:(d)=>{ if(L.P[d.pid]) deskGo(d.pid); },
+  cust2:(d)=>go({v:'cust',id:d.id}),
+  onbSignIn:async()=>{ await saveMeta({onboarded:true, legalV:LEGAL.v, legalAt:Date.now()}); go({v:'account'}); },
+});
+/* Up / Down moves through the customers; "/" jumps to search */
+document.addEventListener('keydown',e=>{
+  if(!isDesk() || !L || S.locked || S.modal || S.tour || !['owing','person'].includes(S.view.v) || e.metaKey||e.ctrlKey||e.altKey) return;
+  const inp=e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]');
+  if(e.key==='/' && !inp){ e.preventDefault(); const q=$('#oq'); if(q) q.focus(); return; }
+  if((e.key!=='ArrowDown'&&e.key!=='ArrowUp') || (inp && inp.id!=='oq')) return;
+  const xs=custList(); if(!xs.length) return; e.preventDefault();
+  const i=xs.findIndex(p=>p.id===S.openCust), n=i<0?0:Math.max(0,Math.min(xs.length-1,i+(e.key==='ArrowDown'?1:-1)));
+  if(inp) inp.blur(); deskGo(xs[n].id);
+});
+const DESK_T={
+  en:{dkPays:'Latest payments',dkItems:'Items bought',dkHist:'Reminders and changes',dkCard:'Customer card',dkSignT:'Already using Paychase on your phone?',dkSignB:'Sign in to the same account here to see those records. This computer starts empty until you do.',dkSignGo:'Sign in',dkHave:'I already use Paychase — sign in'},
+  pcm:{dkPays:'Latest payments',dkItems:'Wetin dem buy',dkHist:'Reminders and changes',dkCard:'Customer card',dkSignT:'You don dey use Paychase for your phone?',dkSignB:'Sign in with the same account here to see your records. This computer go empty until you sign in.',dkSignGo:'Sign in',dkHave:'I don dey use Paychase — sign in'},
+  fr:{dkPays:'Derniers paiements',dkItems:'Articles achetés',dkHist:'Rappels et modifications',dkCard:'Fiche client',dkSignT:'Vous utilisez déjà Paychase sur votre téléphone ?',dkSignB:'Connectez-vous ici au même compte pour voir vos données. Cet ordinateur reste vide jusque-là.',dkSignGo:'Se connecter',dkHave:'J’utilise déjà Paychase — se connecter'},
+  ha:{dkPays:'Biyan kuɗi na baya-bayan nan',dkItems:'Abubuwan da aka saya',dkHist:'Tunatarwa da canje-canje',dkSignT:'Kana amfani da Paychase a wayarka?',dkSignB:'Shiga da wannan asusun a nan don ganin bayananka.',dkSignGo:'Shiga'},
+  yo:{dkPays:'Ìsanwó tuntun',dkItems:'Ohun tí wọ́n rà',dkHist:'Ìránnilétí àti àyípadà',dkSignT:'Ṣé o ti ń lo Paychase lórí fóònù rẹ?',dkSignB:'Wọlé pẹ̀lú àkáǹtì kan náà níbí láti rí àkọsílẹ̀ rẹ.',dkSignGo:'Wọlé'},
+  ig:{dkPays:'Ịkwụ ụgwọ ọhụrụ',dkItems:'Ihe ha zụrụ',dkHist:'Ncheta na mgbanwe',dkSignT:'Ị na-eji Paychase na ekwentị gị?',dkSignB:'Banye n’otu akaụntụ ahụ ebe a ka ị hụ ndekọ gị.',dkSignGo:'Banye'},
+};
+for(const k in DESK_T) if(T[k]) Object.assign(T[k], DESK_T[k]);
 
 /* =====================================================================
    Part 10: Legal — Privacy Policy, Terms of Use, Customer data &

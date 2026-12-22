@@ -31,7 +31,7 @@ const A = {
   noop:()=>{},
   owingFilter:(d)=>{ S.owingFilter=d.v; S.oq=''; S.enterList=true; render(); },
   custToggle:(d)=>{ buzz(6); S.openCust = S.openCust===d.pid ? null : d.pid; S.custAll=null; const y=window.scrollY; render(); window.scrollTo(0,y); custReveal(); },
-  custOpen:(d)=>{ buzz(6); S.openCust=d.pid; S.custAll=null; S.oq=''; const p=L.P[d.pid]; S.owingFilter = p&&p.balance===0 ? 'paid' : 'all'; go({v:'owing'}); custReveal(); },
+  custOpen:(d)=>{ if(isDesk() && L.P[d.pid]) return deskGo(d.pid); buzz(6); S.openCust=d.pid; S.custAll=null; S.oq=''; const p=L.P[d.pid]; S.owingFilter = p&&p.balance===0 ? 'paid' : 'all'; go({v:'owing'}); custReveal(); },
   custAll:(d)=>{ S.custAll=d.pid; const y=window.scrollY; render(); window.scrollTo(0,y); },
   oqClear:()=>{ S.oq=''; render(); const i=$('#oq'); if(i) i.focus(); },
   shopSec:(d)=>{ buzz(6); go({v:'shop', sec:d.v||''}); },
