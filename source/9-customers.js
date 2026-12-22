@@ -34,6 +34,7 @@ function topIds(){ return new Set(rankList().slice(0,5).map(x=>x.p.id)); }
 /* ---------- Customers list: iOS Contacts style, A–Z sections ---------- */
 function custMatch(p,q){ return matches(p,q) || ((p.info&&p.info.email||'').toLowerCase().includes(q.toLowerCase())); }
 function custRowsHtml(){
+  if(isDesk()) return deskCustRows();
   const q=(S.cq||'').trim(); const seg=S.cseg||'all';
   let list=customers().filter(p=>!q||custMatch(p,q));
   if(seg==='owe') list=list.filter(p=>p.balance>0);

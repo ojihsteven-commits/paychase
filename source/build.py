@@ -5,7 +5,7 @@ src = HERE if REPO else pathlib.Path('src')
 OUT = HERE.parent/'index.html' if REPO else pathlib.Path('dist/index.html')
 PREV = HERE.parent/'preview.html' if REPO else pathlib.Path('preview.html')
 css = (src/'app.css').read_text()
-js = '\n'.join((src/f).read_text() for f in ['0-qr.js','1-core.js','2-views.js','3-flow.js','4-actions.js','5-pro.js','6-cloud.js','8-tour.js','9-customers.js','b-promo.js','c-agent.js','d-voice.js','e-desktop.js','a-legal.js'])
+js = '\n'.join((src/f).read_text() for f in ['0-qr.js','1-core.js','2-views.js','3-flow.js','4-actions.js','5-pro.js','6-cloud.js','8-tour.js','9-customers.js','b-promo.js','c-agent.js','d-voice.js','e-desktop.js','f-deskform.js','a-legal.js'])
 head = '''<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#16243D">

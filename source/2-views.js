@@ -9,35 +9,41 @@ function avatar(p, lg){
   return `<span class="av t${h} ${lg?'lg':''}">${ph?`<img src="${ph}" alt="">`:esc(init)}</span>`;
 }
 
-function render(){
-  let h='';
-  if(S.locked) h=viewLock();
-  else if(!S.meta.onboarded) h=viewOnb();
-  else switch(S.view.v){
+/* The page for the current view (the desktop window draws one page under itself) */
+function viewMain(){ let h='';
+  switch(S.view.v){
     case 'flow': h=viewFlow(); break;
     case 'person': h=L.P[S.view.id]?(isDesk()?deskOwing():viewPerson()):viewHome(); break;
     case 'money': h=viewMoney(); break;
     case 'remind': h=viewRemind(); break;
     case 'compose': h=viewCompose(); break;
-    case 'shop': h=allowed('bizEdit')?viewShop():viewShop().replace(/<!--biz-->[\s\S]*<!--\/biz-->/,''); break;
-    case 'inbox': h=viewInbox(); break;
+    case 'shop': { const pg=()=>allowed('bizEdit')?viewShop():viewShop().replace(/<!--biz-->[\s\S]*<!--\/biz-->/,''); h=isDesk()?deskShop(null,pg):pg(); break; }
+    case 'inbox': h=isDesk()?deskInbox():viewInbox(); break;
     case 'owing': h=isDesk()?deskOwing():viewOwing(); break;
     case 'guide': h=viewGuide(); break;
     case 'plans': h=viewPlans(); break; case 'hub': h=viewHub(); break; case 'catalogue': h=viewCatalogue(); break; case 'item': h=viewItem(); break;
     case 'quotes': h=viewQuotes(); break; case 'quoteNew': h=viewQuoteNew(); break; case 'quote': h=viewQuote(); break; case 'sales': h=viewSales(); break; case 'stock': h=viewStock(); break;
     case 'reply': h=viewReply(); break;
     case 'brief': h=viewBrief(); break; case 'alertr': h=viewAlert(); break;
-    case 'legal': h=viewLegal(); break; case 'customers': h=viewCustomers(); break; case 'cust': h=L.P[S.view.id]?viewCust():viewCustomers(); break; case 'bcast': h=viewBcast(); break;
+    case 'legal': h=viewLegal(); break; case 'customers': h=isDesk()?deskCustomers():viewCustomers(); break; case 'cust': h=isDesk()?deskCustomers():L.P[S.view.id]?viewCust():viewCustomers(); break; case 'bcast': h=viewBcast(); break;
     case 'account': h=viewAccount(); break; case 'team': h=viewTeam(); break; case 'staff': h=viewStaff(); break;
     default: h=isDesk()?deskHome():viewHome();
   }
-  const kl=$('#dkl'), kd=$('#dkd'), ks=[kl?kl.scrollTop:0, kd?kd.scrollTop:0, kd?kd.dataset.pid:''];
+  return h; }
+function render(){
+  let h='';
+  if(S.locked) h=viewLock();
+  else if(!S.meta.onboarded) h=viewOnb();
+  else h=deskIsWin()?deskWindow():viewMain();
+  const kw=$('#dkw')?$('#dkw').scrollTop:0, kl=$('#dkl'), kd=$('#dkd'), ks=[kl?kl.scrollTop:0, kd?kd.scrollTop:0, kd?kd.dataset.pid:''];
   app().innerHTML = h + (S.locked?'':viewUndo()) + (S.locked?'':viewTabBar()) + viewSide() + viewModal();
   if(typeof homeGuard==='function'){ const arrived=S.view.v==='home' && S.lastV!=='home'; setTimeout(()=>homeGuard(arrived),0); } S.lastV=S.view.v;
-  if(kl && $('#dkl')){ $('#dkl').scrollTop=ks[0]; if($('#dkd').dataset.pid===ks[2]) $('#dkd').scrollTop=ks[1]; }
+  const win=$('.dk-scrim'); if(win){ [...app().children].forEach(x=>{ if(x!==win && !x.matches('.scrim')) x.inert=true; }); if($('#dkw')) $('#dkw').scrollTop=kw; dfLive(); }
+  document.body.classList.toggle('isdesk', isDesk() && !S.locked && !!S.meta.onboarded);
+  if(kl && $('#dkl')){ $('#dkl').scrollTop=ks[0]; if($('#dkd') && $('#dkd').dataset.pid===ks[2]) $('#dkd').scrollTop=ks[1]; }
   app().classList.toggle('desk', isDesk() && !S.locked && !!S.meta.onboarded && !!document.querySelector('#app>.dk'));
   app().classList.toggle('wide', WIDE.has(S.view.v)); app().classList.toggle('homewide', !S.locked && S.meta.onboarded && !WIDE.has(S.view.v) && !['flow','person','money','remind','compose','shop','inbox','owing','guide'].includes(S.view.v)); document.body.classList.toggle('hasside', !!(S.meta.onboarded && !S.locked));
-  const af=app().querySelector('[data-autofocus]'); if(af){ try{ af.focus({preventScroll:true}); }catch(e){} }
+  const af=(win||app()).querySelector('[data-autofocus]'); if(af){ try{ af.focus({preventScroll:true}); }catch(e){} }
   postRender();
 }
 let stickObs=null;
@@ -568,7 +574,7 @@ function viewMoney(){
   const owed=L.totals.owed;
   const pct = given ? Math.min(100, Math.round(recv/given*100)) : 0;
   const chip=(k,l)=>`<button class="chip ${per===k?'on':''}" data-act="period" data-p="${k}">${esc(t(l))}</button>`;
-  return `<section class="page nodock">
+  return `<section class="page nodock mny">
     ${navBar({title:t('myMoney'), large:true, hide:true})}${largeTitle(t('myMoney'))}
     <div class="pfilter"><label class="pbtn">${svg('calendar')}<span>${esc(t(({today:'today_p',week:'thisWeek',month:'thisMonth',year:'thisYear',all:'allTime'})[per]||'today_p'))}</span>${svg('chev','pchev')}
       <select data-sel="period" aria-label="${esc(t('periodL'))}">${[['today','today_p'],['week','thisWeek'],['month','thisMonth'],['year','thisYear'],['all','allTime']].map(([k,l])=>`<option value="${k}" ${per===k?'selected':''}>${esc(t(l))}</option>`).join('')}</select></label>

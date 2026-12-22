@@ -30,6 +30,7 @@ function startFlow(kind, personId){
   S.F = { kind, step:'who', hist:[], personId:null, ret: personId?{v:'person',id:personId}:{v:'home'},
     np:{phone:'',name:'',biz:'',desc:'',photo:null}, more:false, desc:'', photo:null, amt:'', dep:'', payMode:null, walkIn:false, items:null, disc:null, vat:!!S.meta.vatOn, due:undefined, method:null, alert:null, proof:null,
     idem:uid('idem'), q:'', dupes:[], cat:null, note:'', outDay:today() };
+  if(isDesk() && !['flow','compose'].includes(S.view.v)) S.F.ret={...S.view};   // the window closes back to the page under it
   if(kind==='out') S.F.step='amount';
   if(p && (kind==='credit' || p.balance>0)){ S.F.personId=personId; S.F.step = kind==='credit'?'what':'amount'; }
   if(kind==='pay' && !L.owing.length){ S.F=null; S.modal={kind:'msg', title:t('emptyTitle'), body:t('emptyBody')}; render(); return; }
@@ -240,9 +241,12 @@ function npNext(skip){
   if(i<2) return goStep(order[i+1]);
   if(!digits(F.np.phone) && !F.np.name.trim() && !F.np.biz.trim()){ toast(t('needOne')); F.hist=[]; F.step='np_phone'; render(); return; }
   // DEB-3: show possible matches, never merge automatically
-  const ph=digits(F.np.phone).slice(-10), nm=F.np.name.trim().toLowerCase(), bz=F.np.biz.trim().toLowerCase();
-  F.dupes=L.all.filter(p=>(ph.length>=7 && p.phones.some(x=>digits(x.number).slice(-10)===ph)) || (nm && (p.name||'').toLowerCase()===nm) || (bz && (p.biz||'').toLowerCase()===bz)).map(p=>p.id).slice(0,3);
+  F.dupes=findDupes(F.np);
   goStep(F.dupes.length?'dupe':'what');
+}
+function findDupes(np){
+  const ph=digits(np.phone).slice(-10), nm=np.name.trim().toLowerCase(), bz=np.biz.trim().toLowerCase();
+  return L.all.filter(p=>(ph.length>=7 && p.phones.some(x=>digits(x.number).slice(-10)===ph)) || (nm && (p.name||'').toLowerCase()===nm) || (bz && (p.biz||'').toLowerCase()===bz)).map(p=>p.id).slice(0,3);
 }
 async function saveFlow(){
   const F=S.F; if(!F || S.busy) return;
@@ -315,7 +319,7 @@ function setUndo(label, targets){
 }
 /* BAK-1: ask once after the 10th record — after the Cancel window closes, so it never hides Cancel */
 function maybeAskBackup(){
-  if(recordCount()>=10 && !S.meta.backupAsked && !S.modal && S.view.v!=='flow' && S.meta.onboarded){
+  if(recordCount()>=10 && !S.meta.backupAsked && !S.modal && !['flow','compose'].includes(S.view.v) && S.meta.onboarded){
     S.modal={kind:'backupAsk'}; saveMeta({backupAsked:true}); render();
   }
 }

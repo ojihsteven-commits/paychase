@@ -1,14 +1,13 @@
 /* =====================================================================
-   Part 16: Desktop (1100px and wider). Same records and money rules as the
+   Part 16: Desktop and tablet (768px and wider). Same records and money rules as the
    phone, laid out for sitting down to review and chase.
    • Home: figures across the top, what needs you, who owes you.
    • To recover: customer list on the left, the chosen customer on the right.
    The phone and tablet layouts are untouched.
    ===================================================================== */
-const DESK_MQ=window.matchMedia?matchMedia('(min-width:1100px)'):null;
+const DESK_MQ=window.matchMedia?matchMedia('(min-width:768px) and (min-height:480px)'):null;
 function isDesk(){ return !!(DESK_MQ && DESK_MQ.matches); }
-const DESK_VIEWS=new Set(['home','owing','person']);
-if(DESK_MQ){ try{ DESK_MQ.addEventListener('change',()=>{ if(L && S.meta && !S.locked && DESK_VIEWS.has(S.view.v)) render(); }); }catch(e){} }
+if(DESK_MQ){ try{ DESK_MQ.addEventListener('change',()=>{ if(L && S.meta && !S.locked) render(); }); }catch(e){} }
 function deskAmt(n){ return S.meta.hideBal?'••••••':fmt(n); }
 
 /* ---------- Home ---------- */

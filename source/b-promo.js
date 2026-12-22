@@ -104,7 +104,7 @@ function viewBcast(){
     ${navBar({back:'goBack', backLabel:t('customersT'), title:t('bcastT'), hide:true})}${largeTitle(t('bcastT'))}
     <p class="csub">${esc(t('bcIntro2'))}</p>
 
-    <p class="ghead">${esc(t('bcVia'))}</p>
+    <div class="bcl"><p class="ghead">${esc(t('bcVia'))}</p>
     <div class="seg2 bcch">${['wa','sms','email'].map(k=>`<button class="${ch===k?'on':''}" data-act="bcCh" data-v="${k}">${svg(k==='wa'?'chat':k==='sms'?'sms':'mail')} ${esc(chName[k])}</button>`).join('')}</div>
 
     <p class="ghead">${esc(t('bcWho'))}</p>
@@ -140,13 +140,13 @@ function viewBcast(){
         <button class="srow2" data-act="offPoster"><span class="sl2 tint">${esc(t('offMakePoster'))}</span></button>`:''}
     </div>
 
-    <p class="ghead">${esc(t('bcPreview'))}</p>
+    </div><div class="bcr"><p class="ghead">${esc(t('bcPreview'))}</p>
     <div class="bcprev ${ch}">${ch==='email'?`<div class="mailprev"><small>${esc(t('subjL'))}</small><b id="bcsj">${esc(bcSubject(B))}</b></div>`:''}
       <div class="bubble" id="bcpvw">${B.photos.length&&ch!=='sms'?`<div class="bimgs n${Math.min(B.photos.length,4)}">${B.photos.map(p=>`<img src="${p.data}" alt="">`).join('')}</div>`:''}<div id="bcpv">${esc(bcText(B.msg||t('bcPh'), sample, ch)).replace(/\n/g,'<br>')}</div></div></div>
 
     <div class="bcgo"><button class="btn block ${ch}" data-act="bcStart" ${list.length&&B.msg.trim()?'':'disabled'}>${sfIcon('bcast')}${esc(t('bcStart',list.length))}</button>
       <p class="gfoot" style="margin:8px 4px 0">${esc(t('bcRule'))}</p></div>
-    ${hist.length?`<p class="ghead">${esc(t('bcHist'))}</p><div class="sgroup">${hist.map(r=>`<button class="srow2" data-act="bcResume" data-id="${r.id}"><span class="sl2">${esc((r.msg||'').slice(0,48))}${(r.msg||'').length>48?'…':''}<small>${esc(fmtDate(r.day,true))} · ${esc(chName[r.ch]||'WhatsApp')}${(r.photos||[]).length?` · ${esc(t('nPhotos',(r.photos||[]).length))}`:''}</small></span><span class="sv">${(r.sent||[]).length}/${r.ids.length}</span>${svg('chev','dchev')}</button>`).join('')}</div>`:''}
+    ${hist.length?`<p class="ghead">${esc(t('bcHist'))}</p><div class="sgroup">${hist.map(r=>`<button class="srow2" data-act="bcResume" data-id="${r.id}"><span class="sl2">${esc((r.msg||'').slice(0,48))}${(r.msg||'').length>48?'…':''}<small>${esc(fmtDate(r.day,true))} · ${esc(chName[r.ch]||'WhatsApp')}${(r.photos||[]).length?` · ${esc(t('nPhotos',(r.photos||[]).length))}`:''}</small></span><span class="sv">${(r.sent||[]).length}/${r.ids.length}</span>${svg('chev','dchev')}</button>`).join('')}</div>`:''}</div>
   </section>`;
 }
 function viewBcastSend(B, run){
