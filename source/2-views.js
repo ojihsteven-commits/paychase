@@ -69,7 +69,7 @@ function postRender(){
     const reduce=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(from!==to && !reduce){
       const t0=performance.now(), dur=750;
-      const step=now=>{ const k=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-k,3); const v=Math.round((from+(to-from)*e)/100)*100;
+      const step=now=>{ const k=Math.max(0,Math.min(1,(now-t0)/dur)), e=1-Math.pow(1-k,3); const v=Math.round((from+(to-from)*e)/100)*100;
         if(!document.body.contains(el)) return; el.textContent=fmtParts(v).n; if(k<1) requestAnimationFrame(step); };
       requestAnimationFrame(step);
     }
