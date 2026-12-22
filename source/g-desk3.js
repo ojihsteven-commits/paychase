@@ -44,6 +44,22 @@ document.addEventListener('keydown',e=>{ if(!isDesk()||!L||S.locked||!S.meta.onb
   if(!S.modal||S.modal.kind!=='find') return;
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); S.modal.i+=e.key==='ArrowDown'?1:-1; findPaint(); } else if(e.key==='Enter'){ e.preventDefault(); A.findPick({i:S.modal.i}); } });
 
+/* ---------- The menu always answers ----------
+   Whatever is open (tour, sheet, sale window) makes way when a menu item is clicked.
+   A half-filled form still asks first, then carries on to the page that was clicked. */
+document.addEventListener('click',e=>{
+  if(!isDesk() || S.locked || !S.meta.onboarded) return;
+  let b=e.target.closest && e.target.closest('.side [data-act]');
+  if(!b && S.tour && !e.target.closest('.tcard')) b=[...document.querySelectorAll('.side [data-act]')].find(x=>{ const r=x.getBoundingClientRect(); return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom; });
+  if(!b || !(S.tour||S.modal||deskIsWin())) return;
+  e.stopPropagation(); e.preventDefault(); const d={...b.dataset};
+  if(S.tour) tourClose(true);
+  if(S.modal && ['didSend','restore'].includes(S.modal.kind)){ const sh=document.querySelector('.sheet'); if(sh){ sh.classList.remove('nudge'); void sh.offsetWidth; sh.classList.add('nudge'); } return; }
+  if(S.view.v==='flow' && S.F){ if(dfDirty(S.F)){ S.modal={kind:'leave',next:d}; render(); return; } S.modal=null; deskClose(true); }
+  else if(deskIsWin()){ S.modal=null; S.compose=null; S.view={v:'home'}; }
+  S.modal=null; render(); if(A[d.act]) A[d.act](d,e);
+},true);
+
 /* ---------- My business ---------- */
 function shortMoney(k){ const n=k/100, c=S.meta.currency==='CFA'?'':(S.meta.currency||'₦'); const f=(v,s)=>`${c}${(Math.round(v*10)/10).toString()}${s}`; return n>=1e6?f(n/1e6,'m'):n>=1000?f(n/1e3,'k'):f(n,''); }
 function niceMax(v){ if(v<=0) return 1; const p=Math.pow(10,Math.floor(Math.log10(v))); return [1,2,2.5,5,10].map(x=>x*p).find(x=>x>=v); }

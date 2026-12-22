@@ -2155,6 +2155,16 @@ body.isdesk{background:#F3F1F2} :root[data-theme="dark"] body.isdesk{background:
 .dk-shop .lrows{border-radius:12px;box-shadow:none;gap:6px;overflow:visible} .dk-shop .lrow{min-height:48px;background:var(--dkh);border:0;border-radius:11px} .dk-shop .lrow.on{background:rgba(217,101,43,.18);color:var(--ink)} .dk-shop .lrow.on small{color:var(--mute)} .dk-shop .lrow b{font-size:15.5px}
 .dk-shop .dk-detail .card:has(.lrows){display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-items:start} .dk-shop .dk-detail .card:has(.lrows) .set{border-top:0} @media (max-width:1099px){.dk-shop .dk-detail .card:has(.lrows){grid-template-columns:1fr}}
 .dk-shop .dk-list .page .ghead{margin:20px 20px 7px;font:600 13px var(--f-ui);text-transform:none} .dk-shop .dk-detail .page .ghead{margin:18px 2px 8px;font:600 14px var(--f-ui)} .dk-shop .dk-detail .card{padding-top:16px} .dk-shop .dk-detail .card:has(>.set:first-child){padding-top:8px} .dk-shop .dk-list .navbar{display:none} .dk-shop .dk-list .page{padding-top:22px} .dk-shop .dk-detail .gsub{padding:0 0 12px}
+
+/* The menu stays bright and clickable beside any sheet or window */
+@media (min-width:768px) and (min-height:480px){body.isdesk.hasside .scrim,body.isdesk.hasside .dk-scrim{left:var(--sidew)}}
+.sheet.nudge{animation:nudge .3s} @keyframes nudge{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+/* Tour card beside the menu, never over it; Settings always in reach on a short window */
+@media (min-width:768px) and (min-height:480px){
+  body.isdesk.hasside .tcard{left:calc(var(--sidew) + 32px)!important;right:auto!important;margin:0!important;transform:none!important;width:min(400px,calc(100vw - var(--sidew) - 64px))} body.isdesk.hasside .tcard.mid{top:30%!important;bottom:auto!important}
+  .side .sitem[data-v="shop"]{position:sticky;bottom:-18px;z-index:2} .side .sitem[data-v="shop"]:not(.on){background:var(--band2)}
+}
+@media (min-width:1100px) and (max-height:960px){.side .sitem{min-height:34px;padding-top:5px;padding-bottom:5px} .side h4{margin:9px 10px 2px}}
 </style>
 </head><body><div id="app"></div><div id="toast" aria-live="polite"></div><div id="print"></div>
 <script>//---------------------------------------------------------------------
@@ -5822,7 +5832,7 @@ function render(){
   const kw=$('#dkw')?$('#dkw').scrollTop:0, kl=$('#dkl'), kd=$('#dkd'), ks=[kl?kl.scrollTop:0, kd?kd.scrollTop:0, kd?kd.dataset.pid:''];
   app().innerHTML = h + (S.locked?'':viewUndo()) + (S.locked?'':viewTabBar()) + viewSide() + viewModal();
   if(typeof homeGuard==='function'){ const arrived=S.view.v==='home' && S.lastV!=='home'; setTimeout(()=>homeGuard(arrived),0); } S.lastV=S.view.v;
-  const win=$('.dk-scrim'); if(win){ [...app().children].forEach(x=>{ if(x!==win && !x.matches('.scrim')) x.inert=true; }); if($('#dkw')) $('#dkw').scrollTop=kw; dfLive(); }
+  const win=$('.dk-scrim'); if(win){ [...app().children].forEach(x=>{ if(x!==win && !x.matches('.scrim,.side')) x.inert=true; }); if($('#dkw')) $('#dkw').scrollTop=kw; dfLive(); }
   document.body.classList.toggle('isdesk', isDesk() && !S.locked && !!S.meta.onboarded);
   if(kl && $('#dkl')){ $('#dkl').scrollTop=ks[0]; if($('#dkd') && $('#dkd').dataset.pid===ks[2]) $('#dkd').scrollTop=ks[1]; }
   app().classList.toggle('desk', isDesk() && !S.locked && !!S.meta.onboarded && !!document.querySelector('#app>.dk'));
@@ -7110,7 +7120,7 @@ const A = {
   shopSec:(d)=>{ buzz(6); go({v:'shop', sec:d.v||''}); },
   owingSort:(d)=>{ S.owingSort=d.v; S.enterList=true; render(); },
   goHome:()=>goHome(),
-  leaveFlow:()=>{ if(isDesk() && S.F) return deskClose(true); S.modal=null; S.F=null; S.compose=null; go({v:'home'}); },
+  leaveFlow:()=>{ if(isDesk() && S.F){ const nx=S.modal&&S.modal.next; deskClose(true); if(nx&&A[nx.act]) A[nx.act](nx); return; } S.modal=null; S.F=null; S.compose=null; go({v:'home'}); },
   tab:(d)=>{ buzz(6); if(d.v==='owing') S.enterList=true; const cur=TAB_OF[S.view.v]; if(cur===d.v && S.view.v===d.v){ window.scrollTo({top:0,behavior:'smooth'}); return; } S.F=null; S.compose=null; S.modal=null; go({v:d.v}); },
   setSize:async(d)=>{ await saveMeta({textSize:d.val}); applyTheme(); render(); },
   setHand:async(d)=>{ await saveMeta({hand:d.val}); applyTheme(); render(); toast(d.val==='left'?t('handLeft'):t('handRight')); },
@@ -8766,6 +8776,7 @@ function tourAuto(){
   if(S.tour){ tourDraw(); return; }
   if(S.meta.tourDone || !S.meta.onboarded || S.locked || S.modal || S.view.v!=='home') return;
   if(navigator.webdriver) return; /* automated test runs start the tour themselves */
+  if(isDesk() && ((acct()||{}).bid || recordCount()>0)) return; /* a computer opened on an existing shop: the tour stays in Settings and Quick guide */
   if(S._tourTimer) return;
   S._tourTimer=setTimeout(()=>{ S._tourTimer=null; if(!S.meta.tourDone && S.view.v==='home' && !S.modal && !S.locked) tourOpen(); }, 900);
 }
@@ -10311,6 +10322,22 @@ document.addEventListener('keydown',e=>{ if(!isDesk()||!L||S.locked||!S.meta.onb
   if(e.key==='/'&&!S.modal&&!['owing','person'].includes(S.view.v)&&!(e.target.closest&&e.target.closest('input,textarea,select'))){ e.preventDefault(); A.findOpen(); return; }
   if(!S.modal||S.modal.kind!=='find') return;
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); S.modal.i+=e.key==='ArrowDown'?1:-1; findPaint(); } else if(e.key==='Enter'){ e.preventDefault(); A.findPick({i:S.modal.i}); } });
+
+/* ---------- The menu always answers ----------
+   Whatever is open (tour, sheet, sale window) makes way when a menu item is clicked.
+   A half-filled form still asks first, then carries on to the page that was clicked. */
+document.addEventListener('click',e=>{
+  if(!isDesk() || S.locked || !S.meta.onboarded) return;
+  let b=e.target.closest && e.target.closest('.side [data-act]');
+  if(!b && S.tour && !e.target.closest('.tcard')) b=[...document.querySelectorAll('.side [data-act]')].find(x=>{ const r=x.getBoundingClientRect(); return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom; });
+  if(!b || !(S.tour||S.modal||deskIsWin())) return;
+  e.stopPropagation(); e.preventDefault(); const d={...b.dataset};
+  if(S.tour) tourClose(true);
+  if(S.modal && ['didSend','restore'].includes(S.modal.kind)){ const sh=document.querySelector('.sheet'); if(sh){ sh.classList.remove('nudge'); void sh.offsetWidth; sh.classList.add('nudge'); } return; }
+  if(S.view.v==='flow' && S.F){ if(dfDirty(S.F)){ S.modal={kind:'leave',next:d}; render(); return; } S.modal=null; deskClose(true); }
+  else if(deskIsWin()){ S.modal=null; S.compose=null; S.view={v:'home'}; }
+  S.modal=null; render(); if(A[d.act]) A[d.act](d,e);
+},true);
 
 /* ---------- My business ---------- */
 function shortMoney(k){ const n=k/100, c=S.meta.currency==='CFA'?'':(S.meta.currency||'₦'); const f=(v,s)=>`${c}${(Math.round(v*10)/10).toString()}${s}`; return n>=1e6?f(n/1e6,'m'):n>=1000?f(n/1e3,'k'):f(n,''); }

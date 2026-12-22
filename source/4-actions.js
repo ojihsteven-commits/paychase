@@ -37,7 +37,7 @@ const A = {
   shopSec:(d)=>{ buzz(6); go({v:'shop', sec:d.v||''}); },
   owingSort:(d)=>{ S.owingSort=d.v; S.enterList=true; render(); },
   goHome:()=>goHome(),
-  leaveFlow:()=>{ if(isDesk() && S.F) return deskClose(true); S.modal=null; S.F=null; S.compose=null; go({v:'home'}); },
+  leaveFlow:()=>{ if(isDesk() && S.F){ const nx=S.modal&&S.modal.next; deskClose(true); if(nx&&A[nx.act]) A[nx.act](nx); return; } S.modal=null; S.F=null; S.compose=null; go({v:'home'}); },
   tab:(d)=>{ buzz(6); if(d.v==='owing') S.enterList=true; const cur=TAB_OF[S.view.v]; if(cur===d.v && S.view.v===d.v){ window.scrollTo({top:0,behavior:'smooth'}); return; } S.F=null; S.compose=null; S.modal=null; go({v:d.v}); },
   setSize:async(d)=>{ await saveMeta({textSize:d.val}); applyTheme(); render(); },
   setHand:async(d)=>{ await saveMeta({hand:d.val}); applyTheme(); render(); toast(d.val==='left'?t('handLeft'):t('handRight')); },

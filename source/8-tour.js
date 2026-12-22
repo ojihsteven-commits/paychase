@@ -66,6 +66,7 @@ function tourAuto(){
   if(S.tour){ tourDraw(); return; }
   if(S.meta.tourDone || !S.meta.onboarded || S.locked || S.modal || S.view.v!=='home') return;
   if(navigator.webdriver) return; /* automated test runs start the tour themselves */
+  if(isDesk() && ((acct()||{}).bid || recordCount()>0)) return; /* a computer opened on an existing shop: the tour stays in Settings and Quick guide */
   if(S._tourTimer) return;
   S._tourTimer=setTimeout(()=>{ S._tourTimer=null; if(!S.meta.tourDone && S.view.v==='home' && !S.modal && !S.locked) tourOpen(); }, 900);
 }

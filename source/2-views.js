@@ -38,7 +38,7 @@ function render(){
   const kw=$('#dkw')?$('#dkw').scrollTop:0, kl=$('#dkl'), kd=$('#dkd'), ks=[kl?kl.scrollTop:0, kd?kd.scrollTop:0, kd?kd.dataset.pid:''];
   app().innerHTML = h + (S.locked?'':viewUndo()) + (S.locked?'':viewTabBar()) + viewSide() + viewModal();
   if(typeof homeGuard==='function'){ const arrived=S.view.v==='home' && S.lastV!=='home'; setTimeout(()=>homeGuard(arrived),0); } S.lastV=S.view.v;
-  const win=$('.dk-scrim'); if(win){ [...app().children].forEach(x=>{ if(x!==win && !x.matches('.scrim')) x.inert=true; }); if($('#dkw')) $('#dkw').scrollTop=kw; dfLive(); }
+  const win=$('.dk-scrim'); if(win){ [...app().children].forEach(x=>{ if(x!==win && !x.matches('.scrim,.side')) x.inert=true; }); if($('#dkw')) $('#dkw').scrollTop=kw; dfLive(); }
   document.body.classList.toggle('isdesk', isDesk() && !S.locked && !!S.meta.onboarded);
   if(kl && $('#dkl')){ $('#dkl').scrollTop=ks[0]; if($('#dkd') && $('#dkd').dataset.pid===ks[2]) $('#dkd').scrollTop=ks[1]; }
   app().classList.toggle('desk', isDesk() && !S.locked && !!S.meta.onboarded && !!document.querySelector('#app>.dk'));

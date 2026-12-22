@@ -2141,3 +2141,13 @@ body.isdesk{background:#F3F1F2} :root[data-theme="dark"] body.isdesk{background:
 .dk-shop .lrows{border-radius:12px;box-shadow:none;gap:6px;overflow:visible} .dk-shop .lrow{min-height:48px;background:var(--dkh);border:0;border-radius:11px} .dk-shop .lrow.on{background:rgba(217,101,43,.18);color:var(--ink)} .dk-shop .lrow.on small{color:var(--mute)} .dk-shop .lrow b{font-size:15.5px}
 .dk-shop .dk-detail .card:has(.lrows){display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-items:start} .dk-shop .dk-detail .card:has(.lrows) .set{border-top:0} @media (max-width:1099px){.dk-shop .dk-detail .card:has(.lrows){grid-template-columns:1fr}}
 .dk-shop .dk-list .page .ghead{margin:20px 20px 7px;font:600 13px var(--f-ui);text-transform:none} .dk-shop .dk-detail .page .ghead{margin:18px 2px 8px;font:600 14px var(--f-ui)} .dk-shop .dk-detail .card{padding-top:16px} .dk-shop .dk-detail .card:has(>.set:first-child){padding-top:8px} .dk-shop .dk-list .navbar{display:none} .dk-shop .dk-list .page{padding-top:22px} .dk-shop .dk-detail .gsub{padding:0 0 12px}
+
+/* The menu stays bright and clickable beside any sheet or window */
+@media (min-width:768px) and (min-height:480px){body.isdesk.hasside .scrim,body.isdesk.hasside .dk-scrim{left:var(--sidew)}}
+.sheet.nudge{animation:nudge .3s} @keyframes nudge{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+/* Tour card beside the menu, never over it; Settings always in reach on a short window */
+@media (min-width:768px) and (min-height:480px){
+  body.isdesk.hasside .tcard{left:calc(var(--sidew) + 32px)!important;right:auto!important;margin:0!important;transform:none!important;width:min(400px,calc(100vw - var(--sidew) - 64px))} body.isdesk.hasside .tcard.mid{top:30%!important;bottom:auto!important}
+  .side .sitem[data-v="shop"]{position:sticky;bottom:-18px;z-index:2} .side .sitem[data-v="shop"]:not(.on){background:var(--band2)}
+}
+@media (min-width:1100px) and (max-height:960px){.side .sitem{min-height:34px;padding-top:5px;padding-bottom:5px} .side h4{margin:9px 10px 2px}}
