@@ -2170,6 +2170,29 @@ body.isdesk{background:#F3F1F2} :root[data-theme="dark"] body.isdesk{background:
 .offin{width:100%;max-width:none!important;text-align:left;background:var(--band2)!important;border:0;border-radius:10px;padding:11px 12px;font-size:16px} .srow2.static.col small#offlk{color:var(--lbl2);line-height:1.4;font-size:13.5px} .srow2.static.col small#offlk.bad{color:var(--owe-ink,#B3470F)} :root[data-theme="dark"] .srow2.static.col small#offlk.bad{color:#FFB27A}
 .phb{display:block;width:100%;height:100%;padding:0} .bcph .phx{z-index:1;width:28px;height:28px}
 .bimgs.n5,.bimgs.n6,.bimgs.n7{grid-template-columns:1fr 1fr 1fr} .bimgs.n1 img.po{aspect-ratio:auto;object-fit:contain}
+
+/* =====================================================================
+   Part 19: on a computer, buttons are as wide as their words need, and
+   set-up has its own two-part layout
+   ===================================================================== */
+@media (min-width:768px) and (min-height:480px){
+  .onb .cta,.page .cta{max-width:560px} .onb .linkbtn{width:auto;margin-left:auto;margin-right:auto;padding:0 24px}
+  body.isdesk .page .btn.block,body.isdesk .page .wfoot .btn,body.isdesk .page .stack>.btn{width:auto;min-width:180px;max-width:360px;flex:0 0 auto;padding-left:24px;padding-right:24px;justify-self:start;align-self:flex-start}
+  body.isdesk .page .stack{justify-items:start;align-items:flex-start} body.isdesk .page .wfoot{max-width:none} body.isdesk .page .bcadd{width:auto}
+  body.isdesk .page .bcgo .btn.block{display:flex;margin-left:0} body.isdesk .page .rcard .acts{display:flex;justify-content:flex-start;gap:8px} body.isdesk .page .rcard .acts .btn{width:auto;min-width:130px;padding:0 20px}
+  body.isdesk .page.wpage>.card.wform:has([data-act="acctSend"]),body.isdesk .page.wpage>.card.wform:has([data-act="acctVerify"]){max-width:520px;margin-left:16px}
+}
+.do{--dkc:#fff;--dkl:rgba(30,20,10,.12);--dko:#C2541E;--dkh:rgba(30,20,10,.05);min-height:100dvh;display:grid;place-items:center;padding:28px;font-family:var(--f-ui)} :root[data-theme="dark"] .do{--dkc:#2A2F38;--dkl:rgba(255,255,255,.12);--dko:#FFB27A;--dkh:rgba(255,255,255,.07)} #app:has(.do){max-width:none;background:none;box-shadow:none} body:has(.do){background:#F3F1F2} :root[data-theme="dark"] body:has(.do){background:#1E2229}
+.do-card{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);width:100%;max-width:980px;min-height:560px;border-radius:24px;overflow:hidden;background:var(--dkc)}
+.do-why{display:flex;flex-direction:column;padding:36px 34px 28px;color:#fff;background:linear-gradient(155deg,#C9461B,#D9702F 60%,#DE8A3C)} .do-logo{display:flex;align-items:center;gap:12px} .do-logo b{font:700 22px var(--f-ui);letter-spacing:-.02em} .do-why h2{margin:44px 0 10px;font:700 28px/1.2 var(--f-ui);letter-spacing:-.02em} .do-why p{margin:0;font-size:16px;line-height:1.5} .do-why ul{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:16px} .do-why li{display:flex;align-items:center;gap:12px;font:600 16px var(--f-ui)} .do-why li .sf{width:24px;height:24px;flex:none} .do-why small{margin-top:auto;padding-top:28px;font-size:13px}
+.do-form{display:flex;flex-direction:column;padding:36px 36px 28px;min-width:0} .do-form h1{margin:0 0 8px;font:700 24px/1.25 var(--f-ui);letter-spacing:-.02em;color:var(--ink)} .do-form p{margin:0 0 18px;font-size:15.5px;color:var(--lbl2)} .do-form h1+.do-lang{margin-top:18px}
+.do-lang{display:grid;grid-template-columns:1fr 1fr;gap:10px} .do-lang button{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:54px;padding:8px 16px;border-radius:13px;background:var(--dkh);color:var(--ink);font:500 16.5px var(--f-ui);text-align:left} .do-lang button:hover{background:var(--dkl)} .do-lang button.on{background:rgba(217,101,43,.17);font-weight:650} .do-lang .ic{width:20px;height:20px;flex:none;color:var(--dko)}
+.do-in{width:100%;min-height:54px;padding:0 16px;border-radius:13px;border:1.5px solid var(--dkl);background:none;color:var(--ink);font:500 18px var(--f-ui)} .do-in:focus{outline:0;border-color:#C2541E} .do-ph{display:block;width:140px;height:140px;border-radius:18px;object-fit:cover;margin:14px 0}
+.do-have{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:22px;padding:14px 16px;border-radius:14px;border:1px solid var(--dkl);font-size:15px;color:var(--ink)} .do-form .lagree{margin:16px 0 0;text-align:left} .do-act{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:26px} .do-next{display:flex;gap:10px} .do .dk-b.lg{min-width:104px;justify-content:center}
+@media (max-width:899px){.do-card{grid-template-columns:1fr;max-width:600px} .do-why{padding:26px 30px} .do-why h2{margin-top:20px;font-size:23px} .do-why ul,.do-why small{display:none}}
+
+@media (min-width:768px) and (min-height:480px){body.isdesk .page .btn:not(.bcgo .btn):not(.ssend .btn){max-width:360px} body.isdesk .page .card>.btn,body.isdesk .page .wform>.btn{width:auto;min-width:180px} body.isdesk .page .lagree{text-align:left}}
+.do .dk-b.lg:not(.main){background:var(--dkh)}
 </style>
 </head><body><div id="app"></div><div id="toast" aria-live="polite"></div><div id="print"></div>
 <script>//---------------------------------------------------------------------
@@ -6631,10 +6654,10 @@ function viewShop(){
 function viewOnb(){
   const st=S.view.onb||'lang'; const m=S.meta;
   const brand=`<div class="brand">${backdrop()}${logoSvg(54)}<b class="wordmark">Paychase</b></div>`;
+  if(isDesk()) return deskOnb(st);
   if(st==='lang') return `<section class="onb">${brand}
     <div class="onbwhy"><b>${esc(t('tagline'))}</b><span>${esc(t('introB'))}</span>
       <ul>${[['goods','owe','i1t'],['cashIn','in','i2t'],['remind','rem','i3t']].map(([ic,c,k])=>`<li><span class="isic ${c}">${sfIcon(ic)}</span>${esc(t(k))}</li>`).join('')}</ul><small class="onbby">${esc(t('madeBy'))}</small></div>
-    ${isDesk()?`<button class="linkbtn" data-act="onbSignIn">${esc(t('dkHave'))}</button>`:''}
     <div class="langs">${LANGS.map(([k])=>`<button class="lang ${m.lang===k?'on':''}" data-act="pickLang" data-l="${k}"><span>${esc(T[k].langName)}</span></button>`).join('')}</div>
     <div class="fbody"></div>
     ${legalLine()}
@@ -8391,7 +8414,7 @@ const BIZ_FIELDS = ['shopName','shopPhone','phoneWa','bizEmail','bizAddress','bi
 /* ---------- Strings ---------- */
 Object.assign(T.en, {
   acctT:'Paychase account', acctSub:'Sign in to keep your records safe online and use them on more than one device.', acctBenefits:'Same records on phone, tablet and computer · staff logins · payment links',
-  contactL:'Phone number or email', sendCode:'Send code', codeSent:(c)=>`We sent a sign-in email to ${c}. Open the link in it on this phone, or type the code if the message has one.`, signedInOk:'Signed in', codeL:'Code', verify:'Sign in', changeContact:'Use a different number or email',
+  contactL:'Phone number or email', sendCode:'Send sign-in message', codeSent:(c)=>c.includes('@')?`We sent an email to ${c}. Open the link in it on this same device and browser. If the email shows a code instead, type it here.`:`We sent a code by SMS to ${c}. Type it here.`, signedInOk:'Signed in', codeL:'Code', verify:'Sign in', changeContact:'Use a different number or email',
   needNet:'This needs internet. Your records are safe on this phone.', signedInAs:(c)=>`Signed in as ${c}`, signOut:'Sign out', signOutQ:'Sign out of Paychase account?', signOutSub:'Records stay on this phone. They stop syncing until you sign in again.',
   linkT:'Connect this notebook', createBiz:'Put this notebook online', createBizSub:'You become the owner. Everything on this phone is copied to your account.', joinBiz:'Join a business with a code', joinSub:'For staff. Ask the owner for a 6-letter code.', inviteCode:'Invite code', join:'Join', useBiz:(n)=>`Open ${n}`,
   mustBeEmpty:'This phone already has records. Save a backup, then reset the app before joining another business.', linkedTo:(n,r)=>`${n} · ${r}`, lastSync:(w)=>`Synced ${w}`, neverSynced:'Not synced yet', syncNow:'Sync now', syncing:'Syncing…', syncOk:'Up to date', syncFail:'Sync paused — will retry',
@@ -8700,16 +8723,22 @@ document.addEventListener('input', e=>{ const ds=e.target.dataset;
 
 /* Start the app only after every part has loaded */
 /* The sign-in email's link comes back here with the session in the address (#access_token=…) */
+/* The tab that asked for the link picks up the sign-in made in the new tab */
+try{ const bcIn=new BroadcastChannel('paychase'); bcIn.onmessage=e=>{ if(e.data==='signedin' && !S.F && !(acct()||{}).refresh) location.reload(); }; }catch(e){}
 async function authFromLink(){
   const h=new URLSearchParams((location.hash||'').replace(/^#/,''));
+  if(h.get('error') || h.get('error_code')){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} toast(t('linkOld'),7000); if(!S.locked){ if(!S.meta.onboarded) await saveMeta({onboarded:true, legalV:LEGAL.v, legalAt:Date.now()}); go({v:'account'}); } return; }
   if(!h.get('access_token') || !h.get('refresh_token')) return;
   try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
   try{
     const r=await fetch(CLOUD.url+'/auth/v1/user',{headers:{apikey:CLOUD.key, Authorization:'Bearer '+h.get('access_token')}});
     const user=r.ok?await r.json():null;
     await saveTokens({access_token:h.get('access_token'), refresh_token:h.get('refresh_token'), expires_in:+h.get('expires_in')||3600, user}, acct()&&acct().bid?{}:{bid:null});
-    S.myBiz=await rpc('my_businesses').catch(()=>[]); S.AF=null; toast(t('signedInOk')); if(S.meta.onboarded) go({v:'account'}); else render();
-  }catch(e){ console.error(e); }
+    S.myBiz=await rpc('my_businesses').catch(()=>[]); S.AF=null; toast(t('signedInOk'));
+    if(!S.meta.onboarded) await saveMeta({onboarded:true, legalV:LEGAL.v, legalAt:Date.now()}); /* a new browser: straight to choosing the shop, not the set-up questions */
+    try{ const bc=new BroadcastChannel('paychase'); bc.postMessage('signedin'); setTimeout(()=>bc.close(),500); }catch(e){}
+    S.view={v:'account'}; render();
+  }catch(e){ console.error(e); toast(t('needNet')); }
 }
 /* boot runs at the end of Part 7 */
 
@@ -10435,13 +10464,26 @@ function deskMoney(){
       ${S.meta.vatOn||c.vat>0?`<div class="mb-vat">${vatCard(c.vat,c.vatOwed)}</div>`:''}</div></div></section>`;
 }
 A.mbPer=(d)=>{ S.period=d.v; render(); };
+/* ---------- Set-up on a computer: what Paychase is on the left, one question on the right ---------- */
+function deskOnb(st){
+  const m=S.meta, order=['lang','shop','photo','currency'], i=Math.max(0,order.indexOf(st)); let body, act;
+  const back=i?`<button class="dk-b lg" data-act="onb" data-to="${order[i-1]}">${esc(t('back'))}</button>`:'<span></span>', next=(to,skip)=>`${skip?`<button class="dk-b lg" data-act="onb" data-to="${to}" ${st==='shop'?'data-skip="1"':''}>${esc(t('skip'))}</button>`:''}<button class="dk-b lg main" data-act="onb" data-to="${to}">${esc(t('next'))}</button>`;
+  if(st==='lang'){ body=`<h1>${esc(t('appLang'))}</h1><div class="do-lang">${LANGS.map(([k])=>`<button class="${m.lang===k?'on':''}" data-act="pickLang" data-l="${k}" aria-pressed="${m.lang===k}">${esc(T[k].langName)}${m.lang===k?svg('check'):''}</button>`).join('')}</div>`; act=next('shop'); }
+  else if(st==='shop'){ body=`<h1>${esc(t('shopQ'))}</h1><p>${esc(t('shopSub'))}</p><input class="do-in" data-meta-onb="shopName" value="${esc(m.shopName)}" placeholder="${esc(t('shopPh'))}" maxlength="60" data-autofocus>`; act=next('photo',1); }
+  else if(st==='photo'){ body=`<h1>${esc(t('shopPhotoQ'))}</h1>${m.shopPhoto?`<img class="do-ph" src="${m.shopPhoto}" alt="">`:''}<button class="dk-b lg" data-act="shopPhoto">${svg('camera')} ${esc(m.shopPhoto?t('changePhoto'):t('addPhoto'))}</button>`; act=next('currency',1); }
+  else { body=`<h1>${esc(t('currencyQ'))}</h1><p>${esc(t('currencySub'))}</p><div class="do-lang">${CURRENCIES.map(([c])=>`<button class="${m.currency===c?'on':''}" data-act="pickCur" data-c="${esc(c)}" aria-pressed="${m.currency===c}"><span><b>${esc(c)}</b> ${esc(curLabel(c))}</span>${m.currency===c?svg('check'):''}</button>`).join('')}</div>`; act=`<button class="dk-b lg main" data-act="finishOnb">${esc(t('start'))}</button>`; }
+  return `<section class="do"><div class="do-card"><div class="do-why"><div class="do-logo">${logoSvg(48)}<b>Paychase</b></div><h2>${esc(t('tagline'))}</h2><p>${esc(t('introB'))}</p>
+      <ul>${[['goods','i1t'],['cashIn','i2t'],['remind','i3t']].map(([ic,k])=>`<li>${sfIcon(ic)}<span>${esc(t(k))}</span></li>`).join('')}</ul><small>${esc(t('madeBy'))}</small></div>
+    <div class="do-form"><div class="do-body">${body}</div>${st==='lang'?`<div class="do-have"><span>${esc(t('dkSignT'))}</span><button class="dk-b lg" data-act="onbSignIn">${esc(t('dkSignGo'))}</button></div>${legalLine()}`:''}<div class="do-act">${back}<span class="do-next">${act}</span></div></div></div></section>`;
+}
+document.addEventListener('keydown',e=>{ if(e.key==='Enter' && isDesk() && !S.meta.onboarded && e.target.matches && e.target.matches('.do-in')){ e.preventDefault(); document.querySelector('.do-next .main')?.click(); } });
 const D3_T={
-  en:{fndPh:'Search customers, sales, receipts or pages',fndBtn:'Search',fndGo:'Go to',dkSales:'Sales',mbFlow:'Money in and out',mb12:'last 12 months',mbNone:'No money in or out in this period.',mbNoOut:'No money out recorded in this period.',mbNums:'See the numbers'},
-  pcm:{fndPh:'Find customer, sale, receipt or page',fndBtn:'Find',fndGo:'Go to',dkSales:'Sales',mbFlow:'Money wey enter and comot',mb12:'last 12 months',mbNone:'No money enter or comot for this time.',mbNoOut:'No money out for this time.',mbNums:'See the numbers'},
-  fr:{fndPh:'Chercher un client, une vente, un reçu ou une page',fndBtn:'Rechercher',fndGo:'Aller à',dkSales:'Ventes',mbFlow:'Entrées et sorties',mb12:'12 derniers mois',mbNone:'Aucun mouvement sur cette période.',mbNoOut:'Aucune dépense sur cette période.',mbNums:'Voir les chiffres'},
-  ha:{fndPh:'Nemo abokin ciniki, ciniki ko rasit',fndBtn:'Nemo',fndGo:'Je zuwa',dkSales:'Ciniki',mbFlow:'Kuɗin shiga da fita',mb12:'watanni 12',mbNone:'Babu kuɗin shiga ko fita a wannan lokaci.',mbNoOut:'Babu kuɗin fita a wannan lokaci.',mbNums:'Duba lambobi'},
-  yo:{fndPh:'Wá oníbàárà, ọjà tàbí rìsíìtì',fndBtn:'Wá',fndGo:'Lọ sí',dkSales:'Ọjà títà',mbFlow:'Owó wíwọlé àti jíjáde',mb12:'oṣù 12 sẹ́yìn',mbNone:'Kò sí owó tó wọlé tàbí jáde ní àsìkò yìí.',mbNoOut:'Kò sí owó tó jáde ní àsìkò yìí.',mbNums:'Wo àwọn iye'},
-  ig:{fndPh:'Chọọ onye ahịa, ire ahịa ma ọ bụ risiti',fndBtn:'Chọọ',fndGo:'Gaa na',dkSales:'Ahịa',mbFlow:'Ego batara na nke pụrụ',mb12:'ọnwa 12 gara aga',mbNone:'Enweghị ego batara ma ọ bụ pụọ n’oge a.',mbNoOut:'Enweghị ego pụrụ n’oge a.',mbNums:'Lee ọnụọgụ'},
+  en:{linkOld:'This sign-in link has expired or was already used. Ask for a new one.', fndPh:'Search customers, sales, receipts or pages',fndBtn:'Search',fndGo:'Go to',dkSales:'Sales',mbFlow:'Money in and out',mb12:'last 12 months',mbNone:'No money in or out in this period.',mbNoOut:'No money out recorded in this period.',mbNums:'See the numbers'},
+  pcm:{linkOld:'Dis sign-in link don expire or person don use am. Ask for new one.', fndPh:'Find customer, sale, receipt or page',fndBtn:'Find',fndGo:'Go to',dkSales:'Sales',mbFlow:'Money wey enter and comot',mb12:'last 12 months',mbNone:'No money enter or comot for this time.',mbNoOut:'No money out for this time.',mbNums:'See the numbers'},
+  fr:{linkOld:'Ce lien de connexion a expiré ou a déjà servi. Demandez-en un nouveau.', fndPh:'Chercher un client, une vente, un reçu ou une page',fndBtn:'Rechercher',fndGo:'Aller à',dkSales:'Ventes',mbFlow:'Entrées et sorties',mb12:'12 derniers mois',mbNone:'Aucun mouvement sur cette période.',mbNoOut:'Aucune dépense sur cette période.',mbNums:'Voir les chiffres'},
+  ha:{linkOld:'Wannan link na shiga ya ƙare ko an riga an yi amfani da shi. Nemi sabo.', fndPh:'Nemo abokin ciniki, ciniki ko rasit',fndBtn:'Nemo',fndGo:'Je zuwa',dkSales:'Ciniki',mbFlow:'Kuɗin shiga da fita',mb12:'watanni 12',mbNone:'Babu kuɗin shiga ko fita a wannan lokaci.',mbNoOut:'Babu kuɗin fita a wannan lokaci.',mbNums:'Duba lambobi'},
+  yo:{linkOld:'Línkì ìwọlé yìí ti parí tàbí a ti lò ó. Béèrè fún tuntun.', fndPh:'Wá oníbàárà, ọjà tàbí rìsíìtì',fndBtn:'Wá',fndGo:'Lọ sí',dkSales:'Ọjà títà',mbFlow:'Owó wíwọlé àti jíjáde',mb12:'oṣù 12 sẹ́yìn',mbNone:'Kò sí owó tó wọlé tàbí jáde ní àsìkò yìí.',mbNoOut:'Kò sí owó tó jáde ní àsìkò yìí.',mbNums:'Wo àwọn iye'},
+  ig:{linkOld:'Njikọ nbanye a agwụla oge ma ọ bụ ejirila ya. Rịọ nke ọhụrụ.', fndPh:'Chọọ onye ahịa, ire ahịa ma ọ bụ risiti',fndBtn:'Chọọ',fndGo:'Gaa na',dkSales:'Ahịa',mbFlow:'Ego batara na nke pụrụ',mb12:'ọnwa 12 gara aga',mbNone:'Enweghị ego batara ma ọ bụ pụọ n’oge a.',mbNoOut:'Enweghị ego pụrụ n’oge a.',mbNums:'Lee ọnụọgụ'},
 };
 for(const k in D3_T) if(T[k]) Object.assign(T[k], D3_T[k]);
 

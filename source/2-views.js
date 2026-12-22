@@ -832,10 +832,10 @@ function viewShop(){
 function viewOnb(){
   const st=S.view.onb||'lang'; const m=S.meta;
   const brand=`<div class="brand">${backdrop()}${logoSvg(54)}<b class="wordmark">Paychase</b></div>`;
+  if(isDesk()) return deskOnb(st);
   if(st==='lang') return `<section class="onb">${brand}
     <div class="onbwhy"><b>${esc(t('tagline'))}</b><span>${esc(t('introB'))}</span>
       <ul>${[['goods','owe','i1t'],['cashIn','in','i2t'],['remind','rem','i3t']].map(([ic,c,k])=>`<li><span class="isic ${c}">${sfIcon(ic)}</span>${esc(t(k))}</li>`).join('')}</ul><small class="onbby">${esc(t('madeBy'))}</small></div>
-    ${isDesk()?`<button class="linkbtn" data-act="onbSignIn">${esc(t('dkHave'))}</button>`:''}
     <div class="langs">${LANGS.map(([k])=>`<button class="lang ${m.lang===k?'on':''}" data-act="pickLang" data-l="${k}"><span>${esc(T[k].langName)}</span></button>`).join('')}</div>
     <div class="fbody"></div>
     ${legalLine()}

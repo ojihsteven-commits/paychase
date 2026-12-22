@@ -2156,3 +2156,26 @@ body.isdesk{background:#F3F1F2} :root[data-theme="dark"] body.isdesk{background:
 .offin{width:100%;max-width:none!important;text-align:left;background:var(--band2)!important;border:0;border-radius:10px;padding:11px 12px;font-size:16px} .srow2.static.col small#offlk{color:var(--lbl2);line-height:1.4;font-size:13.5px} .srow2.static.col small#offlk.bad{color:var(--owe-ink,#B3470F)} :root[data-theme="dark"] .srow2.static.col small#offlk.bad{color:#FFB27A}
 .phb{display:block;width:100%;height:100%;padding:0} .bcph .phx{z-index:1;width:28px;height:28px}
 .bimgs.n5,.bimgs.n6,.bimgs.n7{grid-template-columns:1fr 1fr 1fr} .bimgs.n1 img.po{aspect-ratio:auto;object-fit:contain}
+
+/* =====================================================================
+   Part 19: on a computer, buttons are as wide as their words need, and
+   set-up has its own two-part layout
+   ===================================================================== */
+@media (min-width:768px) and (min-height:480px){
+  .onb .cta,.page .cta{max-width:560px} .onb .linkbtn{width:auto;margin-left:auto;margin-right:auto;padding:0 24px}
+  body.isdesk .page .btn.block,body.isdesk .page .wfoot .btn,body.isdesk .page .stack>.btn{width:auto;min-width:180px;max-width:360px;flex:0 0 auto;padding-left:24px;padding-right:24px;justify-self:start;align-self:flex-start}
+  body.isdesk .page .stack{justify-items:start;align-items:flex-start} body.isdesk .page .wfoot{max-width:none} body.isdesk .page .bcadd{width:auto}
+  body.isdesk .page .bcgo .btn.block{display:flex;margin-left:0} body.isdesk .page .rcard .acts{display:flex;justify-content:flex-start;gap:8px} body.isdesk .page .rcard .acts .btn{width:auto;min-width:130px;padding:0 20px}
+  body.isdesk .page.wpage>.card.wform:has([data-act="acctSend"]),body.isdesk .page.wpage>.card.wform:has([data-act="acctVerify"]){max-width:520px;margin-left:16px}
+}
+.do{--dkc:#fff;--dkl:rgba(30,20,10,.12);--dko:#C2541E;--dkh:rgba(30,20,10,.05);min-height:100dvh;display:grid;place-items:center;padding:28px;font-family:var(--f-ui)} :root[data-theme="dark"] .do{--dkc:#2A2F38;--dkl:rgba(255,255,255,.12);--dko:#FFB27A;--dkh:rgba(255,255,255,.07)} #app:has(.do){max-width:none;background:none;box-shadow:none} body:has(.do){background:#F3F1F2} :root[data-theme="dark"] body:has(.do){background:#1E2229}
+.do-card{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);width:100%;max-width:980px;min-height:560px;border-radius:24px;overflow:hidden;background:var(--dkc)}
+.do-why{display:flex;flex-direction:column;padding:36px 34px 28px;color:#fff;background:linear-gradient(155deg,#C9461B,#D9702F 60%,#DE8A3C)} .do-logo{display:flex;align-items:center;gap:12px} .do-logo b{font:700 22px var(--f-ui);letter-spacing:-.02em} .do-why h2{margin:44px 0 10px;font:700 28px/1.2 var(--f-ui);letter-spacing:-.02em} .do-why p{margin:0;font-size:16px;line-height:1.5} .do-why ul{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:16px} .do-why li{display:flex;align-items:center;gap:12px;font:600 16px var(--f-ui)} .do-why li .sf{width:24px;height:24px;flex:none} .do-why small{margin-top:auto;padding-top:28px;font-size:13px}
+.do-form{display:flex;flex-direction:column;padding:36px 36px 28px;min-width:0} .do-form h1{margin:0 0 8px;font:700 24px/1.25 var(--f-ui);letter-spacing:-.02em;color:var(--ink)} .do-form p{margin:0 0 18px;font-size:15.5px;color:var(--lbl2)} .do-form h1+.do-lang{margin-top:18px}
+.do-lang{display:grid;grid-template-columns:1fr 1fr;gap:10px} .do-lang button{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:54px;padding:8px 16px;border-radius:13px;background:var(--dkh);color:var(--ink);font:500 16.5px var(--f-ui);text-align:left} .do-lang button:hover{background:var(--dkl)} .do-lang button.on{background:rgba(217,101,43,.17);font-weight:650} .do-lang .ic{width:20px;height:20px;flex:none;color:var(--dko)}
+.do-in{width:100%;min-height:54px;padding:0 16px;border-radius:13px;border:1.5px solid var(--dkl);background:none;color:var(--ink);font:500 18px var(--f-ui)} .do-in:focus{outline:0;border-color:#C2541E} .do-ph{display:block;width:140px;height:140px;border-radius:18px;object-fit:cover;margin:14px 0}
+.do-have{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:22px;padding:14px 16px;border-radius:14px;border:1px solid var(--dkl);font-size:15px;color:var(--ink)} .do-form .lagree{margin:16px 0 0;text-align:left} .do-act{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:26px} .do-next{display:flex;gap:10px} .do .dk-b.lg{min-width:104px;justify-content:center}
+@media (max-width:899px){.do-card{grid-template-columns:1fr;max-width:600px} .do-why{padding:26px 30px} .do-why h2{margin-top:20px;font-size:23px} .do-why ul,.do-why small{display:none}}
+
+@media (min-width:768px) and (min-height:480px){body.isdesk .page .btn:not(.bcgo .btn):not(.ssend .btn){max-width:360px} body.isdesk .page .card>.btn,body.isdesk .page .wform>.btn{width:auto;min-width:180px} body.isdesk .page .lagree{text-align:left}}
+.do .dk-b.lg:not(.main){background:var(--dkh)}

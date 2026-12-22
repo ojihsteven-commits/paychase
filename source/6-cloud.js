@@ -29,7 +29,7 @@ const BIZ_FIELDS = ['shopName','shopPhone','phoneWa','bizEmail','bizAddress','bi
 /* ---------- Strings ---------- */
 Object.assign(T.en, {
   acctT:'Paychase account', acctSub:'Sign in to keep your records safe online and use them on more than one device.', acctBenefits:'Same records on phone, tablet and computer · staff logins · payment links',
-  contactL:'Phone number or email', sendCode:'Send code', codeSent:(c)=>`We sent a sign-in email to ${c}. Open the link in it on this phone, or type the code if the message has one.`, signedInOk:'Signed in', codeL:'Code', verify:'Sign in', changeContact:'Use a different number or email',
+  contactL:'Phone number or email', sendCode:'Send sign-in message', codeSent:(c)=>c.includes('@')?`We sent an email to ${c}. Open the link in it on this same device and browser. If the email shows a code instead, type it here.`:`We sent a code by SMS to ${c}. Type it here.`, signedInOk:'Signed in', codeL:'Code', verify:'Sign in', changeContact:'Use a different number or email',
   needNet:'This needs internet. Your records are safe on this phone.', signedInAs:(c)=>`Signed in as ${c}`, signOut:'Sign out', signOutQ:'Sign out of Paychase account?', signOutSub:'Records stay on this phone. They stop syncing until you sign in again.',
   linkT:'Connect this notebook', createBiz:'Put this notebook online', createBizSub:'You become the owner. Everything on this phone is copied to your account.', joinBiz:'Join a business with a code', joinSub:'For staff. Ask the owner for a 6-letter code.', inviteCode:'Invite code', join:'Join', useBiz:(n)=>`Open ${n}`,
   mustBeEmpty:'This phone already has records. Save a backup, then reset the app before joining another business.', linkedTo:(n,r)=>`${n} · ${r}`, lastSync:(w)=>`Synced ${w}`, neverSynced:'Not synced yet', syncNow:'Sync now', syncing:'Syncing…', syncOk:'Up to date', syncFail:'Sync paused — will retry',
@@ -338,15 +338,21 @@ document.addEventListener('input', e=>{ const ds=e.target.dataset;
 
 /* Start the app only after every part has loaded */
 /* The sign-in email's link comes back here with the session in the address (#access_token=…) */
+/* The tab that asked for the link picks up the sign-in made in the new tab */
+try{ const bcIn=new BroadcastChannel('paychase'); bcIn.onmessage=e=>{ if(e.data==='signedin' && !S.F && !(acct()||{}).refresh) location.reload(); }; }catch(e){}
 async function authFromLink(){
   const h=new URLSearchParams((location.hash||'').replace(/^#/,''));
+  if(h.get('error') || h.get('error_code')){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} toast(t('linkOld'),7000); if(!S.locked){ if(!S.meta.onboarded) await saveMeta({onboarded:true, legalV:LEGAL.v, legalAt:Date.now()}); go({v:'account'}); } return; }
   if(!h.get('access_token') || !h.get('refresh_token')) return;
   try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
   try{
     const r=await fetch(CLOUD.url+'/auth/v1/user',{headers:{apikey:CLOUD.key, Authorization:'Bearer '+h.get('access_token')}});
     const user=r.ok?await r.json():null;
     await saveTokens({access_token:h.get('access_token'), refresh_token:h.get('refresh_token'), expires_in:+h.get('expires_in')||3600, user}, acct()&&acct().bid?{}:{bid:null});
-    S.myBiz=await rpc('my_businesses').catch(()=>[]); S.AF=null; toast(t('signedInOk')); if(S.meta.onboarded) go({v:'account'}); else render();
-  }catch(e){ console.error(e); }
+    S.myBiz=await rpc('my_businesses').catch(()=>[]); S.AF=null; toast(t('signedInOk'));
+    if(!S.meta.onboarded) await saveMeta({onboarded:true, legalV:LEGAL.v, legalAt:Date.now()}); /* a new browser: straight to choosing the shop, not the set-up questions */
+    try{ const bc=new BroadcastChannel('paychase'); bc.postMessage('signedin'); setTimeout(()=>bc.close(),500); }catch(e){}
+    S.view={v:'account'}; render();
+  }catch(e){ console.error(e); toast(t('needNet')); }
 }
 /* boot runs at the end of Part 7 */
