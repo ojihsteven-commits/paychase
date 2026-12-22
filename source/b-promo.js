@@ -108,7 +108,7 @@ function viewBcast(){
     <div class="seg2 bcch">${['wa','sms','email'].map(k=>`<button class="${ch===k?'on':''}" data-act="bcCh" data-v="${k}">${svg(k==='wa'?'chat':k==='sms'?'sms':'mail')} ${esc(chName[k])}</button>`).join('')}</div>
 
     <p class="ghead">${esc(t('bcWho'))}</p>
-    <div class="sgroup">${auds.map(([k,l])=>{ const n=bcAudience(k,ch).length; return `<button class="srow2" data-act="bcAud" data-v="${k}"><span class="sl2">${esc(t(l))}</span><span class="sv">${n}</span>${B.aud===k?svg('check','bcchk'):'<span class="bcchk"></span>'}</button>`; }).join('')}</div>
+    <div class="sgroup bcaud">${auds.map(([k,l])=>{ const n=bcAudience(k,ch).length; return `<button class="srow2 ${B.aud===k?'on':''}" data-act="bcAud" data-v="${k}"><span class="sl2">${esc(t(l))}</span><span class="sv">${n}</span>${B.aud===k?svg('check','bcchk'):'<span class="bcchk"></span>'}</button>`; }).join('')}</div>
     ${B.aud==='pick'?`<label class="osearch" style="margin-top:12px">${svg('search')}<input type="search" placeholder="${esc(t('custSearch'))}" value="${esc(S.bq||'')}" data-in="bq" autocomplete="off"></label><div class="sgroup" id="bcpick">${bcPickRows()}</div>`:''}
     <p class="gfoot">${esc(t(ch==='email'?'bcSkipMail':'bcSkip',noReach,optedOut))}</p>
 

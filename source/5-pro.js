@@ -440,6 +440,7 @@ function viewSide(){
   const w=(view,f,icon,label,b)=>it('wgo',`data-v="${view}" data-f="${f}"`,icon,label,v===view||(view==='catalogue'&&v==='item')||(view==='quotes'&&(v==='quote'||v==='quoteNew')),lockTag(f)+badge(b));
   return `<aside class="side" aria-label="${esc(t('menu'))}">
     <div class="sbrand">${S.meta.shopPhoto?`<span class="av"><img src="${S.meta.shopPhoto}" alt=""></span>`:`<span class="av shopico">${svg('shop')}</span>`}<b>${esc(S.meta.shopName||'Paychase')}</b></div>
+    <button class="sitem sfind" data-act="findOpen">${svg('search')}<span>${esc(t('fndBtn'))}</span><kbd>${/Mac|iPhone|iPad/.test(navigator.platform||'')?'⌘K':'Ctrl K'}</kbd></button>
     <nav>
       ${it('tab','data-v="home"','home',t('home'),v==='home')}
       ${it('tab','data-v="owing"','ledger',t('toRecover'),v==='owing'||v==='person',badge(L.owing.length))}

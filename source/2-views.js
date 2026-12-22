@@ -14,7 +14,7 @@ function viewMain(){ let h='';
   switch(S.view.v){
     case 'flow': h=viewFlow(); break;
     case 'person': h=L.P[S.view.id]?(isDesk()?deskOwing():viewPerson()):viewHome(); break;
-    case 'money': h=viewMoney(); break;
+    case 'money': h=isDesk()?deskMoney():viewMoney(); break;
     case 'remind': h=viewRemind(); break;
     case 'compose': h=viewCompose(); break;
     case 'shop': { const pg=()=>allowed('bizEdit')?viewShop():viewShop().replace(/<!--biz-->[\s\S]*<!--\/biz-->/,''); h=isDesk()?deskShop(null,pg):pg(); break; }
@@ -432,7 +432,7 @@ function viewDrawer(){
   return `<div class="dscrim" data-act="drawerClose" aria-hidden="true"></div>
   <aside class="drawer v2" aria-label="${esc(t('menu'))}">
     <div class="dhead"><button class="dclose2" data-act="drawerClose" aria-label="${esc(t('closeMenu'))}" data-tip="${esc(t('closeMenu'))}">${svg('x')}</button></div>
-    ${hero.length?`<div class="dhero">${hero.map(b=>`<button class="dcard ${b.cls}" style="--k:${k++}" data-act="${b.act}" data-tip="${esc(b.tip)}"><span class="dcic">${sfIcon(b.icon)}</span><span>${esc(b.label)}</span></button>`).join('')}</div>`:''}
+    ${hero.length?`<div class="dhero">${hero.map(b=>`<button class="dtile ${b.cls}" style="--k:${k++}" data-act="${b.act}" data-tip="${esc(b.tip)}"><span class="dcic">${sfIcon(b.icon)}</span><span>${esc(b.label)}</span></button>`).join('')}</div>`:''}
     ${groups.map(g=>`<div class="dgroup">${g.map(row).join('')}</div>`).join('')}
   </aside>`;
 }
@@ -562,7 +562,8 @@ function timeline(p){
 }
 
 /* ---------- My money (HOM-5, FIN-9) ---------- */
-function viewMoney(){
+/* One set of sums for My business, phone and desktop */
+function moneyCalc(){
   const td=today(); const per=S.period;
   const from = per==='today'?td : per==='week'?startOfWeek(td) : per==='month'?td.slice(0,8)+'01' : per==='year'?td.slice(0,5)+'01-01' : '';
   let given=0, recv=0, discs=0, vat=0, vatOwed=0;
@@ -571,6 +572,11 @@ function viewMoney(){
   for(const y of Object.values(L.pays)) if(!y.rev && y.state==='Confirmed' && y.day>=from){ recv+=y.amount; if(y.method==='Cash') cashIn+=y.amount; else bankIn+=y.amount; }
   for(const e of Object.values(L.exps||{})) if(!e.rev && e.day>=from && e.day<=td){ if(e.method==='Cash') cashOut+=e.amount; else bankOut+=e.amount; byCat[e.cat]=(byCat[e.cat]||0)+e.amount; }
   const mIn=cashIn+bankIn, mOut=cashOut+bankOut, hand=mIn-mOut;
+  return {from,given,recv,discs,vat,vatOwed,cashIn,bankIn,cashOut,bankOut,byCat,mIn,mOut,hand};
+}
+const signed=n=>(n<0?'−':'')+fmt(Math.abs(n));
+function viewMoney(){
+  const td=today(), per=S.period, {from,given,recv,discs,vat,vatOwed,cashIn,bankIn,cashOut,bankOut,byCat,mIn,mOut,hand}=moneyCalc();
   const owed=L.totals.owed;
   const pct = given ? Math.min(100, Math.round(recv/given*100)) : 0;
   const chip=(k,l)=>`<button class="chip ${per===k?'on':''}" data-act="period" data-p="${k}">${esc(t(l))}</button>`;
@@ -582,8 +588,8 @@ function viewMoney(){
     <div class="hand">
       <div class="hrow2"><span>${esc(t('moneyIn'))}</span><b class="num in">${esc(fmt(mIn))}</b></div>
       <button class="hrow2 link" data-act="startOut"><span>${esc(t('moneyOut'))} <small>+</small></span><b class="num out">−${esc(fmt(mOut))}</b></button>
-      <div class="htot"><span>${esc(t('moneyAtHand'))}</span><b class="num ${hand<0?'neg':''}">${esc(fmt(hand))}</b></div>
-      <div class="hsplit"><span>${svg('cash')}${esc(t('cashL'))} <b class="num">${esc(fmt(cashIn-cashOut))}</b></span><span>${svg('bank')}${esc(t('bankL'))} <b class="num">${esc(fmt(bankIn-bankOut))}</b></span></div>
+      <div class="htot"><span>${esc(t('moneyAtHand'))}</span><b class="num ${hand<0?'neg':''}">${esc(signed(hand))}</b></div>
+      <div class="hsplit"><span>${svg('cash')}${esc(t('cashL'))} <b class="num">${esc(signed(cashIn-cashOut))}</b></span><span>${svg('bank')}${esc(t('bankL'))} <b class="num">${esc(signed(bankIn-bankOut))}</b></span></div>
       ${byCat.cGoods?`<p class="restock">${svg('goods')}<span>${esc(t('restockNote',fmt(byCat.cGoods)))}</span></p>`:''}
     </div>
     ${mOut?`<div class="card spent"><h2>${esc(t('spentOn'))}</h2>${Object.entries(byCat).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{ const ic=(OUT_CATS.find(c=>c[0]===k)||[k,'other'])[1]; return `<div class="srow"><span class="oic c-${k}">${svg(ic)}</span><span class="sl">${esc(t(k))}<i style="width:${Math.max(3,Math.round(v/mOut*100))}%"></i></span><b class="num">${esc(fmt(v))}</b></div>`; }).join('')}</div>`:''}
@@ -942,6 +948,7 @@ function viewModal(){
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="btn ghost" data-act="docSave">${svg('download')}${esc(t('saveImg'))}</button><button class="btn ghost" data-act="docPdf">${svg('doc')}${esc(t('savePdf'))}</button></div>
       <button class="linkbtn" data-act="closeModal">${esc(t('close'))}</button></div>`; break;
   }
+  if(m.kind==='find') b=findBox();
   if(!b) b=proModal(m);
   return `<div class="scrim" data-act="scrim"><div class="sheet sh-${m.kind}" role="dialog" aria-modal="true">${b}</div></div>`;
 }
