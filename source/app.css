@@ -2151,3 +2151,8 @@ body.isdesk{background:#F3F1F2} :root[data-theme="dark"] body.isdesk{background:
   .side .sitem[data-v="shop"]{position:sticky;bottom:-18px;z-index:2} .side .sitem[data-v="shop"]:not(.on){background:var(--band2)}
 }
 @media (min-width:1100px) and (max-height:960px){.side .sitem{min-height:34px;padding-top:5px;padding-bottom:5px} .side h4{margin:9px 10px 2px}}
+
+/* Offers: contact, payment link, photo collage */
+.offin{width:100%;max-width:none!important;text-align:left;background:var(--band2)!important;border:0;border-radius:10px;padding:11px 12px;font-size:16px} .srow2.static.col small#offlk{color:var(--lbl2);line-height:1.4;font-size:13.5px} .srow2.static.col small#offlk.bad{color:var(--owe-ink,#B3470F)} :root[data-theme="dark"] .srow2.static.col small#offlk.bad{color:#FFB27A}
+.phb{display:block;width:100%;height:100%;padding:0} .bcph .phx{z-index:1;width:28px;height:28px}
+.bimgs.n5,.bimgs.n6,.bimgs.n7{grid-template-columns:1fr 1fr 1fr} .bimgs.n1 img.po{aspect-ratio:auto;object-fit:contain}

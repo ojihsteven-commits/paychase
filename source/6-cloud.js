@@ -24,7 +24,7 @@ function canPush(t){ const s=SYNC_TYPES[myRole()]; if(s && !s.has(t)) return fal
   if(['item','quote','qstate'].includes(t) && planRank(plan())<2) return false;
   if(['stk','cset','crule'].includes(t) && planRank(plan())<3) return false; return true; }
 const VERSIONED = new Set(['item','bizprof','crule','cinfo','bcast']);
-const BIZ_FIELDS = ['shopName','shopPhone','phoneWa','bizEmail','bizAddress','bizSocials','bizWebsite','bizReg','bankName','acctNo','acctName','receiptNote','vatOn','vatRate','vatIncl','vatTin','currency','bizType','signName'];
+const BIZ_FIELDS = ['shopName','shopPhone','phoneWa','bizEmail','bizAddress','bizSocials','bizWebsite','bizReg','bankName','acctNo','acctName','receiptNote','vatOn','vatRate','vatIncl','vatTin','currency','bizType','signName','payLink'];
 
 /* ---------- Strings ---------- */
 Object.assign(T.en, {
