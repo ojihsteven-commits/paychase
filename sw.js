@@ -1,5 +1,5 @@
 /* Paychase service worker — offline app shell + pay-day notifications */
-const CACHE = 'remi-v74';
+const CACHE = 'remi-v75';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './sale-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
@@ -10,7 +10,9 @@ self.addEventListener('fetch', e => {
   const u = new URL(r.url);
   if (u.origin === location.origin) {
     if (r.mode === 'navigate') {
-      e.respondWith(fetch(r).then(res => { const cp = res.clone(); caches.open(CACHE).then(c => c.put('./index.html', cp)); return res; })
+      const app = /\/(index\.html)?$/.test(u.pathname);   // only the app itself may refresh the offline copy; pay.html and legal pages keep their own
+      if (!app) { e.respondWith(fetch(r).then(res => { if (res.ok) { const cp = res.clone(); caches.open(CACHE).then(c => c.put(u.pathname, cp)); } return res; }).catch(() => caches.match(u.pathname).then(h => h || Response.error()))); return; }
+      e.respondWith(fetch(r).then(res => { if (res.ok) { const cp = res.clone(); caches.open(CACHE).then(c => c.put('./index.html', cp)); } return res; })
         .catch(() => caches.match('./index.html')));
       return;
     }

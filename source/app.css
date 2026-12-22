@@ -2179,3 +2179,8 @@ body.isdesk{background:#F3F1F2} :root[data-theme="dark"] body.isdesk{background:
 
 @media (min-width:768px) and (min-height:480px){body.isdesk .page .btn:not(.bcgo .btn):not(.ssend .btn){max-width:360px} body.isdesk .page .card>.btn,body.isdesk .page .wform>.btn{width:auto;min-width:180px} body.isdesk .page .lagree{text-align:left}}
 .do .dk-b.lg:not(.main){background:var(--dkh)}
+
+/* Products on offer and bank details inside an offer */
+.ofr{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(88px,.55fr);gap:6px 8px;align-items:center} .ofr img{width:44px;height:44px;border-radius:9px;object-fit:cover;display:block} .ofr .offnew{grid-column:2/4;text-align:right;font-size:14.5px;min-height:0} .ofr .offnew:empty{display:none} .ofx{width:44px;height:44px;display:grid;place-items:center;border-radius:9px;background:var(--band2);color:var(--lbl2)} .ofx .ic{width:16px;height:16px}
+.ofr .inp,.ofb .inp{width:100%;max-width:none!important;min-width:0;min-height:46px;text-align:left;background:var(--band2)!important;border:0;border-radius:10px;padding:10px 12px;font-size:16px} .ofr .inp.num{text-align:right} .ofb{display:grid;gap:8px} .offpr .cbtn,.offpay .cbtn{padding-left:0;padding-right:0} .offpay [hidden]{display:none}
+@media (min-width:768px){.ofb{grid-template-columns:1fr 1fr} .ofb .inp:last-child{grid-column:1/3} .ofr{grid-template-columns:44px minmax(0,1fr) 130px 110px} .ofr .offnew{grid-column:4}}
